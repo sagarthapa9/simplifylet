@@ -553,56 +553,93 @@ a:focus-visible {
   color: var(--green-dark);
 }
 
+.thank-you-page .page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.thank-you-page .page > main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
 .thank-you {
-  padding-top: 16px;
-  padding-bottom: 72px;
+  width: 100%;
+  padding: 16px 0 72px;
 }
 
 .thank-you-card {
-  max-width: 560px;
+  position: relative;
+  max-width: 620px;
   margin: 0 auto;
-  padding: 40px;
+  padding: 52px 48px 44px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 16px;
+  gap: 18px;
   border: 1px solid var(--border);
   border-radius: var(--radius-xl);
   background: var(--surface);
   text-align: center;
+  overflow: hidden;
+}
+
+.thank-you-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: var(--green);
 }
 
 .thank-you__icon {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 56px;
-  height: 56px;
+  width: 64px;
+  height: 64px;
   border-radius: 50%;
   background: var(--green-tint);
+}
+
+.thank-you__icon svg {
+  width: 30px;
+  height: 30px;
 }
 
 .thank-you__title {
   margin: 4px 0 0;
   color: var(--ink);
   font-family: var(--font-display);
-  font-size: 32px;
+  font-size: 36px;
   font-weight: 700;
-  line-height: 1.2;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
 }
 
 .thank-you__text {
+  max-width: 46ch;
   margin: 0;
   color: var(--text);
-  font-size: 17px;
+  font-size: 18px;
   line-height: 1.6;
 }
 
 .thank-you__note {
-  margin: 0;
+  width: 100%;
+  margin: 4px 0 0;
+  padding: 14px 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--cream);
   color: var(--muted);
   font-size: 14px;
   line-height: 1.55;
+  text-align: left;
 }
 
 .thank-you__note strong {
@@ -885,12 +922,21 @@ a:focus-visible {
     padding-bottom: 56px;
   }
 
+  .thank-you {
+    padding: 8px 0 56px;
+  }
+
   .thank-you-card {
-    padding: 28px 24px;
+    padding: 36px 24px 28px;
+    gap: 14px;
   }
 
   .thank-you__title {
-    font-size: 26px;
+    font-size: 28px;
+  }
+
+  .thank-you__text {
+    font-size: 16px;
   }
 
   .thank-you__button {
