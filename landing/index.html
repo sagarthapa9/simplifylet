@@ -56,44 +56,26 @@
 
           <!-- Signup card -->
           <div class="signup-card" id="signup">
-            <form class="form-stack" id="signup-form">
-              <div class="signup-card__head">
-                <h2 class="signup-card__title">Get the registration checklist</h2>
-                <p class="signup-card__hint">One email with the checklist attached. Unsubscribe any time.</p>
-              </div>
+            <script>
+              (function (s, e, n, d, er) {
+                s['Sender'] = er;
+                s[er] = s[er] || function () {
+                  (s[er].q = s[er].q || []).push(arguments)
+                }, s[er].l = 1 * new Date();
+                s[er].on = function(event, callback) {
+                  s[er].listeners = s[er].listeners || {};
+                  (s[er].listeners[event] = s[er].listeners[event] || []).push(callback);
+                };
+                var a = e.createElement(n),
+                    m = e.getElementsByTagName(n)[0];
+                a.async = 1;
+                a.src = d;
+                m.parentNode.insertBefore(a, m)
+              })(window, document, 'script', 'https://cdn.sender.net/accounts_resources/universal.js', 'sender');
+              sender('91e12560312809')
+            </script>
 
-              <div class="field">
-                <label class="field__label" for="email">Email address</label>
-                <input class="field__control" id="email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required>
-              </div>
-
-              <div class="field">
-                <label class="field__label" for="challenge-type">What is your biggest challenge when letting?</label>
-                <select class="field__control" id="challenge-type" name="challenge_type" required>
-                  <option value="" selected>Choose one</option>
-                  <option value="tenant-messages-and-repairs">Tenant messages and repairs</option>
-                  <option value="records-tax-and-spreadsheets">Records, tax and spreadsheets</option>
-                  <option value="knowing-the-rules-and-deadlines">Knowing the rules and deadlines</option>
-                  <option value="finding-and-referencing-tenants">Finding and referencing tenants</option>
-                  <option value="something-else">Something else</option>
-                </select>
-              </div>
-
-              <div class="field">
-                <label class="field__label" for="challenge-detail">Tell us a bit more <span class="field__optional">(optional)</span></label>
-                <textarea class="field__control" id="challenge-detail" name="challenge_detail" rows="3" placeholder="What happened last time, and what do you do about it today?"></textarea>
-              </div>
-
-              <button class="btn btn--primary btn--block" type="submit">Send me the registration checklist</button>
-
-              <!-- TODO: replace href with the real privacy policy URL -->
-              <p class="signup-card__legal">By signing up you agree to receive the checklist and occasional landlord updates. See our <a href="#">privacy policy</a>.</p>
-            </form>
-
-            <div class="signup-success" id="signup-success" hidden>
-              <h2 class="signup-card__title signup-success__title" id="signup-success-title" tabindex="-1">Check your inbox</h2>
-              <p class="signup-success__text">The checklist is on its way. Your answer helps us decide what to build and write next, so thank you.</p>
-            </div>
+            <div style="text-align: left" class="sender-form-field" data-sender-form-id="0e03beb590cafc78ylN"></div>
           </div>
         </div>
       </section>

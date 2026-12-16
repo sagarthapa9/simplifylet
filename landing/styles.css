@@ -14,7 +14,6 @@
   --text: #3B4842;
   --muted: #4F5C55;
   --border: #D9D5C8;
-  --field-border: #7C8A83;
   --placeholder: #66736C;
   --dark-card-border: #3C4B43;
   --dark-text: #D5DBD7;
@@ -160,13 +159,6 @@ a:focus-visible {
   background: #0F2E23;
 }
 
-.btn--block {
-  width: 100%;
-  height: 52px;
-  padding: 0 20px;
-  font-size: 17px;
-}
-
 /* Header ----------------------------------------------------------------- */
 
 .site-header__inner {
@@ -286,89 +278,29 @@ a:focus-visible {
 /* Signup card ------------------------------------------------------------ */
 
 .signup-card {
-  flex: 1 1 400px;
+  flex: 1 1 500px;
   min-width: 0;
   max-width: 460px;
   display: flex;
   flex-direction: column;
-  gap: 20px;
-  padding: 32px;
+  padding: 0;
   border: 1px solid var(--border);
   border-radius: var(--radius-xl);
   background: var(--surface);
+  overflow: hidden;
   scroll-margin-top: 24px;
 }
 
-.form-stack {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-
-.signup-card__head {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.signup-card__title {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 26px;
-  line-height: 1.2;
-}
-
-.signup-card__hint {
-  color: var(--text);
-  font-size: 15px;
-  line-height: 1.5;
-}
-
-.signup-card__legal {
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.5;
-}
-
-/* Form fields ------------------------------------------------------------ */
-
-.field {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.field__label {
-  font-size: 15px;
-  font-weight: 600;
-  line-height: 1.4;
-}
-
-.field__optional {
-  color: var(--muted);
-  font-weight: 400;
-}
-
-.field__control {
+.signup-card .sender-form-field,
+.signup-card .sender-form-field > *,
+.signup-card .sender-form-field iframe {
+  display: block;
   width: 100%;
-  height: 48px;
-  padding: 0 14px;
-  border: 1px solid var(--field-border);
-  border-radius: var(--radius-sm);
-  background: var(--surface);
-  color: var(--ink);
-  font-size: 16px;
+  max-width: 100%;
 }
 
-select.field__control {
-  padding: 0 12px;
-}
-
-textarea.field__control {
-  height: auto;
-  padding: 12px 14px;
-  line-height: 1.4;
-  resize: vertical;
+.signup-card .sender-form-field iframe {
+  border: 0;
 }
 
 /* Problem section -------------------------------------------------------- */
@@ -669,7 +601,6 @@ textarea.field__control {
 
   .signup-card {
     max-width: none;
-    padding: 24px;
   }
 
   .problem__inner,
