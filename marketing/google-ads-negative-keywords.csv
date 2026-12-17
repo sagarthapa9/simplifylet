@@ -1,0 +1,29 @@
+Negative keyword,Match type,Reason
+tenant,Broad,Exclude tenant-focused searches
+tenants,Broad,Exclude tenant-focused searches
+renter,Broad,Exclude tenant-focused searches
+renters,Broad,Exclude tenant-focused searches
+tenant rights,Broad,Exclude tenant-focused searches
+tenant advice,Broad,Exclude tenant-focused searches
+council housing,Broad,Exclude tenant-focused searches
+housing benefit,Broad,Exclude tenant-focused searches
+eviction help tenant,Broad,Exclude tenant-focused searches
+apartments for rent,Phrase,Exclude property-seeker searches
+houses to rent,Phrase,Exclude property-seeker searches
+flat to rent,Phrase,Exclude property-seeker searches
+landlord jobs,Phrase,Exclude job seekers
+letting agent jobs,Phrase,Exclude job seekers
+property jobs,Phrase,Exclude job seekers
+salary,Phrase,Exclude job seekers
+course,Phrase,Exclude training seekers
+training,Phrase,Exclude training seekers
+microsoft,Broad,Exclude software support searches
+excel download,Broad,Exclude software support searches
+gov.uk,Phrase,Exclude official-service seekers
+hmrc login,Phrase,Exclude official-service seekers
+rightmove,Broad,Brand exclusion unless deliberately bidding
+zoopla,Broad,Brand exclusion unless deliberately bidding
+openrent,Broad,Brand exclusion unless deliberately bidding
+landlord studio,Broad,Brand exclusion unless deliberately bidding
+lettance,Broad,Brand exclusion unless deliberately bidding
+nrla,Broad,Brand exclusion unless deliberately bidding
