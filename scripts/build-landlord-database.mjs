@@ -142,6 +142,7 @@ function renderDocument(options) {
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}">
   <meta name="theme-color" content="#F7F5EF">
+  <meta name="google-site-verification" content="2RzqeobZAun4qhyHruNU0u2xsE9BzRgr6iRxezFfVTE">
   <link rel="icon" type="image/png" href="${assetBase}assets/favicon.png">
   <link rel="apple-touch-icon" href="${assetBase}assets/favicon.png">
   <link rel="canonical" href="${esc(canonical)}">
