@@ -1528,3 +1528,761 @@ a:focus-visible {
     width: 100%;
   }
 }
+
+/* Landlord database pages ------------------------------------------------ */
+
+.ldb-page {
+  padding-top: 8px;
+  padding-bottom: 72px;
+}
+
+.ldb-page > .ldb-hero,
+.ldb-page > .ldb-facts,
+.ldb-page > .ldb-section,
+.ldb-page > .ldb-cta,
+.ldb-page > .ldb-disclaimer {
+  max-width: 960px;
+}
+
+.breadcrumb__list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  padding: 8px 0 20px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.breadcrumb__list li {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.breadcrumb__list li + li::before {
+  content: "/";
+  color: var(--placeholder);
+}
+
+.breadcrumb__list a {
+  color: var(--green);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.breadcrumb__list a:hover {
+  color: var(--green-dark);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.ldb-hero {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding-bottom: 28px;
+}
+
+.ldb-hero__title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 44px;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.ldb-hero__lead {
+  max-width: 800px;
+  color: var(--text);
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+.ldb-facts {
+  padding: 28px 32px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  background: var(--surface);
+}
+
+.ldb-facts__title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 23px;
+  line-height: 1.25;
+}
+
+.ldb-facts__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 28px;
+  margin: 20px 0 0;
+}
+
+.ldb-fact dt {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.ldb-fact dd {
+  margin: 4px 0 0;
+  color: var(--ink);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.ldb-fact--wide {
+  grid-column: 1 / -1;
+}
+
+.ldb-section {
+  margin-top: 52px;
+}
+
+.ldb-section h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 31px;
+  line-height: 1.2;
+}
+
+.ldb-section__intro {
+  max-width: 780px;
+  margin-top: 12px;
+  color: var(--text);
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+.ldb-subheading {
+  margin-top: 28px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 21px;
+  line-height: 1.3;
+}
+
+.ldb-council-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 22px;
+}
+
+.ldb-council-group {
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--cream);
+}
+
+.ldb-council-group h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 17px;
+  line-height: 1.3;
+}
+
+.ldb-council-group ul {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.ldb-council-group li {
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.ldb-city-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+  padding: 0;
+  list-style: none;
+}
+
+.ldb-city-list li {
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: var(--green-tint);
+  color: var(--green-dark);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.ldb-eligibility {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 22px;
+}
+
+.ldb-eligibility__card {
+  padding: 22px 24px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+.ldb-eligibility__card h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 19px;
+  line-height: 1.3;
+}
+
+.ldb-eligibility__card p {
+  margin-top: 8px;
+  color: var(--text);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.ldb-notes {
+  margin-top: 16px;
+  padding-left: 1.3em;
+  list-style: disc;
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.ldb-notes li {
+  margin-top: 8px;
+  padding-left: 2px;
+}
+
+.ldb-notes li::marker {
+  color: var(--green);
+}
+
+.ldb-source-line {
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.ldb-source-line a,
+.ldb-disclaimer a {
+  color: var(--green);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.ldb-checklist {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 20px;
+  padding: 24px 28px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+.ldb-checklist li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  color: var(--text);
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.ldb-check {
+  flex: none;
+  margin-top: 2px;
+}
+
+.ldb-licensing-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 22px;
+}
+
+.ldb-licensing-card {
+  padding: 22px;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--amber);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+}
+
+.ldb-licensing-card h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1.3;
+}
+
+.ldb-licensing-card p {
+  margin-top: 8px;
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.ldb-faqs {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.ldb-faq {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+}
+
+.ldb-faq summary {
+  position: relative;
+  padding: 17px 48px 17px 20px;
+  color: var(--ink);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.4;
+  cursor: pointer;
+  list-style: none;
+}
+
+.ldb-faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.ldb-faq summary::after {
+  content: "+";
+  position: absolute;
+  top: 50%;
+  right: 20px;
+  transform: translateY(-50%);
+  color: var(--green);
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.ldb-faq[open] summary::after {
+  content: "\2212";
+}
+
+.ldb-faq summary:hover {
+  color: var(--green-dark);
+}
+
+.ldb-faq summary:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 2px;
+  border-radius: var(--radius-md);
+}
+
+.ldb-faq__answer {
+  padding: 0 20px 18px;
+}
+
+.ldb-faq__answer p {
+  color: var(--text);
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+.ldb-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: 52px;
+  padding: 32px;
+  border-radius: var(--radius-xl);
+  background: var(--ink);
+  color: var(--cream);
+}
+
+.ldb-cta__copy {
+  flex: 1 1 420px;
+  min-width: 0;
+}
+
+.ldb-cta__title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 26px;
+  line-height: 1.25;
+}
+
+.ldb-cta__text {
+  max-width: 600px;
+  margin-top: 8px;
+  color: var(--dark-text);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.ldb-cta__button {
+  flex: none;
+  height: 52px;
+  padding: 0 26px;
+  background: var(--amber);
+  color: var(--ink);
+  font-size: 16px;
+  text-decoration: none;
+}
+
+.ldb-cta__button:hover {
+  background: #EDBB7C;
+  color: var(--ink);
+}
+
+.ldb-cta__button:active {
+  background: #D99A4B;
+}
+
+.ldb-region-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 22px;
+  padding: 0;
+  list-style: none;
+}
+
+.ldb-region-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  height: 100%;
+  padding: 16px 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  text-decoration: none;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.ldb-region-card:hover {
+  border-color: var(--green);
+  background: var(--green-tint);
+}
+
+.ldb-region-card--current {
+  border-color: var(--green);
+  background: var(--green-tint);
+}
+
+.ldb-region-card__name {
+  color: var(--green-dark);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 17px;
+  line-height: 1.3;
+}
+
+.ldb-region-card__dates {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.ldb-rollout-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 22px;
+  padding: 0;
+  list-style: none;
+}
+
+.ldb-rollout-grid li {
+  display: flex;
+}
+
+.ldb-rollout-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  text-decoration: none;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.ldb-rollout-card:hover {
+  border-color: var(--green);
+  background: var(--green-tint);
+}
+
+.ldb-rollout-card__name {
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 1.25;
+}
+
+.ldb-rollout-card__dates {
+  color: var(--green-dark);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.ldb-rollout-card__meta {
+  margin-top: auto;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.ldb-disclaimer {
+  margin-top: 40px;
+  padding: 18px 20px;
+  border-left: 4px solid var(--amber);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.ldb-disclaimer strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+@media (max-width: 900px) {
+  .ldb-hero__title {
+    font-size: 38px;
+  }
+
+  .ldb-section h2 {
+    font-size: 28px;
+  }
+
+  .ldb-region-grid,
+  .ldb-rollout-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .ldb-page {
+    padding-bottom: 56px;
+  }
+
+  .ldb-hero__title {
+    font-size: 32px;
+  }
+
+  .ldb-hero__lead {
+    font-size: 17px;
+  }
+
+  .ldb-facts {
+    padding: 22px;
+  }
+
+  .ldb-facts__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .ldb-section {
+    margin-top: 40px;
+  }
+
+  .ldb-section h2 {
+    font-size: 25px;
+  }
+
+  .ldb-subheading {
+    font-size: 19px;
+  }
+
+  .ldb-council-grid,
+  .ldb-eligibility,
+  .ldb-licensing-grid,
+  .ldb-region-grid,
+  .ldb-rollout-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ldb-checklist {
+    padding: 20px;
+  }
+
+  .ldb-faq summary {
+    padding: 15px 44px 15px 16px;
+    font-size: 16px;
+  }
+
+  .ldb-faq summary::after {
+    right: 16px;
+  }
+
+  .ldb-faq__answer {
+    padding: 0 16px 16px;
+  }
+
+  .ldb-cta {
+    margin-top: 40px;
+    padding: 24px;
+  }
+
+  .ldb-cta__title {
+    font-size: 23px;
+  }
+
+  .ldb-cta__button {
+    width: 100%;
+  }
+}
+
+/* Homepage landlord database teaser -------------------------------------- */
+
+.home-regions {
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.home-regions__inner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px 48px;
+  align-items: flex-start;
+  padding-top: 64px;
+  padding-bottom: 72px;
+}
+
+.home-regions__copy {
+  flex: 1 1 320px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.home-regions__title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 32px;
+  line-height: 1.15;
+}
+
+.home-regions__text {
+  max-width: 420px;
+  color: var(--text);
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+.home-regions__cards {
+  flex: 2 1 560px;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 14px;
+}
+
+.home-region-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--cream);
+  text-decoration: none;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.home-region-card:hover {
+  border-color: var(--green);
+  background: var(--green-tint);
+}
+
+.home-region-card__label {
+  color: var(--green);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.home-region-card__name {
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 1.25;
+}
+
+.home-region-card__dates {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.home-region-card--all {
+  border-color: var(--ink);
+  background: var(--ink);
+}
+
+.home-region-card--all:hover {
+  border-color: var(--ink);
+  background: #1E3329;
+}
+
+.home-region-card--all .home-region-card__label {
+  color: var(--amber);
+}
+
+.home-region-card--all .home-region-card__name {
+  color: var(--cream);
+}
+
+.home-region-card--all .home-region-card__dates {
+  color: var(--dark-text);
+}
+
+@media (max-width: 900px) {
+  .home-regions__title {
+    font-size: 29px;
+  }
+}
+
+@media (max-width: 600px) {
+  .home-regions__inner {
+    gap: 24px;
+    padding-top: 48px;
+    padding-bottom: 56px;
+  }
+
+  .home-regions__title {
+    font-size: 26px;
+  }
+
+  .home-regions__text {
+    font-size: 16px;
+  }
+
+  .home-regions__cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

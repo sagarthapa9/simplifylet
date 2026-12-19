@@ -30,3 +30,5 @@ jobs:
           sleep 5
           curl -fsS https://simplifylet.co.uk > /dev/null
           curl -fsS https://simplifylet.co.uk/mtd-check.html > /dev/null
+          curl -fsS https://simplifylet.co.uk/landlord-database/ > /dev/null
+          curl -fsS https://simplifylet.co.uk/landlord-database/west-midlands/ > /dev/null

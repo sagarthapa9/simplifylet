@@ -1,0 +1,10 @@
+{
+  "name": "simplifylet",
+  "private": true,
+  "description": "SimplifyLet static landing site and landlord database page generator",
+  "scripts": {
+    "build:landlord-database": "node scripts/build-landlord-database.mjs",
+    "check:landlord-database": "node scripts/build-landlord-database.mjs --check",
+    "test": "node --test tests/landlord-database.test.js tests/mtd-check.test.js"
+  }
+}
