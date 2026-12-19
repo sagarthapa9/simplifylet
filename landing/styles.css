@@ -2411,6 +2411,7 @@ a:focus-visible {
 }
 
 .f4a-fieldset__legend {
+  margin-bottom: 14px;
   padding: 0 6px;
   color: var(--ink);
   font-size: 14px;
