@@ -29,3 +29,4 @@ jobs:
         run: |
           sleep 5
           curl -fsS https://simplifylet.co.uk > /dev/null
+          curl -fsS https://simplifylet.co.uk/mtd-check.html > /dev/null
