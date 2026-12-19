@@ -110,6 +110,7 @@ const FONTS = `  <link rel="preconnect" href="https://fonts.googleapis.com">
  * @param {string} options.homeHref
  * @param {string} options.hubHref
  * @param {string} options.mtdHref
+ * @param {string} options.form4aHref
  * @param {string} options.privacyHref
  * @param {boolean} options.isHub
  * @param {string} options.content    inner HTML for <main>
@@ -124,6 +125,7 @@ function renderDocument(options) {
     homeHref,
     hubHref,
     mtdHref,
+    form4aHref,
     privacyHref,
     isHub,
     content,
@@ -176,6 +178,7 @@ ${safeJsonLd(jsonLd)}
         </a>
         <nav class="site-nav" aria-label="Main">
           <a class="nav-link" href="${hubHref}"${hubCurrent}>Landlord database</a>
+          <a class="nav-link" href="${form4aHref}">Form 4A calculator</a>
           <a class="nav-link" href="${mtdHref}">MTD check</a>
           <a class="nav-link" href="${homeHref}#signup">Get the registration checklist</a>
         </nav>
@@ -194,6 +197,7 @@ ${content}
         <nav class="site-footer__links" aria-label="Footer">
           <a href="${homeHref}">Home</a>
           <a href="${hubHref}"${hubCurrent}>Landlord database</a>
+          <a href="${form4aHref}">Form 4A calculator</a>
           <a href="${mtdHref}">MTD check</a>
           <a href="${privacyHref}">Privacy policy</a>
         </nav>
@@ -342,6 +346,17 @@ function renderCta(title, signupHref) {
         </section>`;
 }
 
+function renderForm4aTeaser(base) {
+  return `        <section class="ldb-tool-teaser" aria-labelledby="ldb-tool-teaser-title">
+          <div class="ldb-tool-teaser__copy">
+            <p class="ldb-tool-teaser__eyebrow">Free tool</p>
+            <h2 class="ldb-tool-teaser__title" id="ldb-tool-teaser-title">Raising the rent? Check your earliest Form 4A start date</h2>
+            <p class="ldb-tool-teaser__text">From 1 May 2026 private landlords in England use Form 4A for rent increases under the section 13 process. Our free calculator works out the earliest valid start date with 2 months’ notice, the 52-week rule and rent day alignment — no signup needed.</p>
+          </div>
+          <a class="btn btn--primary ldb-tool-teaser__button" href="${base}form-4a-calculator/">Open the Form 4A calculator</a>
+        </section>`;
+}
+
 function renderRegionNav(assetDepth, currentSlug) {
   const links = REGIONS.map((region) => {
     const href = assetDepth === 1 ? `${region.slug}/` : `../${region.slug}/`;
@@ -456,6 +471,8 @@ ${licensingHtml}
 
 ${renderFaqs(region.faqs, `${region.name} landlord database FAQs`, "faqs")}
 
+${renderForm4aTeaser(base)}
+
 ${renderCta(`Get ready before ${region.deadlineDate}`, `${base}index.html#signup`)}
 
 ${renderRegionNav(2, region.slug)}
@@ -471,6 +488,7 @@ ${renderSourceNote()}
     homeHref: `${base}index.html`,
     hubHref: "../",
     mtdHref: `${base}mtd-check.html`,
+    form4aHref: `${base}form-4a-calculator/`,
     privacyHref: `${base}privacy_policy.html`,
     isHub: false,
     content,
@@ -547,6 +565,8 @@ ${renderChecklist()}
 
 ${renderFaqs(HUB_FAQS, "Landlord database FAQs", "faqs")}
 
+${renderForm4aTeaser(base)}
+
 ${renderCta("Get ready for your region’s deadline", `${base}index.html#signup`)}
 
 ${renderRegionNav(1, null)}
@@ -562,6 +582,7 @@ ${renderSourceNote()}
     homeHref: `${base}index.html`,
     hubHref: "./",
     mtdHref: `${base}mtd-check.html`,
+    form4aHref: `${base}form-4a-calculator/`,
     privacyHref: `${base}privacy_policy.html`,
     isHub: true,
     content,
@@ -582,6 +603,7 @@ function renderSitemap(lastmod) {
       changefreq: "monthly",
       priority: "0.8"
     })),
+    { loc: `${SITE_ORIGIN}/form-4a-calculator/`, changefreq: "monthly", priority: "0.8" },
     { loc: `${SITE_ORIGIN}/mtd-check.html`, changefreq: "monthly", priority: "0.8" },
     { loc: `${SITE_ORIGIN}/privacy_policy.html`, changefreq: "yearly", priority: "0.2" }
   ];
