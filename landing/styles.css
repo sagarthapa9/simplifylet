@@ -2400,9 +2400,7 @@ a:focus-visible {
 }
 
 .f4a-fieldset {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
+  display: block;
   margin: 0;
   padding: 18px;
   border: 1px solid var(--border);
@@ -2410,15 +2408,24 @@ a:focus-visible {
   background: var(--cream);
 }
 
+/*
+ * A <legend> sits on the fieldset border and ignores margin/gap in flex
+ * fieldsets. Floating it full-width places it inside the fieldset padding
+ * box as a normal block, so margin-bottom creates real space above .f4a-grid.
+ */
 .f4a-fieldset__legend {
-  margin-bottom: 14px;
-  padding: 0 6px;
+  float: left;
+  width: 100%;
+  margin: 0 0 14px;
+  padding: 0;
   color: var(--ink);
-  font-size: 14px;
+  font-size: 18px;
   font-weight: 600;
+  line-height: 1.4;
 }
 
 .f4a-grid {
+  clear: both;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 14px;
