@@ -161,6 +161,21 @@ a:focus-visible {
 
 /* Header ----------------------------------------------------------------- */
 
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  border-bottom: 1px solid var(--border);
+  background: var(--cream);
+}
+
+@supports (backdrop-filter: blur(8px)) {
+  .site-header {
+    background: rgba(247, 245, 239, 0.94);
+    backdrop-filter: blur(8px);
+  }
+}
+
 .site-header__inner {
   display: flex;
   flex-wrap: wrap;
