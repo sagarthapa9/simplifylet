@@ -24,6 +24,12 @@ import {
   GOV_UK_GUIDANCE_URL,
   countCouncils
 } from "../src/landlord-database/regions.mjs";
+import {
+  GUIDES,
+  GUIDES_LAST_CHECKED_ISO,
+  guideUrl,
+  guidesHubUrl
+} from "../src/content/guides.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
 const ROOT = path.resolve(path.dirname(__filename), "..");
@@ -111,6 +117,7 @@ const FONTS = `  <link rel="preconnect" href="https://fonts.googleapis.com">
  * @param {string} options.hubHref
  * @param {string} options.mtdHref
  * @param {string} options.form4aHref
+ * @param {string} options.guidesHref
  * @param {string} options.privacyHref
  * @param {boolean} options.isHub
  * @param {string} options.content    inner HTML for <main>
@@ -126,6 +133,7 @@ function renderDocument(options) {
     hubHref,
     mtdHref,
     form4aHref,
+    guidesHref,
     privacyHref,
     isHub,
     content,
@@ -181,6 +189,7 @@ ${safeJsonLd(jsonLd)}
           <a class="nav-link" href="${hubHref}"${hubCurrent}>Landlord database</a>
           <a class="nav-link" href="${form4aHref}">Form 4A calculator</a>
           <a class="nav-link" href="${mtdHref}">MTD check</a>
+          <a class="nav-link" href="${guidesHref}">Guides</a>
           <a class="nav-link" href="${homeHref}#signup">Get the registration checklist</a>
         </nav>
       </div>
@@ -200,6 +209,7 @@ ${content}
           <a href="${hubHref}"${hubCurrent}>Landlord database</a>
           <a href="${form4aHref}">Form 4A calculator</a>
           <a href="${mtdHref}">MTD check</a>
+          <a href="${guidesHref}">Guides</a>
           <a href="${privacyHref}">Privacy policy</a>
         </nav>
       </div>
@@ -490,6 +500,7 @@ ${renderSourceNote()}
     hubHref: "../",
     mtdHref: `${base}mtd-check.html`,
     form4aHref: `${base}form-4a-calculator/`,
+    guidesHref: `${base}guides/`,
     privacyHref: `${base}privacy_policy.html`,
     isHub: false,
     content,
@@ -584,6 +595,7 @@ ${renderSourceNote()}
     hubHref: "./",
     mtdHref: `${base}mtd-check.html`,
     form4aHref: `${base}form-4a-calculator/`,
+    guidesHref: `${base}guides/`,
     privacyHref: `${base}privacy_policy.html`,
     isHub: true,
     content,
@@ -604,6 +616,12 @@ function renderSitemap(lastmod) {
       changefreq: "monthly",
       priority: "0.8"
     })),
+    { loc: guidesHubUrl(), changefreq: "monthly", priority: "0.8" },
+    ...GUIDES.map((guide) => ({
+      loc: guideUrl(guide.slug),
+      changefreq: "monthly",
+      priority: "0.8"
+    })),
     { loc: `${SITE_ORIGIN}/form-4a-calculator/`, changefreq: "monthly", priority: "0.8" },
     { loc: `${SITE_ORIGIN}/mtd-check.html`, changefreq: "monthly", priority: "0.8" },
     { loc: `${SITE_ORIGIN}/privacy_policy.html`, changefreq: "yearly", priority: "0.2" }
@@ -612,7 +630,11 @@ function renderSitemap(lastmod) {
     .map(
       (entry) => `  <url>
     <loc>${esc(entry.loc)}</loc>
-    <lastmod>${lastmod}</lastmod>
+    <lastmod>${
+      entry.loc.startsWith(`${SITE_ORIGIN}/guides/`)
+        ? GUIDES_LAST_CHECKED_ISO
+        : lastmod
+    }</lastmod>
     <changefreq>${entry.changefreq}</changefreq>
     <priority>${entry.priority}</priority>
   </url>`

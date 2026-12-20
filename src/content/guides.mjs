@@ -1,0 +1,798 @@
+// @ts-check
+
+/**
+ * Content for the SimplifyLet Landlord Compliance Guides hub and guide pages.
+ * Plain-English summaries for landlords in England, checked against GOV.UK
+ * guidance in December 2026.
+ *
+ * Inline content supports two bits of markup:
+ *   [label](href)   link
+ *   **text**        bold
+ */
+
+/** @typedef {{ label: string, value: string }} GlanceItem */
+/** @typedef {{ q: string, a: string }} Faq */
+/**
+ * @typedef {Object} Block
+ * @property {"p"|"h3"|"ul"|"checklist"} type
+ * @property {string} [text]
+ * @property {string[]} [items]
+ */
+/**
+ * @typedef {Object} GuideSection
+ * @property {string} id
+ * @property {string} title
+ * @property {Block[]} blocks
+ */
+/**
+ * @typedef {Object} Guide
+ * @property {string} slug
+ * @property {string} title
+ * @property {string} seoTitle
+ * @property {string} description
+ * @property {string} category
+ * @property {string} readingTime
+ * @property {string} summary
+ * @property {string} intro
+ * @property {GlanceItem[]} atAGlance
+ * @property {GuideSection[]} sections
+ * @property {Faq[]} faqs
+ */
+
+export const SITE_ORIGIN = "https://simplifylet.co.uk";
+
+/** "Last checked against GOV.UK" metadata shown on the hub and every guide. */
+export const GUIDES_LAST_CHECKED = "December 2026";
+
+/** ISO date used in JSON-LD and the sitemap lastmod value. */
+export const GUIDES_LAST_CHECKED_ISO = "2026-12-19";
+
+export const GUIDES_DISCLAIMER =
+  "Independent guide for landlords in England, not part of GOV.UK. Not legal advice.";
+
+export const GUIDES_LAST_CHECKED_LABEL = `Last checked against GOV.UK: ${GUIDES_LAST_CHECKED}`;
+
+/** @type {Guide[]} */
+export const GUIDES = [
+  {
+    slug: "gas-safety-certificate-landlord-database",
+    title:
+      "Gas Safety Certificate (CP12) Rules for Landlords in England & the Landlord Database",
+    seoTitle:
+      "Gas Safety Certificate (CP12) Rules for Landlords in England & the Landlord Database | SimplifyLet",
+    description:
+      "Annual 12-month Gas Safe check, 28-day tenant copy rule, recording CP12 dates on the landlord database and penalties for missing gas safety records in England.",
+    category: "Gas safety",
+    readingTime: "8 min read",
+    summary:
+      "The annual 12-month Gas Safe check, the 28-day rule for giving tenants a copy, and how to record CP12 details on the GOV.UK landlord database.",
+    intro:
+      "If you rent out a home in England with gas appliances, you must have a Gas Safe registered engineer check them every 12 months and keep the paperwork in order. Since the landlord database began rolling out across England, those certificate dates also need to be recorded on the government’s Register your rental property service. This guide explains the deadlines in plain English, what to send tenants, and how the CP12 fits into the landlord database.",
+    atAGlance: [
+      {
+        label: "Inspection cycle",
+        value:
+          "Every 12 months — annual gas safety check by a Gas Safe registered engineer."
+      },
+      {
+        label: "Tenant copy",
+        value:
+          "Before a new tenant moves in, and within 28 days of the check for existing tenants."
+      },
+      {
+        label: "Record keeping",
+        value: "Keep copies of the CP12 and any repair records for at least 2 years."
+      },
+      {
+        label: "Landlord database",
+        value:
+          "Add certificate dates and details within 28 days of registering, and update within 28 days of any change or renewal."
+      }
+    ],
+    sections: [
+      {
+        id: "what-is-cp12",
+        title: "What a gas safety certificate (CP12) is",
+        blocks: [
+          {
+            type: "p",
+            text: "A gas safety certificate is the written record of an annual gas safety check, usually called a **CP12**. It is issued by a Gas Safe registered engineer after they inspect every gas appliance, flue and pipework that you supply as the landlord."
+          },
+          {
+            type: "p",
+            text: "The check covers things like boilers, gas cookers, fires, water heaters and flues. It is a safety inspection, not a boiler service — a service is a separate job, though many engineers do both in one visit."
+          },
+          {
+            type: "p",
+            text: "You need one for each rental property that has a gas supply. If you own several properties, each one needs its own check and its own certificate."
+          }
+        ]
+      },
+      {
+        id: "12-month-rule",
+        title: "The 12-month inspection rule",
+        blocks: [
+          {
+            type: "p",
+            text: "You must arrange a gas safety check **every 12 months** and make sure there is never a gap of more than 12 months between checks. The engineer records the appliance details, any safety defects and the date the next check is due."
+          },
+          {
+            type: "p",
+            text: "Book the next check before the expiry date so there is no gap. If a check is done shortly before the anniversary, ask the engineer how they have set the next due date — the safest approach is to keep a diary reminder 10 to 11 months after the last check."
+          },
+          {
+            type: "p",
+            text: "Before the visit, tell tenants when the engineer is coming and make sure access is arranged. Keep a note of every appointment and attempted visit in case a tenant refuses access."
+          }
+        ]
+      },
+      {
+        id: "tenant-copies",
+        title: "Giving copies to tenants within 28 days",
+        blocks: [
+          {
+            type: "p",
+            text: "Rules on sharing the record are strict:"
+          },
+          {
+            type: "ul",
+            items: [
+              "**New tenants:** give a copy of the current gas safety certificate **before they move in**.",
+              "**Existing tenants:** give a copy of each new certificate **within 28 days** of the check being carried out.",
+              "**On request:** provide a free copy to a tenant within 28 days if they ask for it.",
+              "**Keeping records:** keep copies of the certificate and any paperwork about repairs for at least **2 years**. Two years is the legal minimum, but keeping records for longer makes the landlord database easier to update later."
+            ]
+          },
+          {
+            type: "p",
+            text: "Send a copy by email or post and keep proof of when you sent it. A dated email or a note of the postal date is enough to show you complied with the 28-day rule."
+          }
+        ]
+      },
+      {
+        id: "landlord-database",
+        title: "Recording CP12 details on the landlord database",
+        blocks: [
+          {
+            type: "p",
+            text: "The government’s **Register your rental property** service — often called the landlord database — requires landlords in England to register themselves and each occupied property they let. When you register, you will be asked for safety certificate evidence, including your gas safety certificate details if the property has a gas supply."
+          },
+          {
+            type: "p",
+            text: "Once you have registered, upload certificate dates and details on the service **within 28 days of registering**. After that, keep the entry current: if a certificate is renewed or anything changes, update the record within 28 days of the change or expiry."
+          },
+          {
+            type: "p",
+            text: "Registration opened in the West Midlands on 15 December 2026 and rolls out region by region. The next deadlines are the [East of England on 15 January 2027](/landlord-database/east-of-england/) (deadline 14 April 2027) and the [East Midlands on 15 February 2027](/landlord-database/east-midlands/) (deadline 14 May 2027). Find your area’s dates on the [landlord database hub](/landlord-database/)."
+          },
+          {
+            type: "p",
+            text: "It costs £65 per property per year, and keeping your records up to date is free. It is worth gathering your CP12, EICR and EPC before you start so registration is quicker — our [EICR guide](/guides/eicr-electrical-safety-rules-landlords-england/) and [EPC guide](/guides/epc-rules-exemptions-landlord-database/) cover the other two certificates."
+          }
+        ]
+      },
+      {
+        id: "penalties",
+        title: "Penalties and possession limits for missing records",
+        blocks: [
+          {
+            type: "p",
+            text: "Failing gas safety duties is taken seriously by the Health and Safety Executive (HSE) and local authorities. Breaches of the gas safety regulations can lead to a fine of up to **£6,000 per breach**, and serious cases can be prosecuted."
+          },
+          {
+            type: "p",
+            text: "Missing gas safety records also affect possession claims. For years a valid gas safety record was a precondition for serving a section 21 notice; section 21 was abolished on 1 May 2026, so landlords now use the possession grounds under the Renters’ Rights Act. A history of missing safety records can undermine a possession claim and attract enforcement action."
+          },
+          {
+            type: "p",
+            text: "On top of that, failing to keep landlord database details current within 28 days can lead to civil penalties of up to £7,000, and local councils can take their own enforcement action."
+          }
+        ]
+      },
+      {
+        id: "checklist",
+        title: "Your gas safety action checklist",
+        blocks: [
+          {
+            type: "checklist",
+            items: [
+              "Book a Gas Safe registered engineer before the 12-month due date.",
+              "Give new tenants a copy of the current CP12 before they move in.",
+              "Give existing tenants a copy of each new CP12 within 28 days of the check.",
+              "Keep the certificate and repair records for at least 2 years.",
+              "Add the certificate dates and details to the landlord database within 28 days of registering.",
+              "Update the landlord database within 28 days whenever the certificate is renewed or expires.",
+              "Link your property to any rent increase plans — check the earliest valid date with the [Form 4A calculator](/form-4a-calculator/) and keep [Making Tax Digital records](/mtd-check.html) in order too."
+            ]
+          }
+        ]
+      }
+    ],
+    faqs: [
+      {
+        q: "Do I need a gas safety certificate for an empty property?",
+        a: "Yes, if the property still has a gas supply and gas appliances. The annual check is tied to the appliances you supply, not to whether someone is currently living there. If there is no gas supply or no gas appliances at all, a CP12 is not required, but keep evidence of that position."
+      },
+      {
+        q: "What can I do if a tenant refuses access for the gas safety check?",
+        a: "You must take all reasonable steps to carry out the check. Write to the tenant giving notice of the appointment, offer alternative times, keep a record of every attempt, and contact them again before the due date. Persistent refusal is worth taking advice on, because the landlord remains responsible for the check."
+      },
+      {
+        q: "What does a gas safety check cover?",
+        a: "A Gas Safe registered engineer checks the gas appliances, flues and pipework you supply as landlord — typically the boiler, cooker, fires and water heaters. The engineer looks for gas leaks, carbon monoxide risks, unsafe fittings and poor ventilation, and records any defects on the CP12."
+      }
+    ]
+  },
+  {
+    slug: "eicr-electrical-safety-rules-landlords-england",
+    title:
+      "EICR Rules for Landlords in England: 5-Year Checks & Landlord Database Upload",
+    seoTitle:
+      "EICR Rules for Landlords in England: 5-Year Checks & Landlord Database Upload | SimplifyLet",
+    description:
+      "Mandatory 5-year EICR checks in England, the 28-day remedial work rule for C1, C2 and FI codes, tenant and council copies, and landlord database uploads.",
+    category: "Electrical safety",
+    readingTime: "8 min read",
+    summary:
+      "Mandatory 5-year EICRs by a qualified person, the 28-day rule for remedial work and written confirmation, copies for tenants and councils, and database uploads.",
+    intro:
+      "Private landlords in England must have the fixed electrical installation of each rental property inspected and tested by a qualified person at least every 5 years. The report — an Electrical Installation Condition Report (EICR) — can flag work that must be done within 28 days. This guide explains what the codes mean, who needs a copy, and how to record valid EICR dates on the landlord database.",
+    atAGlance: [
+      {
+        label: "Inspection cycle",
+        value:
+          "Every 5 years — EICR by a qualified electrician for the fixed electrical installation."
+      },
+      {
+        label: "Remedial work",
+        value:
+          "Within 28 days for C1, C2 or FI codes, with written confirmation from a qualified person."
+      },
+      {
+        label: "Copies",
+        value:
+          "Tenant within 28 days of the inspection (or before move-in); local council within 7 days if requested."
+      },
+      {
+        label: "Landlord database",
+        value:
+          "Add valid EICR dates and details within 28 days of registering, and update within 28 days of any change."
+      }
+    ],
+    sections: [
+      {
+        id: "what-is-eicr",
+        title: "What an EICR is and who can carry it out",
+        blocks: [
+          {
+            type: "p",
+            text: "An **EICR** is a report on the condition of the fixed electrical installation — the wiring, sockets, switches, consumer unit and earthing — in a rental property. It is produced by a qualified person, usually an electrician who is a member of a competent person scheme."
+          },
+          {
+            type: "p",
+            text: "The report grades any problems it finds:"
+          },
+          {
+            type: "ul",
+            items: [
+              "**C1 — danger present:** immediate risk of injury, which should be fixed straight away.",
+              "**C2 — potentially dangerous:** a defect that could become dangerous and needs remedial work.",
+              "**FI — further investigation:** the electrician needs more testing to work out whether a defect is dangerous.",
+              "**C3 — improvement recommended:** not dangerous, but worth fixing when convenient."
+            ]
+          },
+          {
+            type: "p",
+            text: "An EICR is not the same as a portable appliance test (PAT). PAT testing covers appliances that plug in; the EICR covers the wiring and fixed installation."
+          }
+        ]
+      },
+      {
+        id: "five-year-rule",
+        title: "The mandatory 5-year rule",
+        blocks: [
+          {
+            type: "p",
+            text: "Landlords have needed a valid EICR for new tenancies since 1 July 2020 and for all existing tenancies since 1 April 2021. A new inspection and test is required at least **every 5 years**, and sooner if the report says so or if the property has had major electrical work."
+          },
+          {
+            type: "p",
+            text: "Keep a copy of the report and make a note of the next inspection date. If the report gives a shorter review date for a specific part of the installation, follow that date too."
+          },
+          {
+            type: "p",
+            text: "When works are done, ask the electrician for written confirmation — for example minor works or installation certificates — so you can show the report’s findings have been addressed."
+          }
+        ]
+      },
+      {
+        id: "remedial-work",
+        title: "The 28-day rule for remedial work",
+        blocks: [
+          {
+            type: "p",
+            text: "If the EICR identifies a **C1, C2 or FI** code, you must make sure the remedial work is carried out by a qualified person **within 28 days** of the inspection (or within the period stated in the report, if that is sooner)."
+          },
+          {
+            type: "p",
+            text: "After the work is done, obtain **written confirmation** that the remedial work has been completed. Keep that confirmation with the EICR. If the electrician re-inspects and issues an updated report, keep that too so the paper trail is complete."
+          },
+          {
+            type: "p",
+            text: "C3 codes are recommendations rather than legal requirements, but dealing with them at the next opportunity can save bigger bills later."
+          }
+        ]
+      },
+      {
+        id: "sharing-copies",
+        title: "Giving copies to tenants and local councils",
+        blocks: [
+          {
+            type: "p",
+            text: "You must give a copy of the EICR to your tenant **within 28 days** of the inspection, or before a new tenant moves in. If the local council requests a copy, you must provide one **within 7 days** of the request."
+          },
+          {
+            type: "p",
+            text: "Also give the tenant a copy of the written confirmation once any remedial work is done — again within 28 days. Keep proof of when you provided each document in case there is a dispute later."
+          },
+          {
+            type: "p",
+            text: "It is good practice to keep copies with the tenancy file and to take a note of requests from the council, the tenant or any prospective tenant."
+          }
+        ]
+      },
+      {
+        id: "landlord-database",
+        title: "Entering EICR dates on the landlord database",
+        blocks: [
+          {
+            type: "p",
+            text: "The GOV.UK **Register your rental property** service asks for safety certificate evidence when you register a property, including the EICR details. Add the valid EICR date and report details **within 28 days of registering**, and update the entry within 28 days whenever the report is renewed or anything changes."
+          },
+          {
+            type: "p",
+            text: "You can prepare by having the current report to hand before you start. Check your region’s registration window on the [landlord database hub](/landlord-database/): the [East of England](/landlord-database/east-of-england/) opens on 15 January 2027 (deadline 14 April 2027) and the [East Midlands](/landlord-database/east-midlands/) opens on 15 February 2027 (deadline 14 May 2027)."
+          },
+          {
+            type: "p",
+            text: "The fee is £65 per property per year and updates to your records are free. Pair this with our [gas safety certificate guide](/guides/gas-safety-certificate-landlord-database/) and [EPC guide](/guides/epc-rules-exemptions-landlord-database/), and check your [Making Tax Digital position](/mtd-check.html) while your paperwork is out."
+          }
+        ]
+      },
+      {
+        id: "penalties",
+        title: "What happens if the EICR is missing or out of date",
+        blocks: [
+          {
+            type: "p",
+            text: "Local authorities enforce the electrical safety regulations in England. Failing to have a valid EICR, or ignoring remedial work, can lead to a financial penalty of up to **£30,000**. The council can also arrange for the work to be carried out and recover the cost from the landlord."
+          },
+          {
+            type: "p",
+            text: "A missing or expired report can also count against you in enforcement action and in possession proceedings under the Renters’ Rights Act. As with gas safety, keeping the landlord database record current within 28 days matters too — the landlord database itself carries penalties of up to £7,000 for failing to register."
+          }
+        ]
+      },
+      {
+        id: "checklist",
+        title: "Your EICR action checklist",
+        blocks: [
+          {
+            type: "checklist",
+            items: [
+              "Check the date of the last EICR and diarise the 5-year renewal.",
+              "Book a qualified person to inspect and test the fixed installation.",
+              "If the report shows C1, C2 or FI codes, complete remedial work within 28 days.",
+              "Get written confirmation from the electrician when remedial work is done.",
+              "Give the tenant the EICR within 28 days (or before they move in) and keep proof of sending.",
+              "Send a copy to the local council within 7 days if they ask for one.",
+              "Enter valid EICR dates and details on the landlord database within 28 days of registering and after every renewal.",
+              "If you are planning a rent increase, check the earliest valid start date with the [Form 4A calculator](/form-4a-calculator/)."
+            ]
+          }
+        ]
+      }
+    ],
+    faqs: [
+      {
+        q: "Is an EICR the same as PAT testing?",
+        a: "No. An EICR covers the fixed wiring and installation — sockets, switches, the consumer unit and earthing — and is required at least every 5 years for rented homes in England. PAT testing covers portable appliances that plug in and is a separate exercise."
+      },
+      {
+        q: "Do I need an EICR if the property is empty between tenancies?",
+        a: "You need a valid EICR whenever the property is let. If a report is still within its 5-year validity, it remains your evidence. If the report has expired, get a new inspection before the next tenancy starts."
+      },
+      {
+        q: "What should I do if the EICR has C3 codes?",
+        a: "C3 means improvement is recommended, not that the installation is dangerous. You do not have to complete C3 work within 28 days, but fixing it at the next opportunity is sensible and can prevent bigger problems later."
+      }
+    ]
+  },
+  {
+    slug: "epc-rules-exemptions-landlord-database",
+    title:
+      "EPC Rules for Rental Properties in England: Minimum Ratings, Exemptions & Registration",
+    seoTitle:
+      "EPC Rules for Rental Properties in England: Minimum Ratings, Exemptions & Registration | SimplifyLet",
+    description:
+      "Minimum EPC Band E for rentals in England, 10-year validity, exempting a property on the PRS Exemptions Register, higher standards direction, and landlord database details.",
+    category: "Energy efficiency",
+    readingTime: "9 min read",
+    summary:
+      "The minimum Band E rating, 10-year validity, how PRS exemptions are registered, upcoming higher-standard proposals, and what the landlord database needs.",
+    intro:
+      "Almost every private rental home in England needs a valid Energy Performance Certificate (EPC), and since 2020 the minimum rating has been Band E. There are exemptions, but they must be evidenced properly and, in most cases, registered on the PRS Exemptions Register. This guide walks through the current rules, the exemption routes and how EPC details fit into the landlord database.",
+    atAGlance: [
+      {
+        label: "Minimum rating",
+        value:
+          "EPC Band E for domestic private rentals in England (and Wales) unless a valid exemption applies."
+      },
+      {
+        label: "Validity",
+        value: "10 years — after that the property needs a new EPC."
+      },
+      {
+        label: "Exemptions",
+        value:
+          "Cost cap, wall insulation and third-party consent exemptions last 5 years and must be registered on the PRS Exemptions Register."
+      },
+      {
+        label: "Landlord database",
+        value:
+          "Add EPC evidence and details when you register, and update the record within 28 days of any change."
+      }
+    ],
+    sections: [
+      {
+        id: "what-is-epc",
+        title: "What an EPC is and when you need one",
+        blocks: [
+          {
+            type: "p",
+            text: "An **Energy Performance Certificate** rates a property from A (most efficient) to G (least efficient). It is produced by an accredited energy assessor and registered on the national EPC register. The certificate also includes recommended improvements."
+          },
+          {
+            type: "p",
+            text: "You must provide a valid EPC to tenants before a tenancy starts and include the rating in the property’s marketing. It must be available before you advertise or let the property."
+          },
+          {
+            type: "p",
+            text: "EPCs for domestic rentals are valid for **10 years** from the date they are produced."
+          }
+        ]
+      },
+      {
+        id: "minimum-band-e",
+        title: "The current minimum Band E requirement",
+        blocks: [
+          {
+            type: "p",
+            text: "Under the Minimum Energy Efficiency Standards (MEES), private landlords in England and Wales cannot grant a new tenancy or continue letting a domestic property with an EPC rating of **F or G** unless a valid exemption is in place. The Band E minimum has applied to new lets since 1 April 2018 and to all existing tenancies since 1 April 2020."
+          },
+          {
+            type: "p",
+            text: "If your property is Band E or above, you are compliant today. If it is Band F or G, you need to carry out eligible energy efficiency improvements or register an exemption before the tenancy runs."
+          },
+          {
+            type: "p",
+            text: "The cheapest improvements are usually loft insulation, cavity wall insulation, draught-proofing and heating controls. The EPC’s recommendation report shows typical costs and estimated savings."
+          }
+        ]
+      },
+      {
+        id: "upcoming-standards",
+        title: "Upcoming consultations and direction on higher standards",
+        blocks: [
+          {
+            type: "p",
+            text: "The government has set out its direction of travel towards higher minimum standards for the private rented sector, including proposals for rentals to reach **EPC Band C by 2030**. Those plans have been subject to consultation and the detail — including cost caps and exemptions — is not yet final."
+          },
+          {
+            type: "p",
+            text: "Treat proposals as a signal to plan ahead, not as law you can rely on today. Check GOV.UK for the current position before spending money, and keep any existing EPC so you can compare ratings as you improve the property."
+          },
+          {
+            type: "p",
+            text: "If higher standards are confirmed, the cost cap and exemptions are likely to be updated too. Reviewing your property now makes that transition easier."
+          }
+        ]
+      },
+      {
+        id: "exemptions",
+        title: "How to register a valid PRS exemption",
+        blocks: [
+          {
+            type: "p",
+            text: "There are three main exemption routes. Each must be supported by evidence, and each lasts for **5 years** before it needs reviewing:"
+          },
+          {
+            type: "ul",
+            items: [
+              "**Cost cap:** if the cheapest recommended improvements to reach Band E would cost more than **£3,500** (including VAT), you can register a cost-cap exemption. Keep quotes and the EPC recommendation report as evidence.",
+              "**Wall insulation:** if the property is suitable for cavity or solid wall insulation only in a case where the measure would be inappropriate, you can claim a wall insulation exemption. This usually needs written advice from a qualified installer or assessor.",
+              "**Third-party consent:** where consent is needed from a third party — for example a tenant refusing wall insulation, or a mortgage lender or freeholder refusing permission — record that refusal."
+            ]
+          },
+          {
+            type: "p",
+            text: "Register the exemption on the government’s **PRS Exemptions Register** before relying on it. Some listed buildings are exempt without registration where compliance would unacceptably alter the property’s character or appearance, but keep evidence of why the exemption applies; if you are unsure, take advice."
+          },
+          {
+            type: "p",
+            text: "A registered exemption is tied to the property and the landlord who registered it. If you sell the property or the exemption expires, check whether it still applies."
+          }
+        ]
+      },
+      {
+        id: "landlord-database",
+        title: "What the landlord database requires for EPCs",
+        blocks: [
+          {
+            type: "p",
+            text: "The GOV.UK **Register your rental property** service asks for EPC evidence when you register each occupied property, so have the current certificate and its rating to hand. Add the EPC details when you register, and update the landlord database within 28 days if the certificate is renewed or the rating changes."
+          },
+          {
+            type: "p",
+            text: "Registration is rolling out across England. The [East of England](/landlord-database/east-of-england/) window opens on 15 January 2027 with a deadline of 14 April 2027, and the [East Midlands](/landlord-database/east-midlands/) opens on 15 February 2027 with a deadline of 14 May 2027. See all nine regions and their dates on the [landlord database hub](/landlord-database/)."
+          },
+          {
+            type: "p",
+            text: "It costs £65 per property per year. Safety certificates sit alongside the EPC in the same registration: read our guides to the [gas safety certificate](/guides/gas-safety-certificate-landlord-database/) and [EICR](/guides/eicr-electrical-safety-rules-landlords-england/), and check your [Making Tax Digital obligations](/mtd-check.html)."
+          }
+        ]
+      },
+      {
+        id: "penalties",
+        title: "Penalties for a missing EPC or invalid exemption",
+        blocks: [
+          {
+            type: "p",
+            text: "Local authorities enforce the EPC and MEES rules. Failing to have a valid EPC or letting a property below Band E without a registered exemption can lead to a penalty of up to **£5,000** per breach. There are separate penalties for failing to provide an EPC when required."
+          },
+          {
+            type: "p",
+            text: "Exemptions that are not properly registered or evidenced are easy to challenge during enforcement. Keep the EPC, quotes, consent refusals and the register entry together in your property file."
+          }
+        ]
+      },
+      {
+        id: "checklist",
+        title: "Your EPC action checklist",
+        blocks: [
+          {
+            type: "checklist",
+            items: [
+              "Find the current EPC and check its rating and expiry date.",
+              "If the rating is F or G, get quotes for improvements to reach Band E.",
+              "If the cost cap or another exemption applies, register it on the PRS Exemptions Register.",
+              "Keep the EPC, quotes and any consent refusals with the property file.",
+              "Give a valid EPC to tenants before the tenancy starts.",
+              "Add EPC evidence and details to the landlord database when you register.",
+              "Update the landlord database within 28 days of a renewal or rating change.",
+              "Before raising the rent, check the earliest valid date with the [Form 4A calculator](/form-4a-calculator/)."
+            ]
+          }
+        ]
+      }
+    ],
+    faqs: [
+      {
+        q: "Does my rental property need to be EPC Band C now?",
+        a: "No. The current minimum for domestic private rentals in England and Wales is Band E unless a valid exemption is registered. Proposals for a higher Band C standard by 2030 have been consulted on, but check GOV.UK for the confirmed rules before acting."
+      },
+      {
+        q: "How long does an EPC last?",
+        a: "A domestic EPC is valid for 10 years. If it has expired, you need a new assessment by an accredited energy assessor before letting or marketing the property."
+      },
+      {
+        q: "What if I own a listed building?",
+        a: "Listed buildings can be exempt from the minimum rating requirement where carrying out the improvements would unacceptably alter the building’s character or appearance. The rules are technical, so keep written evidence and take advice if you are unsure."
+      }
+    ]
+  },
+  {
+    slug: "deposit-protection-prescribed-information-checklist",
+    title:
+      "Tenancy Deposit Protection Rules: 30-Day Deadline & Prescribed Information Checklist",
+    seoTitle:
+      "Tenancy Deposit Protection Rules: 30-Day Deadline & Prescribed Information Checklist | SimplifyLet",
+    description:
+      "Protect tenancy deposits in a government-approved scheme within 30 calendar days, serve Prescribed Information on time, prove service and avoid 1x to 3x deposit penalties.",
+    category: "Tenancy deposits",
+    readingTime: "8 min read",
+    summary:
+      "Protect deposits within 30 calendar days in an approved scheme, serve Prescribed Information on time, prove service, and record protection details on the landlord database.",
+    intro:
+      "When you take a tenancy deposit for an assured shorthold or assured tenancy in England, it must be protected in a government-approved scheme within 30 calendar days — and the tenant must receive the Prescribed Information within the same 30-day window. These deadlines are strict, and getting them wrong can cost you far more than the deposit itself. This guide sets out the rules, the paperwork checklist and how deposit details fit into the landlord database.",
+    atAGlance: [
+      {
+        label: "Protect the deposit",
+        value:
+          "Within 30 calendar days of receiving it, in DPS, MyDeposits, TDS or another approved scheme."
+      },
+      {
+        label: "Serve Prescribed Information",
+        value:
+          "Within 30 calendar days of receiving the deposit, to the tenant and any guarantor."
+      },
+      {
+        label: "Penalties",
+        value:
+          "A court can order the deposit returned plus compensation of 1x to 3x the deposit (between £1,000 and £5,000 in some cases)."
+      },
+      {
+        label: "Landlord database",
+        value:
+          "Record deposit protection details when you register and update within 28 days of any change."
+      }
+    ],
+    sections: [
+      {
+        id: "approved-schemes",
+        title: "Choosing a government-approved deposit scheme",
+        blocks: [
+          {
+            type: "p",
+            text: "Deposits for assured tenancies in England must be protected in one of the government-approved tenancy deposit schemes: the **Deposit Protection Service (DPS)**, **MyDeposits** or the **Tenancy Deposit Scheme (TDS)**."
+          },
+          {
+            type: "p",
+            text: "Each scheme offers a **custodial** option (the scheme holds the money) or an **insured** option (you hold the money and pay insurance to the scheme). Both satisfy the law; pick the one that fits how you manage your properties and keep the scheme’s confirmation safe."
+          },
+          {
+            type: "p",
+            text: "If a deposit is paid by a guarantor or someone else on the tenant’s behalf, it is still a tenancy deposit and the same rules apply."
+          }
+        ]
+      },
+      {
+        id: "protect-within-30-days",
+        title: "The 30-calendar-day protection deadline",
+        blocks: [
+          {
+            type: "p",
+            text: "You must protect the deposit **within 30 calendar days of receiving it**. Calendar days include weekends and bank holidays, so count every day from the date the money reaches you."
+          },
+          {
+            type: "p",
+            text: "If you use a letting agent, check who actually receives the deposit and when. The landlord remains responsible for making sure the deadline is met, so ask for the scheme receipt and note the date."
+          },
+          {
+            type: "p",
+            text: "Once protected, the scheme will give you a certificate or confirmation showing the amount, the property address and the date of protection. Save it to your property file."
+          }
+        ]
+      },
+      {
+        id: "prescribed-information",
+        title: "Serving the Prescribed Information within 30 days",
+        blocks: [
+          {
+            type: "p",
+            text: "Within the same **30-day window** you must serve the **Prescribed Information** on the tenant and on any person who paid the deposit (for example, a guarantor). The Prescribed Information must include:"
+          },
+          {
+            type: "ul",
+            items: [
+              "The landlord’s and tenant’s names and contact details.",
+              "The property address and the amount of the deposit.",
+              "The name, address and contact details of the deposit scheme, and how the deposit is held.",
+              "The scheme’s terms and conditions, and its dispute resolution procedure.",
+              "A statement confirming that the Prescribed Information is accurate to the best of your knowledge.",
+              "The scheme’s official Prescribed Information leaflet and the signed acknowledgement where required."
+            ]
+          },
+          {
+            type: "p",
+            text: "Most schemes provide a template for the Prescribed Information — use it, fill in every field, and send it with the scheme leaflet. Keep a copy of what you sent."
+          },
+          {
+            type: "p",
+            text: "If the tenancy is renewed or replaced, re-serve the Prescribed Information and check whether the scheme requires the deposit to be re-protected. Re-serving within 30 days of the renewal avoids arguments later."
+          }
+        ]
+      },
+      {
+        id: "proof-of-service",
+        title: "Proof-of-service best practices",
+        blocks: [
+          {
+            type: "p",
+            text: "If a dispute reaches court, you will need to show **when** and **how** you served the Prescribed Information. Good practice includes:"
+          },
+          {
+            type: "ul",
+            items: [
+              "Email the Prescribed Information and ask the tenant to reply confirming receipt.",
+              "Send a signed paper copy by first-class post or hand-deliver it, and note the date.",
+              "Keep read receipts, delivery records and a dated copy of exactly what was sent.",
+              "Store the scheme certificate, Prescribed Information and proof of service together for the whole tenancy and afterwards while a dispute is possible."
+            ]
+          },
+          {
+            type: "p",
+            text: "A short covering note listing the enclosed documents and the date sent is simple and very persuasive evidence."
+          }
+        ]
+      },
+      {
+        id: "penalties",
+        title: "Financial penalties: 1x to 3x the deposit",
+        blocks: [
+          {
+            type: "p",
+            text: "If you fail to protect the deposit or fail to serve the Prescribed Information correctly, the tenant can apply to the county court. The court can order you to repay the deposit, or pay it into a scheme, and to pay the tenant compensation of **between 1x and 3x the amount of the deposit**."
+          },
+          {
+            type: "p",
+            text: "The court has discretion over the amount within that range. In addition, a failure to comply affects possession proceedings — before section 21 was abolished on 1 May 2026 a landlord could not serve a valid section 21 notice while in breach, and under the Renters’ Rights Act a history of non-compliance can still undermine a possession claim."
+          },
+          {
+            type: "p",
+            text: "Failing to register on the landlord database or update within 28 days carries its own penalties of up to £7,000."
+          }
+        ]
+      },
+      {
+        id: "landlord-database",
+        title: "Recording deposit protection details on the landlord database",
+        blocks: [
+          {
+            type: "p",
+            text: "The GOV.UK **Register your rental property** service asks for details of the tenancy, including the deposit. Keep the scheme name, protection date and amount ready when you register the property, and update the landlord database within 28 days if the deposit details change — for example, on renewal or when the tenancy ends."
+          },
+          {
+            type: "p",
+            text: "Check when your region opens on the [landlord database hub](/landlord-database/). The [East of England](/landlord-database/east-of-england/) opens on 15 January 2027 (deadline 14 April 2027) and the [East Midlands](/landlord-database/east-midlands/) opens on 15 February 2027 (deadline 14 May 2027)."
+          },
+          {
+            type: "p",
+            text: "It costs £65 per property per year and updates are free. Pair this guide with our [gas safety certificate guide](/guides/gas-safety-certificate-landlord-database/), [EICR guide](/guides/eicr-electrical-safety-rules-landlords-england/) and [EPC guide](/guides/epc-rules-exemptions-landlord-database/) to get your file ready, and use the [Form 4A calculator](/form-4a-calculator/) and [MTD check](/mtd-check.html) for your other landlord admin."
+          }
+        ]
+      },
+      {
+        id: "checklist",
+        title: "Your deposit protection action checklist",
+        blocks: [
+          {
+            type: "checklist",
+            items: [
+              "Count 30 calendar days from the date you receive the deposit.",
+              "Protect the deposit in an approved scheme within those 30 days.",
+              "Save the scheme certificate or confirmation.",
+              "Serve the Prescribed Information and scheme leaflet on the tenant and any guarantor within 30 days.",
+              "Keep dated proof of how and when you served the documents.",
+              "Re-serve the Prescribed Information if the tenancy is renewed.",
+              "Record the deposit protection details on the landlord database and update them within 28 days of any change.",
+              "Check the earliest valid start date for any rent increase using the [Form 4A calculator](/form-4a-calculator/)."
+            ]
+          }
+        ]
+      }
+    ],
+    faqs: [
+      {
+        q: "Do the 30 days include weekends and bank holidays?",
+        a: "Yes. The deadline is 30 calendar days, so weekends and bank holidays count. Start counting from the day after you receive the deposit and aim to protect it and serve the Prescribed Information as early as possible."
+      },
+      {
+        q: "Who must receive the Prescribed Information?",
+        a: "The tenant and anyone else who paid the deposit, such as a guarantor. If there are joint tenants, serve it on each of them and keep proof of service for every person."
+      },
+      {
+        q: "Do I need to re-serve Prescribed Information when a tenancy renews?",
+        a: "Yes. It is safest to re-serve the Prescribed Information within 30 days of any renewal or replacement tenancy, and to check whether the scheme requires the deposit to be re-protected. Keep the new proof of service with your records."
+      }
+    ]
+  }
+];
+
+export function guideUrl(slug) {
+  return `${SITE_ORIGIN}/guides/${slug}/`;
+}
+
+export function guidesHubUrl() {
+  return `${SITE_ORIGIN}/guides/`;
+}

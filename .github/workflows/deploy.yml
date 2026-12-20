@@ -32,3 +32,5 @@ jobs:
           curl -fsS https://simplifylet.co.uk/mtd-check.html > /dev/null
           curl -fsS https://simplifylet.co.uk/landlord-database/ > /dev/null
           curl -fsS https://simplifylet.co.uk/landlord-database/west-midlands/ > /dev/null
+          curl -fsS https://simplifylet.co.uk/guides/ > /dev/null
+          curl -fsS https://simplifylet.co.uk/guides/gas-safety-certificate-landlord-database/ > /dev/null

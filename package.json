@@ -3,9 +3,11 @@
   "private": true,
   "description": "SimplifyLet static landing site and landlord database page generator",
   "scripts": {
-    "build": "node scripts/build-landlord-database.mjs",
+    "build": "node scripts/build-landlord-database.mjs && node scripts/build-guides.mjs",
     "build:landlord-database": "node scripts/build-landlord-database.mjs",
+    "build:guides": "node scripts/build-guides.mjs",
     "check:landlord-database": "node scripts/build-landlord-database.mjs --check",
-    "test": "node --test tests/landlord-database.test.js tests/mtd-check.test.js tests/form-4a-calculator.test.js"
+    "check:guides": "node scripts/build-guides.mjs --check",
+    "test": "node --test tests/landlord-database.test.js tests/mtd-check.test.js tests/form-4a-calculator.test.js tests/guides.test.js"
   }
 }
