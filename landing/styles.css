@@ -3636,3 +3636,38 @@ a:focus-visible {
     width: 100%;
   }
 }
+
+/* Homepage FAQ ----------------------------------------------------------- */
+
+.home-faq {
+  border-top: 1px solid var(--border);
+  background: var(--cream);
+}
+
+.home-faq__inner {
+  max-width: 960px;
+  padding-top: 64px;
+  padding-bottom: 72px;
+}
+
+.home-faq__title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 32px;
+  line-height: 1.15;
+}
+
+.home-faq__list {
+  margin-top: 24px;
+}
+
+@media (max-width: 600px) {
+  .home-faq__inner {
+    padding-top: 48px;
+    padding-bottom: 56px;
+  }
+
+  .home-faq__title {
+    font-size: 27px;
+  }
+}
