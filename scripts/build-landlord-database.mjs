@@ -118,6 +118,7 @@ const FONTS = `  <link rel="preconnect" href="https://fonts.googleapis.com">
  * @param {string} options.mtdHref
  * @param {string} options.form4aHref
  * @param {string} options.guidesHref
+ * @param {string} options.taxGuideHref
  * @param {string} options.privacyHref
  * @param {boolean} options.isHub
  * @param {string} options.content    inner HTML for <main>
@@ -134,6 +135,7 @@ function renderDocument(options) {
     mtdHref,
     form4aHref,
     guidesHref,
+    taxGuideHref,
     privacyHref,
     isHub,
     content,
@@ -190,6 +192,7 @@ ${safeJsonLd(jsonLd)}
           <a class="nav-link" href="${form4aHref}">Form 4A calculator</a>
           <a class="nav-link" href="${mtdHref}">MTD check</a>
           <a class="nav-link" href="${guidesHref}">Guides</a>
+          <a class="nav-link" href="${taxGuideHref}">April 2027 tax changes</a>
           <a class="nav-link" href="${homeHref}#signup">Get the registration checklist</a>
         </nav>
       </div>
@@ -210,6 +213,7 @@ ${content}
           <a href="${form4aHref}">Form 4A calculator</a>
           <a href="${mtdHref}">MTD check</a>
           <a href="${guidesHref}">Guides</a>
+          <a href="${taxGuideHref}">April 2027 tax changes</a>
           <a href="${privacyHref}">Privacy policy</a>
         </nav>
       </div>
@@ -501,6 +505,7 @@ ${renderSourceNote()}
     mtdHref: `${base}mtd-check.html`,
     form4aHref: `${base}form-4a-calculator/`,
     guidesHref: `${base}guides/`,
+    taxGuideHref: `${base}guides/april-2027-landlord-tax-changes/`,
     privacyHref: `${base}privacy_policy.html`,
     isHub: false,
     content,
@@ -596,6 +601,7 @@ ${renderSourceNote()}
     mtdHref: `${base}mtd-check.html`,
     form4aHref: `${base}form-4a-calculator/`,
     guidesHref: `${base}guides/`,
+    taxGuideHref: `${base}guides/april-2027-landlord-tax-changes/`,
     privacyHref: `${base}privacy_policy.html`,
     isHub: true,
     content,
@@ -624,6 +630,7 @@ function renderSitemap(lastmod) {
     })),
     { loc: `${SITE_ORIGIN}/form-4a-calculator/`, changefreq: "monthly", priority: "0.8" },
     { loc: `${SITE_ORIGIN}/mtd-check.html`, changefreq: "monthly", priority: "0.8" },
+    { loc: `${SITE_ORIGIN}/landlord-tax-estimator.html`, changefreq: "monthly", priority: "0.8" },
     { loc: `${SITE_ORIGIN}/privacy_policy.html`, changefreq: "yearly", priority: "0.2" }
   ];
   const urls = entries

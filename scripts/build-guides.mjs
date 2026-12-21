@@ -1,7 +1,7 @@
 // @ts-check
 
 /**
- * Static site generator for the SimplifyLet Landlord Compliance Guides hub
+ * Static site generator for the SimplifyLet Landlord Guides hub
  * and the individual guide pages under /guides/[slug]/.
  *
  * Usage:
@@ -114,6 +114,7 @@ function renderDocument(options) {
     mtdHref,
     form4aHref,
     guidesHref,
+    taxGuideHref,
     privacyHref,
     guidesCurrent,
     ogType = "website",
@@ -171,6 +172,7 @@ ${safeJsonLd(jsonLd)}
           <a class="nav-link" href="${form4aHref}">Form 4A calculator</a>
           <a class="nav-link" href="${mtdHref}">MTD check</a>
           <a class="nav-link" href="${guidesHref}"${guidesCurrentAttr}>Guides</a>
+          <a class="nav-link" href="${taxGuideHref}">April 2027 tax changes</a>
           <a class="nav-link" href="${homeHref}#signup">Get the registration checklist</a>
         </nav>
       </div>
@@ -191,6 +193,7 @@ ${content}
           <a href="${form4aHref}">Form 4A calculator</a>
           <a href="${mtdHref}">MTD check</a>
           <a href="${guidesHref}"${guidesCurrentAttr}>Guides</a>
+          <a href="${taxGuideHref}">April 2027 tax changes</a>
           <a href="${privacyHref}">Privacy policy</a>
         </nav>
       </div>
@@ -295,6 +298,38 @@ ${items}
 ${items}
             </ul>`;
       }
+      if (block.type === "table") {
+        const caption = block.caption
+          ? `\n                <caption class="visually-hidden">${esc(block.caption)}</caption>`
+          : "";
+        const headers = (block.headers || [])
+          .map((header) => `                    <th scope="col">${esc(header)}</th>`)
+          .join("\n");
+        const rows = (block.rows || [])
+          .map((row) => {
+            const cells = row
+              .map((cell, index) =>
+                index === 0
+                  ? `<th scope="row">${renderInline(cell, assetBase)}</th>`
+                  : `<td>${renderInline(cell, assetBase)}</td>`
+              )
+              .join("");
+            return `                  <tr>${cells}</tr>`;
+          })
+          .join("\n");
+        return `            <div class="guide-table-wrap">
+              <table class="guide-table">${caption}
+                <thead>
+                  <tr>
+${headers}
+                  </tr>
+                </thead>
+                <tbody>
+${rows}
+                </tbody>
+              </table>
+            </div>`;
+      }
       return "";
     })
     .join("\n");
@@ -325,11 +360,11 @@ function renderRelatedGuides(currentSlug, assetBase) {
     .join("\n");
 
   return `        <section class="ldb-section guide-related" id="related-guides" aria-labelledby="related-guides-title">
-          <h2 id="related-guides-title">Related landlord compliance guides</h2>
+          <h2 id="related-guides-title">Related landlord guides</h2>
           <ul class="guide-grid guide-grid--related">
 ${cards}
           </ul>
-          <p class="guide-related__more"><a href="${rewriteHref("/guides/", assetBase)}">See all landlord compliance guides</a></p>
+          <p class="guide-related__more"><a href="${rewriteHref("/guides/", assetBase)}">See all landlord guides</a></p>
         </section>`;
 }
 
@@ -367,6 +402,19 @@ ${renderBlocks(section.blocks, base)}
     )
     .join("\n");
 
+  const toolTeaserHtml = guide.toolTeaser
+    ? `            <aside class="guide-hero__tool">
+              <section class="ldb-tool-teaser guide-tool-teaser" aria-labelledby="guide-tool-teaser-title">
+                <div class="ldb-tool-teaser__copy">
+                  <p class="ldb-tool-teaser__eyebrow">${esc(guide.toolTeaser.eyebrow)}</p>
+                  <h2 class="ldb-tool-teaser__title" id="guide-tool-teaser-title">${esc(guide.toolTeaser.title)}</h2>
+                  <p class="ldb-tool-teaser__text">${renderInline(guide.toolTeaser.text, base)}</p>
+                </div>
+                <a class="btn btn--primary ldb-tool-teaser__button" href="${esc(rewriteHref(guide.toolTeaser.href, base))}">${esc(guide.toolTeaser.button)}</a>
+              </section>
+            </aside>`
+    : "";
+
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -390,15 +438,17 @@ ${renderBlocks(section.blocks, base)}
         </nav>
 
         <article class="guide-article">
-          <header class="guide-hero">
-            <p class="guide-hero__meta"><span class="guide-tag">${esc(guide.category)}</span><span>${esc(guide.readingTime)}</span><span>${esc(GUIDES_LAST_CHECKED_LABEL)}</span></p>
-            <h1 class="guide-hero__title" id="guide-title">${esc(guide.title)}</h1>
-            <p class="guide-hero__lead">${esc(guide.intro)}</p>
-            <p class="guide-disclaimer">${esc(GUIDES_DISCLAIMER)}</p>
-          </header>
+          <header class="guide-hero${guide.toolTeaser ? " guide-hero--with-tool" : ""}">
+            <div class="guide-hero__main">
+              <p class="guide-hero__meta"><span class="guide-tag">${esc(guide.category)}</span><span>${esc(guide.readingTime)}</span><span>${esc(GUIDES_LAST_CHECKED_LABEL)}</span></p>
+              <h1 class="guide-hero__title" id="guide-title">${esc(guide.title)}</h1>
+              <p class="guide-hero__lead">${esc(guide.intro)}</p>
+              <p class="guide-disclaimer">${esc(GUIDES_DISCLAIMER)}</p>
+            </div>
+${toolTeaserHtml ? toolTeaserHtml + "\n" : ""}          </header>
 
           <section class="guide-glance" aria-labelledby="glance-title">
-            <h2 class="guide-glance__title" id="glance-title">At a glance: key statutory timeframes</h2>
+            <h2 class="guide-glance__title" id="glance-title">${esc(guide.glanceTitle || "At a glance: key statutory timeframes")}</h2>
             <dl class="guide-glance__grid">
 ${glanceItems}
             </dl>
@@ -431,6 +481,7 @@ ${renderGuideCta(base)}
     mtdHref: `${base}mtd-check.html`,
     form4aHref: `${base}form-4a-calculator/`,
     guidesHref: "../",
+    taxGuideHref: "../april-2027-landlord-tax-changes/",
     privacyHref: `${base}privacy_policy.html`,
     guidesCurrent: true,
     ogType: "article",
@@ -447,9 +498,9 @@ function renderGuidesHubPage() {
   const base = "../";
   const canonical = guidesHubUrl();
   const title =
-    "Landlord Compliance Guides for England: gas, EICR, EPC & deposits | SimplifyLet";
+    "Landlord Guides for England: April 2027 Tax Changes, Gas, EICR, EPC & Deposits | SimplifyLet";
   const description =
-    "Plain-English landlord compliance guides for England: gas safety certificates, EICR electrical checks, EPC rules and exemptions, and tenancy deposit protection deadlines.";
+    "Plain-English landlord guides for England: the April 2027 tax changes and tax estimator, gas safety certificates, EICR electrical checks, EPC rules and exemptions, and tenancy deposit protection deadlines.";
 
   const cards = GUIDES.map(
     (guide) => `            <li>
@@ -467,7 +518,7 @@ function renderGuidesHubPage() {
     "@graph": [
       {
         "@type": "CollectionPage",
-        name: "Landlord Compliance Guides",
+        name: "Landlord Guides for England",
         description,
         url: canonical,
         inLanguage: "en-GB",
@@ -483,7 +534,7 @@ function renderGuidesHubPage() {
       ]),
       {
         "@type": "ItemList",
-        name: "Landlord compliance guides for England",
+        name: "Landlord guides for England",
         itemListElement: GUIDES.map((guide, index) => ({
           "@type": "ListItem",
           position: index + 1,
@@ -503,15 +554,15 @@ function renderGuidesHubPage() {
         </nav>
 
         <section class="ldb-hero" aria-labelledby="guides-title">
-          <p class="hero__badge">Landlord compliance · England</p>
-          <h1 class="ldb-hero__title" id="guides-title">Landlord Compliance Guides for England</h1>
-          <p class="ldb-hero__lead">Plain-English guides to the safety certificates, energy ratings and deposit paperwork every landlord in England needs to keep in order — and the dates to record on the government’s landlord database. Free to read, no signup required.</p>
+          <p class="hero__badge">Landlord guides · England</p>
+          <h1 class="ldb-hero__title" id="guides-title">Landlord Guides for England</h1>
+          <p class="ldb-hero__lead">Plain-English guides to safety certificates, deposits, the April 2027 tax changes and the dates to record on the government’s landlord database — plus free tools including the 2027 landlord tax estimator. Free to read, no signup required.</p>
           <p class="guide-hero__meta"><span>${esc(GUIDES_LAST_CHECKED_LABEL)}</span></p>
           <p class="guide-disclaimer">${esc(GUIDES_DISCLAIMER)}</p>
         </section>
 
         <section class="ldb-section" id="guides-list" aria-labelledby="guides-list-title">
-          <h2 id="guides-list-title">Landlord compliance guides</h2>
+          <h2 id="guides-list-title">Landlord guides</h2>
           <ul class="guide-grid">
 ${cards}
           </ul>
@@ -542,6 +593,13 @@ ${cards}
                 <span class="guide-tool-card__text">See whether Making Tax Digital for Income Tax applies to you and when.</span>
               </a>
             </li>
+            <li>
+              <a class="guide-tool-card" href="../landlord-tax-estimator.html">
+                <span class="guide-tool-card__label">Free tool</span>
+                <span class="guide-tool-card__name">2027 landlord tax estimator</span>
+                <span class="guide-tool-card__text">Compare your 2026/27 and 2027/28 property tax, Section 24 credit and real cash profit.</span>
+              </a>
+            </li>
           </ul>
         </section>
 
@@ -560,6 +618,7 @@ ${renderGuideCta(base)}
     mtdHref: `${base}mtd-check.html`,
     form4aHref: `${base}form-4a-calculator/`,
     guidesHref: "./",
+    taxGuideHref: "april-2027-landlord-tax-changes/",
     privacyHref: `${base}privacy_policy.html`,
     guidesCurrent: true,
     content,
