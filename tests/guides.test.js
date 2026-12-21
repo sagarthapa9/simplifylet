@@ -496,4 +496,32 @@ test("every site page has the April 2027 tax changes header and footer menu item
       `${file}: missing footer menu item`
     );
   }
+
+  // Scan every live HTML page so newly added pages cannot miss the menu item.
+  function allHtmlFiles(dir) {
+    const results = [];
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) results.push(...allHtmlFiles(full));
+      else if (entry.name.endsWith(".html")) results.push(full);
+    }
+    return results;
+  }
+  const livePages = allHtmlFiles(LANDING).filter(
+    (file) => path.basename(file) !== "sender-signup.html"
+  );
+  assert.ok(livePages.length >= 20, "expected to scan all live site pages");
+  for (const file of livePages) {
+    const html = read(file);
+    assert.match(
+      html,
+      /<a class="nav-link" href="[^"]*april-2027-landlord-tax-changes\/">April 2027 tax changes<\/a>/,
+      `${path.relative(ROOT, file)}: missing April 2027 header menu item`
+    );
+    assert.match(
+      html,
+      /<a href="[^"]*april-2027-landlord-tax-changes\/">April 2027 tax changes<\/a>/,
+      `${path.relative(ROOT, file)}: missing April 2027 footer menu item`
+    );
+  }
 });
