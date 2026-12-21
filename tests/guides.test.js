@@ -36,9 +36,20 @@ const EXPECTED_GUIDES = [
   }
 ];
 
+const TAX_GUIDE = {
+  slug: "april-2027-landlord-tax-changes",
+  title: "How the April 2027 Property Tax Changes Affect Landlords",
+  seoTitle:
+    "April 2027 Landlord Tax Changes Explained (24%, 44% & 49% Rates) | SimplifyLet",
+  description:
+    "From 6 April 2027, rental profit tax rates rise to 24%, 44% and 49% in England, Wales and Northern Ireland. See how the new rules, Section 24 relief and £30,000 MTD threshold affect self-managing landlords."
+};
+
+const ALL_GUIDES = [...EXPECTED_GUIDES, TAX_GUIDE];
+
 const LAST_CHECKED = "Last checked against GOV.UK: December 2026";
 const DISCLAIMER =
-  "Independent guide for landlords in England, not part of GOV.UK. Not legal advice.";
+  "Independent guide for landlords in England, not part of GOV.UK. General information only, not legal or tax advice.";
 
 function read(file) {
   return fs.readFileSync(file, "utf8");
@@ -139,7 +150,7 @@ function esc(text) {
 test("generated guides output on disk is up to date with the content module", async () => {
   const { buildGuideOutputs } = await import("../scripts/build-guides.mjs");
   const outputs = await buildGuideOutputs();
-  assert.equal(outputs.size, 5);
+  assert.equal(outputs.size, 6);
   for (const [file, expected] of outputs) {
     assert.equal(
       read(file),
@@ -149,9 +160,9 @@ test("generated guides output on disk is up to date with the content module", as
   }
 });
 
-test("guides hub and all 4 guide pages exist", () => {
+test("guides hub and all 5 guide pages exist", () => {
   assert.ok(fs.existsSync(hubPagePath()), "missing guides hub");
-  for (const guide of EXPECTED_GUIDES) {
+  for (const guide of ALL_GUIDES) {
     assert.ok(
       fs.existsSync(guidePagePath(guide.slug)),
       `missing guide page for ${guide.slug}`
@@ -167,7 +178,7 @@ test("every guide page has unique title, description, H1, canonical and required
 
   const pages = [
     { file: hubPagePath(), canonical: "https://simplifylet.co.uk/guides/" },
-    ...EXPECTED_GUIDES.map((guide) => ({
+    ...ALL_GUIDES.map((guide) => ({
       file: guidePagePath(guide.slug),
       canonical: `https://simplifylet.co.uk/guides/${guide.slug}/`
     }))
@@ -202,7 +213,7 @@ test("every guide page has unique title, description, H1, canonical and required
   assert.equal(canonicals.size, pages.length, "canonicals must be unique");
 });
 
-test("each guide has its required title, statutory timeframe, 3 FAQs and internal CTAs", () => {
+test("each compliance guide has its required title, statutory timeframe, 3 FAQs and internal CTAs", () => {
   for (const guide of EXPECTED_GUIDES) {
     const html = read(guidePagePath(guide.slug));
 
@@ -252,7 +263,7 @@ test("each guide has its required title, statutory timeframe, 3 FAQs and interna
 });
 
 test("guide pages carry Article, FAQPage and BreadcrumbList JSON-LD", () => {
-  for (const guide of EXPECTED_GUIDES) {
+  for (const guide of ALL_GUIDES) {
     const html = read(guidePagePath(guide.slug));
     const canonical = `https://simplifylet.co.uk/guides/${guide.slug}/`;
     const docs = extractJsonLd(html);
@@ -266,7 +277,7 @@ test("guide pages carry Article, FAQPage and BreadcrumbList JSON-LD", () => {
 
     const faq = findGraphNode(html, "FAQPage");
     assert.ok(faq, `${guide.slug}: FAQPage missing`);
-    assert.equal(faq.mainEntity.length, 3, `${guide.slug}: expected exactly 3 FAQs`);
+    assert.ok(faq.mainEntity.length >= 3, `${guide.slug}: expected at least 3 FAQs`);
     for (const q of faq.mainEntity) {
       assert.equal(q["@type"], "Question");
       assert.ok(q.name && q.name.length > 5);
@@ -301,20 +312,21 @@ test("hub lists all guides with category, reading time, last checked and tool li
     "hub CollectionPage missing"
   );
 
-  for (const guide of EXPECTED_GUIDES) {
+  for (const guide of ALL_GUIDES) {
     assert.ok(html.includes(`href="${guide.slug}/"`), `hub missing link to ${guide.slug}`);
     assert.ok(html.includes(esc(guide.title)), `hub missing title for ${guide.slug}`);
   }
   assert.ok(html.includes("href=\"../landlord-database/\""));
   assert.ok(html.includes("href=\"../form-4a-calculator/\""));
   assert.ok(html.includes("href=\"../mtd-check.html\""));
+  assert.ok(html.includes("href=\"../landlord-tax-estimator.html\""));
   assert.ok(/min read/.test(html), "hub missing reading times");
 });
 
 test("all local links on guides pages resolve to existing files", () => {
   const pages = [
     hubPagePath(),
-    ...EXPECTED_GUIDES.map((guide) => guidePagePath(guide.slug))
+    ...ALL_GUIDES.map((guide) => guidePagePath(guide.slug))
   ];
   for (const page of pages) {
     const html = read(page);
@@ -334,16 +346,20 @@ test("all local links on guides pages resolve to existing files", () => {
   }
 });
 
-test("sitemap includes the guides hub and all 4 guide URLs", () => {
+test("sitemap includes the guides hub, all 5 guide URLs and the tax estimator", () => {
   const sitemap = read(path.join(LANDING, "sitemap.xml"));
   const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
   assert.ok(locs.includes("https://simplifylet.co.uk/guides/"));
-  for (const guide of EXPECTED_GUIDES) {
+  for (const guide of ALL_GUIDES) {
     assert.ok(
       locs.includes(`https://simplifylet.co.uk/guides/${guide.slug}/`),
       `sitemap missing ${guide.slug}`
     );
   }
+  assert.ok(
+    locs.includes("https://simplifylet.co.uk/landlord-tax-estimator.html"),
+    "sitemap missing landlord tax estimator"
+  );
   assert.equal(new Set(locs).size, locs.length, "sitemap has duplicate URLs");
 });
 
@@ -351,12 +367,16 @@ test("site header, footer and homepage feature the guides", () => {
   const home = read(path.join(LANDING, "index.html"));
   assert.ok(home.includes('href="guides/"'), "homepage missing guides hub link");
   assert.ok(home.includes("Latest Landlord Guides"), "homepage missing guides block");
-  for (const guide of EXPECTED_GUIDES) {
+  for (const guide of ALL_GUIDES) {
     assert.ok(
       home.includes(`href="guides/${guide.slug}/"`),
       `homepage missing link to ${guide.slug}`
     );
   }
+  assert.ok(
+    home.includes('href="landlord-tax-estimator.html"'),
+    "homepage missing link to the landlord tax estimator"
+  );
 
   for (const file of [
     "index.html",
@@ -387,4 +407,93 @@ test("site header, footer and homepage feature the guides", () => {
     ldbRegion.includes('href="../../guides/"'),
     "landlord database region page missing Guides link"
   );
+});
+
+test("April 2027 landlord tax guide has the required metadata, tables, figures and links", () => {
+  const html = read(guidePagePath(TAX_GUIDE.slug));
+  assert.equal(extractTitle(html), TAX_GUIDE.seoTitle);
+  assert.equal(extractMeta(html, "description"), TAX_GUIDE.description);
+  assert.equal(extractH1s(html)[0], TAX_GUIDE.title);
+  assert.ok(html.includes("Tax &amp; Accounting"), "missing category");
+  assert.ok(html.includes("8 min read"), "missing reading time");
+  assert.ok(html.includes("Last checked against GOV.UK: December 2026"));
+
+  // Rate table and worked example content.
+  for (const text of [
+    "24%", "44%", "45%", "49%", "£12,570", "£37,700", "£50,270", "£125,140",
+    "£15,000", "£6,000 (40%)", "£6,600 (44%)", "−£1,200 (20%)", "−£1,440 (24%)",
+    "£4,800", "£5,160", "£4,200", "£3,840", "£360 more tax per year",
+    "£30,000", "Section 24", "Making Tax Digital"
+  ]) {
+    assert.ok(html.includes(text), `tax guide missing content: ${text}`);
+  }
+  assert.ok(html.includes('<table class="guide-table">'), "missing guide table");
+  assert.ok(html.includes("What are the new property tax rates from April 2027?"));
+  assert.ok(html.includes("Worked example: Higher-rate landlord with a mortgage"));
+  assert.ok(html.includes("Practical steps to prepare before April 2027"));
+  assert.ok(html.includes("Official GOV.UK sources &amp; further reading"));
+
+  // Internal links and estimator teaser.
+  assert.ok(html.includes('href="../../landlord-tax-estimator.html"'));
+  assert.ok(html.includes("Open the tax estimator"));
+  assert.ok(html.includes('class="guide-hero guide-hero--with-tool"'));
+  assert.ok(
+    html.indexOf('id="guide-tool-teaser-title"') < html.indexOf('id="glance-title"'),
+    "tax estimator section should appear in the hero above the at-a-glance box"
+  );
+  assert.ok(
+    html.indexOf('id="guide-tool-teaser-title"') < html.indexOf('id="new-property-tax-rates-title"'),
+    "tax estimator section should appear before the guide sections"
+  );
+  assert.ok(html.includes('href="../../mtd-check.html"'));
+  assert.ok(html.includes('href="../../form-4a-calculator/"'));
+  assert.ok(html.includes("https://www.gov.uk/income-tax-rates"));
+  assert.ok(html.includes("https://www.gov.uk/renting-out-a-property"));
+});
+
+test("landlord tax estimator page exists and is linked from the guides hub", () => {
+  const estimator = path.join(LANDING, "landlord-tax-estimator.html");
+  assert.ok(fs.existsSync(estimator), "missing landlord tax estimator page");
+  const html = read(estimator);
+  assert.ok(html.includes("2027 Landlord Tax"));
+  assert.ok(html.includes("Making Tax Digital"));
+  assert.ok(html.includes("Section 24"));
+});
+
+test("every site page has the April 2027 tax changes header and footer menu item", () => {
+  const pages = [
+    { file: "index.html", href: "guides/april-2027-landlord-tax-changes/" },
+    { file: "mtd-check.html", href: "guides/april-2027-landlord-tax-changes/" },
+    { file: "privacy_policy.html", href: "guides/april-2027-landlord-tax-changes/" },
+    { file: "thank_you.html", href: "guides/april-2027-landlord-tax-changes/" },
+    { file: "landlord-tax-estimator.html", href: "guides/april-2027-landlord-tax-changes/" },
+    { file: "form-4a-calculator/index.html", href: "../guides/april-2027-landlord-tax-changes/" },
+    { file: "landlord-database/index.html", href: "../guides/april-2027-landlord-tax-changes/" },
+    { file: "guides/index.html", href: "april-2027-landlord-tax-changes/" }
+  ];
+  for (const guide of ALL_GUIDES) {
+    pages.push({ file: `guides/${guide.slug}/index.html`, href: "../april-2027-landlord-tax-changes/" });
+  }
+  const regions = fs
+    .readdirSync(path.join(LANDING, "landlord-database"), { withFileTypes: true })
+    .filter((entry) => entry.isDirectory())
+    .map((entry) => entry.name);
+  for (const slug of regions) {
+    pages.push({
+      file: `landlord-database/${slug}/index.html`,
+      href: "../../guides/april-2027-landlord-tax-changes/"
+    });
+  }
+
+  for (const { file, href } of pages) {
+    const html = read(path.join(LANDING, file));
+    assert.ok(
+      html.includes(`<a class="nav-link" href="${href}">April 2027 tax changes</a>`),
+      `${file}: missing header menu item`
+    );
+    assert.ok(
+      html.includes(`<a href="${href}">April 2027 tax changes</a>`),
+      `${file}: missing footer menu item`
+    );
+  }
 });

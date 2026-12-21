@@ -8,6 +8,6 @@
     "build:guides": "node scripts/build-guides.mjs",
     "check:landlord-database": "node scripts/build-landlord-database.mjs --check",
     "check:guides": "node scripts/build-guides.mjs --check",
-    "test": "node --test tests/landlord-database.test.js tests/mtd-check.test.js tests/form-4a-calculator.test.js tests/guides.test.js"
+    "test": "node --test tests/landlord-database.test.js tests/mtd-check.test.js tests/form-4a-calculator.test.js tests/guides.test.js tests/landlord-tax-estimator.test.js"
   }
 }

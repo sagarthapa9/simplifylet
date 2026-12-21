@@ -1,0 +1,1991 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2027 Landlord Tax Impact Estimator | SimplifyLet</title>
+  <meta name="description" content="Free 2027 landlord tax impact estimator for individual landlords in England, Wales and Northern Ireland. Compare 2026/27 and 2027/28 property tax, the Section 24 finance cost credit, real cash profit and Making Tax Digital status.">
+  <meta name="theme-color" content="#F9FAF9">
+  <meta name="google-site-verification" content="2RzqeobZAun4qhyHruNU0u2xsE9BzRgr6iRxezFfVTE">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/favicon.png">
+  <link rel="canonical" href="https://simplifylet.co.uk/landlord-tax-estimator.html">
+
+  <meta property="og:title" content="2027 Landlord Tax Impact Estimator | SimplifyLet">
+  <meta property="og:description" content="Compare estimated property tax and real cash profit for 2026/27 and 2027/28, including the Section 24 credit and a Making Tax Digital check.">
+  <meta property="og:url" content="https://simplifylet.co.uk/landlord-tax-estimator.html">
+  <meta property="og:site_name" content="SimplifyLet">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="2027 Landlord Tax Impact Estimator | SimplifyLet">
+  <meta name="twitter:description" content="Compare estimated property tax and real cash profit for 2026/27 and 2027/28, including the Section 24 credit and a Making Tax Digital check.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "2027 Landlord Tax Impact Estimator",
+      "description": "Free estimator for individual landlords in England, Wales and Northern Ireland comparing 2026/27 and 2027/28 property tax, Section 24 relief and Making Tax Digital status.",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web",
+      "url": "https://simplifylet.co.uk/landlord-tax-estimator.html",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "GBP"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How does the estimator work out my 2027/28 property tax?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It applies your £12,570 Personal Allowance and the 20% basic-rate band to your salary, pension or other non-property income first. Taxable rental profit (gross rent minus allowable expenses) is then stacked on top and taxed at 20%, 40% or 45% for 2026/27, or 24%, 44% or 49% for 2027/28. The Personal Allowance tapers by £1 for every £2 of total net income over £100,000."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How is mortgage interest treated in the calculation?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Mortgage interest is not deducted from rental profit. Instead, you get a Section 24 finance cost tax credit equal to 20% (2026/27) or 24% (2027/28) of the lowest of your mortgage interest, your rental profit, or your adjusted total income above the Personal Allowance."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does my salary affect the tax on my rental profit?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Non-property income uses the Personal Allowance and lower tax bands first, so rental profit is taxed on top. If your salary already exceeds £50,270, every pound of taxable rental profit falls into the higher property rate: 40% in 2026/27 and 44% from 6 April 2027. Above £125,140 it is taxed at the additional rate, 45% or 49%."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the Making Tax Digital check use rent or profit?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It uses gross rental income — your share of rent collected before expenses. Gross rental income over £50,000 is already in scope from 6 April 2026, and over £30,000 is in scope from 6 April 2027. HMRC's qualifying income also includes self-employment turnover, which this estimator does not include."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Who is this estimator for?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It is an illustrative estimate for individual landlords in England, Wales and Northern Ireland. It does not cover Scotland's devolved income tax, limited companies, partnerships, brought-forward losses or other reliefs, and it is not personal tax advice."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are my figures saved or sent anywhere?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Everything is calculated in your browser and your figures are not sent to SimplifyLet or stored. If you refresh or close the page, the figures are cleared."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+
+  <style>
+    /* ==========================================================================
+       SimplifyLet — 2027 Landlord Tax Impact Estimator
+       Single-file, zero-dependency page.
+       ========================================================================== */
+
+    :root {
+      --green: #1F5E4A;
+      --green-dark: #164536;
+      --green-deep: #0F3025;
+      --green-tint: #E8F1ED;
+      --gold: #E0A458;
+      --gold-dark: #A86E22;
+      --gold-tint: #FBF1E2;
+      --bg: #F9FAF9;
+      --white: #FFFFFF;
+      --slate: #1A2421;
+      --muted: #52605B;
+      --border: #D9E3DE;
+      --border-strong: #BFCFC8;
+      --danger: #B42318;
+      --radius: 16px;
+      --shadow: 0 1px 2px rgba(26, 36, 33, 0.04), 0 10px 30px rgba(26, 36, 33, 0.05);
+      --font: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--slate);
+      font-family: var(--font);
+      font-size: 16px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    h1, h2, h3, p, ul, ol {
+      margin: 0;
+    }
+
+    ul, ol {
+      padding: 0;
+      list-style: none;
+    }
+
+    img, svg {
+      display: block;
+    }
+
+    button, input {
+      font: inherit;
+      color: inherit;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    a {
+      color: var(--green);
+      text-underline-offset: 3px;
+    }
+
+    a:hover {
+      color: var(--green-dark);
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--gold-dark);
+      outline-offset: 2px;
+    }
+
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .skip-link {
+      position: absolute;
+      top: -100px;
+      left: 16px;
+      z-index: 100;
+      padding: 10px 16px;
+      border-radius: 8px;
+      background: var(--slate);
+      color: var(--white);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .skip-link:focus {
+      top: 12px;
+      color: var(--white);
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding-left: 16px;
+      padding-right: 16px;
+    }
+
+    /* Header — matches the standard simplifylet.co.uk header ---------------- */
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      border-bottom: 1px solid var(--border);
+      background: rgba(249, 250, 249, 0.95);
+    }
+
+    @supports (backdrop-filter: blur(10px)) {
+      .site-header {
+        backdrop-filter: blur(10px);
+      }
+    }
+
+    .site-header__inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 16px;
+      padding-top: 12px;
+      padding-bottom: 12px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      flex: none;
+      border-radius: 4px;
+      text-decoration: none;
+    }
+
+    .brand__logo {
+      display: block;
+      width: auto;
+      height: 52px;
+    }
+
+    .site-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 2px 16px;
+    }
+
+    .site-nav .nav-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 40px;
+      padding: 8px 2px;
+      color: var(--green);
+      font-size: 0.86rem;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .site-nav .nav-link:hover {
+      color: var(--green-dark);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .site-nav .nav-link[aria-current="page"] {
+      color: var(--green-dark);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    /* Hero ------------------------------------------------------------------- */
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(140deg, var(--green) 0%, var(--green-dark) 100%);
+      color: var(--white);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      top: -170px;
+      right: -130px;
+      width: 360px;
+      height: 360px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(224, 164, 88, 0.3), rgba(224, 164, 88, 0) 68%);
+      pointer-events: none;
+    }
+
+    .hero__inner {
+      position: relative;
+      z-index: 1;
+      padding-top: 38px;
+      padding-bottom: 44px;
+    }
+
+    .hero__eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      color: #F5D6A5;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+    }
+
+    .hero__eyebrow::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gold);
+      flex: none;
+    }
+
+    .hero__title {
+      max-width: 780px;
+      font-size: clamp(2rem, 7.4vw, 3.3rem);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.038em;
+    }
+
+    .hero__title span {
+      color: var(--gold);
+    }
+
+    .hero__lead {
+      max-width: 660px;
+      margin-top: 14px;
+      color: #DDEDE6;
+      font-size: 1rem;
+      line-height: 1.55;
+    }
+
+    .hero__meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 20px;
+    }
+
+    .hero__meta li {
+      padding: 5px 10px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      color: #E8F3EE;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    /* Layout ----------------------------------------------------------------- */
+
+    .calculator {
+      padding-top: 22px;
+      padding-bottom: 6px;
+    }
+
+    .layout {
+      display: grid;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .card {
+      min-width: 0;
+      padding: 20px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--white);
+      box-shadow: var(--shadow);
+    }
+
+    .section-title {
+      color: var(--slate);
+      font-size: 1.25rem;
+      font-weight: 800;
+      line-height: 1.25;
+      letter-spacing: -0.025em;
+    }
+
+    .section-subtitle {
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: 0.88rem;
+      line-height: 1.45;
+    }
+
+    .eyebrow {
+      margin-bottom: 2px;
+      color: var(--gold-dark);
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    /* Inputs ----------------------------------------------------------------- */
+
+    .inputs-card__head {
+      margin-bottom: 4px;
+    }
+
+    .field {
+      margin-top: 18px;
+    }
+
+    .field__label {
+      display: block;
+      color: var(--slate);
+      font-size: 0.92rem;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .field__help {
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 0.82rem;
+      line-height: 1.45;
+    }
+
+    .money-control {
+      display: flex;
+      align-items: stretch;
+      margin-top: 8px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 12px;
+      background: var(--white);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .money-control:focus-within {
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px rgba(31, 94, 74, 0.16);
+    }
+
+    .money-control.is-invalid {
+      border-color: var(--danger);
+      box-shadow: 0 0 0 3px rgba(180, 35, 24, 0.12);
+    }
+
+    .money-control__prefix {
+      display: flex;
+      align-items: center;
+      flex: none;
+      padding: 0 11px 0 14px;
+      border-right: 1px solid var(--border);
+      border-radius: 10px 0 0 10px;
+      background: var(--green-tint);
+      color: var(--green);
+      font-weight: 800;
+    }
+
+    .money-control input {
+      flex: 1;
+      width: 100%;
+      min-width: 0;
+      padding: 12px 14px;
+      border: 0;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--slate);
+      font-size: 1.05rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .money-control input:focus {
+      outline: none;
+    }
+
+    .money-control input::placeholder {
+      color: #7D8A85;
+      font-weight: 500;
+    }
+
+    .field__error {
+      margin-top: 6px;
+      color: var(--danger);
+      font-size: 0.82rem;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    .form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 10px;
+      font-weight: 700;
+      line-height: 1.3;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .btn--ghost {
+      padding: 10px 14px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--white);
+      color: var(--green);
+      font-size: 0.85rem;
+    }
+
+    .btn--ghost:hover {
+      border-color: var(--green);
+      background: var(--green-tint);
+    }
+
+    .privacy-note {
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: 0.76rem;
+      line-height: 1.45;
+    }
+
+    .noscript-note {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border: 1px solid #CBE0D7;
+      border-radius: 10px;
+      background: var(--green-tint);
+      color: var(--green-dark);
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    /* Results ---------------------------------------------------------------- */
+
+    .results {
+      display: grid;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .results__head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 2px 2px 0;
+    }
+
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border: 1px solid #CFE2DA;
+      border-radius: 999px;
+      background: var(--green-tint);
+      color: var(--green);
+      font-size: 0.72rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .live-pill::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 0 3px rgba(31, 94, 74, 0.15);
+    }
+
+    .impact-card {
+      position: relative;
+      overflow: hidden;
+      padding: 22px;
+      border-radius: var(--radius);
+      background: linear-gradient(135deg, var(--green) 0%, var(--green-deep) 100%);
+      box-shadow: 0 14px 34px rgba(22, 69, 54, 0.2);
+      color: var(--white);
+    }
+
+    .impact-card::after {
+      content: "";
+      position: absolute;
+      top: -58px;
+      right: -48px;
+      width: 180px;
+      height: 180px;
+      border: 28px solid rgba(224, 164, 88, 0.16);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .impact-card__body,
+    .impact-card__note {
+      position: relative;
+      z-index: 1;
+    }
+
+    .impact-card__eyebrow {
+      color: #F5D6A5;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      line-height: 1.4;
+      text-transform: uppercase;
+    }
+
+    .impact-card__figure {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 2px 8px;
+      margin-top: 8px;
+      color: var(--white);
+      font-size: clamp(2.15rem, 9vw, 3.1rem);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.04em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .impact-card__per {
+      color: #D9EBE3;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0;
+    }
+
+    .impact-card__monthly {
+      margin-top: 8px;
+      color: #DCEDE6;
+      font-size: 0.95rem;
+    }
+
+    .impact-card__monthly strong {
+      color: var(--white);
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .impact-card__note {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
+      color: #CFE3DA;
+      font-size: 0.82rem;
+      line-height: 1.5;
+    }
+
+    .impact-card__note strong {
+      color: var(--white);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .mtd-card {
+      padding: 17px 20px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--white);
+      box-shadow: var(--shadow);
+    }
+
+    .mtd-card__head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 12px;
+    }
+
+    .mtd-card__title {
+      color: var(--muted);
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+    }
+
+    .mtd-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 0.79rem;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .mtd-badge::before {
+      content: "";
+      flex: none;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .mtd-badge--ok {
+      border: 1px solid #CBE0D7;
+      background: var(--green-tint);
+      color: var(--green-dark);
+    }
+
+    .mtd-badge--due {
+      border: 1px solid #D99A42;
+      background: var(--gold);
+      color: var(--slate);
+    }
+
+    .mtd-badge--now {
+      border: 1px solid var(--green);
+      background: var(--green);
+      color: var(--white);
+    }
+
+    .mtd-badge--neutral {
+      border: 1px solid var(--border);
+      background: #EEF1EF;
+      color: var(--muted);
+    }
+
+    .mtd-card__detail {
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 0.87rem;
+      line-height: 1.5;
+    }
+
+    .table-card {
+      padding: 18px 20px 16px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--white);
+      box-shadow: var(--shadow);
+    }
+
+    .table-card__title {
+      color: var(--slate);
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+    }
+
+    .table-wrap {
+      margin-top: 12px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      color: var(--slate);
+      font-size: 0.85rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .compare-table th,
+    .compare-table td {
+      padding: 10px 6px;
+      border-bottom: 1px solid #E7EDEA;
+      vertical-align: top;
+    }
+
+    .compare-table thead th {
+      padding-top: 4px;
+      border-bottom: 1.5px solid var(--border-strong);
+      color: var(--muted);
+      font-size: 0.71rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-align: right;
+      text-transform: uppercase;
+    }
+
+    .compare-table thead th:first-child {
+      padding-left: 0;
+      text-align: left;
+    }
+
+    .compare-table th[scope="row"] {
+      width: 46%;
+      padding-left: 0;
+      font-weight: 600;
+      line-height: 1.35;
+      text-align: left;
+    }
+
+    .compare-table td {
+      font-weight: 600;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .compare-table tbody tr:last-child th,
+    .compare-table tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .compare-table .row-net th,
+    .compare-table .row-net td {
+      background: var(--green-tint);
+      color: var(--green-dark);
+      font-weight: 800;
+    }
+
+    .compare-table .row-net th {
+      padding-left: 8px;
+      border-radius: 8px 0 0 8px;
+    }
+
+    .compare-table .row-net td:last-child {
+      padding-right: 8px;
+      border-radius: 0 8px 8px 0;
+    }
+
+    .compare-table .row-cash th,
+    .compare-table .row-cash td {
+      padding-top: 12px;
+      border-top: 1.5px solid var(--border-strong);
+    }
+
+    .compare-table .is-negative {
+      color: var(--danger);
+    }
+
+    .table-note {
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 0.77rem;
+      line-height: 1.45;
+    }
+
+    .disclaimer {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 14px 15px;
+      border: 1px solid #EDD3AC;
+      border-left: 4px solid var(--gold-dark);
+      border-radius: 12px;
+      background: var(--gold-tint);
+    }
+
+    .disclaimer svg {
+      flex: none;
+      margin-top: 1px;
+      color: var(--gold-dark);
+    }
+
+    .disclaimer p {
+      color: #453720;
+      font-size: 0.82rem;
+      line-height: 1.5;
+    }
+
+    .disclaimer strong {
+      color: #342912;
+      font-weight: 700;
+    }
+
+    /* Explainer -------------------------------------------------------------- */
+
+    .explainer {
+      padding-top: 20px;
+      padding-bottom: 40px;
+    }
+
+    .explainer__grid {
+      display: grid;
+      gap: 16px;
+    }
+
+    .explainer__card h2 {
+      margin-bottom: 12px;
+      color: var(--slate);
+      font-size: 1.08rem;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+    }
+
+    .info-list {
+      display: grid;
+      gap: 9px;
+    }
+
+    .info-list li {
+      position: relative;
+      padding-left: 17px;
+      color: var(--muted);
+      font-size: 0.86rem;
+      line-height: 1.5;
+    }
+
+    .info-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.52em;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--gold);
+    }
+
+    .info-list strong {
+      color: var(--slate);
+      font-weight: 700;
+    }
+
+    .rates-table {
+      width: 100%;
+      border-collapse: collapse;
+      color: var(--slate);
+      font-size: 0.86rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .rates-table th,
+    .rates-table td {
+      padding: 9px 6px;
+      border-bottom: 1px solid #E7EDEA;
+      text-align: right;
+    }
+
+    .rates-table thead th {
+      border-bottom: 1.5px solid var(--border-strong);
+      color: var(--muted);
+      font-size: 0.71rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .rates-table thead th:first-child,
+    .rates-table th[scope="row"] {
+      padding-left: 0;
+      text-align: left;
+    }
+
+    .rates-table th[scope="row"] {
+      font-weight: 600;
+    }
+
+    .rates-table td {
+      font-weight: 800;
+    }
+
+    .rates-table .is-2027 {
+      color: var(--gold-dark);
+    }
+
+    .rates-table tbody tr:last-child th,
+    .rates-table tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .rates-note {
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 0.77rem;
+      line-height: 1.45;
+    }
+
+
+    /* FAQs ------------------------------------------------------------------- */
+
+    .faq-section {
+      padding-bottom: 44px;
+    }
+
+    .faq-card h2 {
+      margin-bottom: 14px;
+    }
+
+    .faq-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .faq-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--bg);
+    }
+
+    .faq-item summary {
+      position: relative;
+      padding: 14px 42px 14px 16px;
+      color: var(--slate);
+      font-size: 0.93rem;
+      font-weight: 700;
+      line-height: 1.4;
+      cursor: pointer;
+      list-style: none;
+    }
+
+    .faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-item summary::after {
+      content: "+";
+      position: absolute;
+      right: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--green);
+      font-size: 1.2rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .faq-item[open] summary::after {
+      content: "\2212";
+    }
+
+    .faq-item summary:focus-visible {
+      border-radius: 12px;
+      outline: 3px solid var(--gold-dark);
+      outline-offset: 2px;
+    }
+
+    .faq-item__answer {
+      padding: 0 16px 14px;
+      color: var(--muted);
+      font-size: 0.88rem;
+      line-height: 1.55;
+    }
+
+    /* Footer — matches the standard simplifylet.co.uk footer ----------------- */
+
+    .site-footer {
+      border-top: 1px solid var(--border);
+      background: var(--white);
+    }
+
+    .site-footer__inner {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 26px;
+      padding-bottom: 28px;
+    }
+
+    .site-footer__legal,
+    .site-footer__meta {
+      color: var(--muted);
+      font-size: 0.8rem;
+      line-height: 1.55;
+    }
+
+    .site-footer__links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+    }
+
+    .site-footer__links a {
+      color: var(--green);
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .site-footer__links a:hover {
+      color: var(--green-dark);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    @media (max-width: 600px) {
+      .brand__logo {
+        height: 44px;
+      }
+
+      .site-header__inner {
+        padding-top: 10px;
+        padding-bottom: 10px;
+      }
+
+      .site-nav {
+        gap: 2px 12px;
+      }
+
+      .site-nav .nav-link {
+        font-size: 0.84rem;
+      }
+    }
+
+    /* Larger screens --------------------------------------------------------- */
+
+    @media (min-width: 640px) {
+      .wrap {
+        padding-left: 24px;
+        padding-right: 24px;
+      }
+
+      .hero__inner {
+        padding-top: 52px;
+        padding-bottom: 58px;
+      }
+
+      .hero__lead {
+        font-size: 1.07rem;
+      }
+
+      .card {
+        padding: 26px;
+      }
+
+      .impact-card {
+        padding: 26px 28px;
+      }
+
+      .compare-table {
+        font-size: 0.92rem;
+      }
+
+      .compare-table th,
+      .compare-table td {
+        padding: 11px 8px;
+      }
+    }
+
+    @media (min-width: 960px) {
+      .wrap {
+        padding-left: 32px;
+        padding-right: 32px;
+      }
+
+      .calculator {
+        padding-top: 32px;
+      }
+
+      .layout {
+        grid-template-columns: minmax(340px, 410px) minmax(0, 1fr);
+        gap: 26px;
+      }
+
+      .explainer__grid {
+        grid-template-columns: 1.12fr 0.88fr;
+        gap: 20px;
+      }
+
+      .explainer {
+        padding-top: 26px;
+        padding-bottom: 52px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap site-header__inner">
+      <a class="brand" href="index.html">
+        <img class="brand__logo" src="assets/simplifylet-logo.svg" alt="SimplifyLet — home" width="190" height="52">
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <a class="nav-link" href="landlord-database/">Landlord database</a>
+        <a class="nav-link" href="form-4a-calculator/">Form 4A calculator</a>
+        <a class="nav-link" href="mtd-check.html">MTD check</a>
+        <a class="nav-link" href="guides/">Guides</a>
+        <a class="nav-link" href="guides/april-2027-landlord-tax-changes/">April 2027 tax changes</a>
+        <a class="nav-link" href="index.html#signup">Get the registration checklist</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="wrap hero__inner">
+        <p class="hero__eyebrow">Estimator for individual landlords</p>
+        <h1 class="hero__title" id="page-title">2027 Landlord Tax <span>Impact Estimator</span></h1>
+        <p class="hero__lead">See how the 2027/28 property tax changes could affect your rental profit. Compare your 2026/27 and 2027/28 tax bills side by side, including the Section 24 mortgage interest credit and a Making Tax Digital check.</p>
+        <ul class="hero__meta" aria-label="What this tool covers">
+          <li>England, Wales &amp; Northern Ireland</li>
+          <li>Section 24 credit</li>
+          <li>MTD £30,000 check</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="calculator wrap" aria-label="Tax impact calculator">
+      <div class="layout">
+
+        <!-- Inputs -->
+        <form class="card inputs-card" id="tax-form" novalidate aria-labelledby="figures-title">
+          <div class="inputs-card__head">
+            <h2 class="section-title" id="figures-title">Your figures</h2>
+            <p class="section-subtitle">Enter your yearly amounts. Estimates update as you type. For a jointly owned property, enter only your share.</p>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="nonPropertyIncome">Annual salary, pension or other non-property income (£)</label>
+            <p class="field__help" id="nonPropertyIncome-help">Your income before tax from outside property, such as salary, pension or self-employment profit. Enter 0 if none.</p>
+            <div class="money-control">
+              <span class="money-control__prefix" aria-hidden="true">£</span>
+              <input id="nonPropertyIncome" name="nonPropertyIncome" type="text" inputmode="decimal" autocomplete="off" value="55,000" aria-describedby="nonPropertyIncome-help nonPropertyIncome-error" placeholder="0">
+            </div>
+            <p class="field__error" id="nonPropertyIncome-error" role="alert" hidden></p>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="rentalIncome">Annual gross rental income (£)</label>
+            <p class="field__help" id="rentalIncome-help">Your share of the total rent received in the year, before any expenses.</p>
+            <div class="money-control">
+              <span class="money-control__prefix" aria-hidden="true">£</span>
+              <input id="rentalIncome" name="rentalIncome" type="text" inputmode="decimal" autocomplete="off" value="18,000" aria-describedby="rentalIncome-help rentalIncome-error" placeholder="0">
+            </div>
+            <p class="field__error" id="rentalIncome-error" role="alert" hidden></p>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="expenses">Annual allowable running expenses (£)</label>
+            <p class="field__help" id="expenses-help">Repairs, insurance, gas and electrical safety certificates (CP12, EICR) and the £65 landlord registration fee. Do not include mortgage interest.</p>
+            <div class="money-control">
+              <span class="money-control__prefix" aria-hidden="true">£</span>
+              <input id="expenses" name="expenses" type="text" inputmode="decimal" autocomplete="off" value="3,000" aria-describedby="expenses-help expenses-error" placeholder="0">
+            </div>
+            <p class="field__error" id="expenses-error" role="alert" hidden></p>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="mortgageInterest">Annual mortgage interest / finance costs (£)</label>
+            <p class="field__help" id="mortgageInterest-help">Mortgage interest and other finance costs on the rental property. Enter 0 if you own it outright.</p>
+            <div class="money-control">
+              <span class="money-control__prefix" aria-hidden="true">£</span>
+              <input id="mortgageInterest" name="mortgageInterest" type="text" inputmode="decimal" autocomplete="off" value="6,000" aria-describedby="mortgageInterest-help mortgageInterest-error" placeholder="0">
+            </div>
+            <p class="field__error" id="mortgageInterest-error" role="alert" hidden></p>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="btn btn--ghost" id="reset-btn">Reset to example figures</button>
+          </div>
+
+          <p class="privacy-note">Everything is calculated in your browser. Your figures are not sent or stored.</p>
+          <noscript>
+            <p class="noscript-note">This estimator needs JavaScript to work out your results.</p>
+          </noscript>
+        </form>
+
+        <!-- Results -->
+        <section class="results" aria-labelledby="results-title">
+          <div class="results__head">
+            <div>
+              <p class="eyebrow">Your estimate</p>
+              <h2 class="section-title" id="results-title">2027/28 vs 2026/27</h2>
+            </div>
+            <span class="live-pill">Updates live</span>
+          </div>
+
+          <div class="impact-card" id="impact-card">
+            <div class="impact-card__body" id="impact-summary" aria-live="polite" aria-atomic="true">
+              <p class="impact-card__eyebrow" id="impact-eyebrow">Estimated extra property tax in 2027/28</p>
+              <p class="impact-card__figure">
+                <span id="diff-annual">+£360</span><span class="impact-card__per" id="diff-period">/year</span>
+              </p>
+              <p class="impact-card__monthly">Monthly equivalent: <strong id="diff-monthly">+£30</strong></p>
+            </div>
+            <p class="impact-card__note">Based on the figures you entered, your net property tax bill is estimated at <strong id="net-bill-2027">£5,160</strong> in 2027/28, compared with <strong id="net-bill-2026">£4,800</strong> in 2026/27.</p>
+          </div>
+
+          <div class="mtd-card" id="mtd-card">
+            <div class="mtd-card__head">
+              <h2 class="mtd-card__title">Making Tax Digital check</h2>
+              <span class="mtd-badge mtd-badge--ok" id="mtd-badge">Below the £30,000 threshold</span>
+            </div>
+            <div aria-live="polite" aria-atomic="true">
+              <p class="mtd-card__detail" id="mtd-detail">Your gross rental income of £18,000 is below the £30,000 threshold, so Making Tax Digital is not mandatory from 6 April 2027.</p>
+            </div>
+          </div>
+
+          <div class="table-card">
+            <h2 class="table-card__title">Side-by-side comparison</h2>
+            <div class="table-wrap">
+              <table class="compare-table">
+                <caption class="visually-hidden">Estimated property tax and real cash profit for 2026/27 and 2027/28</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Measure</th>
+                    <th scope="col">2026/27</th>
+                    <th scope="col">2027/28</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Taxable rental profit</th>
+                    <td id="profit-2026">£15,000</td>
+                    <td id="profit-2027">£15,000</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Gross property tax</th>
+                    <td id="gross-2026">£6,000</td>
+                    <td id="gross-2027">£6,600</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Minus Section 24 credit</th>
+                    <td id="credit-2026">−£1,200</td>
+                    <td id="credit-2027">−£1,440</td>
+                  </tr>
+                  <tr class="row-net">
+                    <th scope="row">Net property tax bill</th>
+                    <td id="net-2026">£4,800</td>
+                    <td id="net-2027">£5,160</td>
+                  </tr>
+                  <tr class="row-cash">
+                    <th scope="row">Real cash profit after mortgage &amp; tax</th>
+                    <td id="cash-2026">£4,200</td>
+                    <td id="cash-2027">£3,840</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="table-note">Taxable rental profit is gross rent minus allowable expenses, floored at £0. Property tax is stacked on top of your non-property income after the Personal Allowance. Real cash profit is gross rent minus allowable expenses, mortgage interest and the net property tax bill.</p>
+          </div>
+
+          <div class="disclaimer" role="note">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"/>
+              <path d="M12 8v5"/>
+              <path d="M12 16.5h.01"/>
+            </svg>
+            <p><strong>Illustrative estimate for individual landlords in England, Wales, and Northern Ireland based on published GOV.UK rates. Not personal tax advice.</strong></p>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="explainer wrap" aria-labelledby="how-title">
+      <div class="explainer__grid">
+        <div class="card explainer__card">
+          <h2 id="how-title">How this estimate works</h2>
+          <ul class="info-list">
+            <li><strong>Personal Allowance first.</strong> The £12,570 Personal Allowance is tapered by £1 for every £2 of total net income over £100,000. It is applied to your non-property income first.</li>
+            <li><strong>Rental profit stacks on top.</strong> Taxable rental profit (gross rent minus allowable expenses, floored at £0) is taxed in the bands above your other income.</li>
+            <li><strong>Section 24 credit.</strong> Mortgage interest is not deducted from rental profit. Instead, a tax credit is given at 20% in 2026/27 or 24% in 2027/28 on the lowest of: mortgage interest, rental profit, or adjusted total income above the Personal Allowance.</li>
+            <li><strong>Real cash profit.</strong> Gross rent minus allowable expenses, mortgage interest and the net property tax bill.</li>
+            <li><strong>Making Tax Digital.</strong> The check uses gross rental income: over £50,000 is already in scope from 6 April 2026, and over £30,000 is in scope from 6 April 2027. HMRC’s qualifying income also includes self-employment turnover, so check GOV.UK if you have other income.</li>
+            <li><strong>Not included.</strong> Scottish income tax, limited companies, partnerships, brought-forward losses, pension tax relief and other reliefs. Rules and rates can change, so verify the current position before acting.</li>
+          </ul>
+        </div>
+
+        <div class="card explainer__card">
+          <h2>Rates used</h2>
+          <table class="rates-table">
+            <caption class="visually-hidden">Property income tax rates used in this estimate</caption>
+            <thead>
+              <tr>
+                <th scope="col">Tax measure</th>
+                <th scope="col">2026/27</th>
+                <th scope="col">2027/28</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Basic rate (property profit)</th>
+                <td>20%</td>
+                <td class="is-2027">24%</td>
+              </tr>
+              <tr>
+                <th scope="row">Higher rate (property profit)</th>
+                <td>40%</td>
+                <td class="is-2027">44%</td>
+              </tr>
+              <tr>
+                <th scope="row">Additional rate (property profit)</th>
+                <td>45%</td>
+                <td class="is-2027">49%</td>
+              </tr>
+              <tr>
+                <th scope="row">Section 24 finance cost credit</th>
+                <td>20%</td>
+                <td class="is-2027">24%</td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="rates-note">Higher rate applies above £50,270 of total income and additional rate above £125,140, with the Personal Allowance tapered between £100,000 and £125,140. Rates apply to individual landlords in England, Wales and Northern Ireland; Scotland has different income tax bands. Rates checked 21 December 2026.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQs -->
+    <section class="faq-section wrap" aria-labelledby="faq-title">
+      <div class="card explainer__card faq-card">
+        <h2 id="faq-title">Landlord tax estimator FAQs</h2>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>How does the estimator work out my 2027/28 property tax?</summary>
+            <div class="faq-item__answer">
+              <p>It applies your £12,570 Personal Allowance and the 20% basic-rate band to your salary, pension or other non-property income first. Taxable rental profit (gross rent minus allowable expenses) is then stacked on top and taxed at 20%, 40% or 45% for 2026/27, or 24%, 44% or 49% for 2027/28. The Personal Allowance tapers by £1 for every £2 of total net income over £100,000.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>How is mortgage interest treated in the calculation?</summary>
+            <div class="faq-item__answer">
+              <p>Mortgage interest is not deducted from rental profit. Instead, you get a Section 24 finance cost tax credit equal to 20% (2026/27) or 24% (2027/28) of the lowest of your mortgage interest, your rental profit, or your adjusted total income above the Personal Allowance.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>Why does my salary affect the tax on my rental profit?</summary>
+            <div class="faq-item__answer">
+              <p>Non-property income uses the Personal Allowance and lower tax bands first, so rental profit is taxed on top. If your salary already exceeds £50,270, every pound of taxable rental profit falls into the higher property rate: 40% in 2026/27 and 44% from 6 April 2027. Above £125,140 it is taxed at the additional rate, 45% or 49%.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>Does the Making Tax Digital check use rent or profit?</summary>
+            <div class="faq-item__answer">
+              <p>It uses gross rental income — your share of rent collected before expenses. Gross rental income over £50,000 is already in scope from 6 April 2026, and over £30,000 is in scope from 6 April 2027. HMRC&#x27;s qualifying income also includes self-employment turnover, which this estimator does not include.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>Who is this estimator for?</summary>
+            <div class="faq-item__answer">
+              <p>It is an illustrative estimate for individual landlords in England, Wales and Northern Ireland. It does not cover Scotland&#x27;s devolved income tax, limited companies, partnerships, brought-forward losses or other reliefs, and it is not personal tax advice.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>Are my figures saved or sent anywhere?</summary>
+            <div class="faq-item__answer">
+              <p>No. Everything is calculated in your browser and your figures are not sent to SimplifyLet or stored. If you refresh or close the page, the figures are cleared.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap site-footer__inner">
+      <p class="site-footer__legal">General information for landlords in England, not legal or tax advice. Rules and dates change, so check GOV.UK for the latest position.</p>
+      <p class="site-footer__meta">SimplifyLet · contact@simplifylet.co.uk</p>
+      <nav class="site-footer__links" aria-label="Footer">
+        <a href="index.html">Home</a>
+        <a href="landlord-database/">Landlord database</a>
+        <a href="form-4a-calculator/">Form 4A calculator</a>
+        <a href="mtd-check.html">MTD check</a>
+        <a href="guides/">Guides</a>
+        <a href="guides/april-2027-landlord-tax-changes/">April 2027 tax changes</a>
+        <a href="privacy_policy.html">Privacy policy</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var TAX_CONFIG = {
+        personalAllowance: 12570,
+        taperThreshold: 100000,
+        taperRate: 0.5,
+        basicRateBand: 37700,
+        higherRateCeiling: 125140,
+        mtd: {
+          alreadyFrom2026: 50000,
+          from2027: 30000
+        },
+        years: {
+          "2026/27": {
+            label: "2026/27",
+            basic: 0.20,
+            higher: 0.40,
+            additional: 0.45,
+            section24: 0.20
+          },
+          "2027/28": {
+            label: "2027/28",
+            basic: 0.24,
+            higher: 0.44,
+            additional: 0.49,
+            section24: 0.24
+          }
+        }
+      };
+
+      var DEFAULTS = {
+        nonPropertyIncome: 55000,
+        rentalIncome: 18000,
+        expenses: 3000,
+        mortgageInterest: 6000
+      };
+
+      var FIELD_IDS = [
+        "nonPropertyIncome",
+        "rentalIncome",
+        "expenses",
+        "mortgageInterest"
+      ];
+
+      var gbpWhole = new Intl.NumberFormat("en-GB", {
+        style: "currency",
+        currency: "GBP",
+        minimumFractionDigits: 0,
+        maximumFractionDigits: 0
+      });
+
+      var gbpPence = new Intl.NumberFormat("en-GB", {
+        style: "currency",
+        currency: "GBP",
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+
+      var inputNumber = new Intl.NumberFormat("en-GB", {
+        maximumFractionDigits: 2,
+        useGrouping: true
+      });
+
+      function roundCurrency(value) {
+        return Math.round((Number(value) + Number.EPSILON) * 100) / 100;
+      }
+
+      /**
+       * Parse a money amount typed by the user.
+       * Blank values are treated as £0. Returns NaN for negative,
+       * non-numeric or non-finite input.
+       */
+      function parseMoney(raw) {
+        if (raw === null || raw === undefined) return 0;
+        if (typeof raw === "number") {
+          if (!isFinite(raw) || raw < 0) return NaN;
+          return roundCurrency(raw);
+        }
+        var cleaned = String(raw).replace(/[£,\s]/g, "").trim();
+        if (cleaned === "") return 0;
+        if (!/^\d+(\.\d+)?$/.test(cleaned)) return NaN;
+        var value = Number(cleaned);
+        if (!isFinite(value)) return NaN;
+        return roundCurrency(value);
+      }
+
+      /**
+       * Format an amount for display, e.g. £18,000 or £18,000.50.
+       * Set options.forcePence to always show two decimal places.
+       */
+      function formatMoney(amount, options) {
+        var opts = options || {};
+        var value = Number(amount);
+        if (!isFinite(value)) value = 0;
+        var rounded = roundCurrency(value);
+        var hasPence = Math.abs(rounded - Math.round(rounded)) > 0.004;
+        var formatted = (opts.forcePence || hasPence ? gbpPence : gbpWhole).format(rounded);
+        return formatted.replace("-", "\u2212");
+      }
+
+      function formatSignedMoney(amount, options) {
+        var value = roundCurrency(Number(amount) || 0);
+        if (value > 0) return "+" + formatMoney(value, options);
+        if (value < 0) return "\u2212" + formatMoney(Math.abs(value), options);
+        return formatMoney(0, options);
+      }
+
+      function formatInputValue(amount) {
+        return inputNumber.format(roundCurrency(amount));
+      }
+
+      function incomeTaxOn(taxableIncome, rates) {
+        var taxable = Math.max(0, taxableIncome);
+        var basicSlice = Math.min(taxable, TAX_CONFIG.basicRateBand);
+        var higherSlice = Math.min(
+          Math.max(taxable - TAX_CONFIG.basicRateBand, 0),
+          TAX_CONFIG.higherRateCeiling - TAX_CONFIG.basicRateBand
+        );
+        var additionalSlice = Math.max(taxable - TAX_CONFIG.higherRateCeiling, 0);
+        return (
+          basicSlice * rates.basic +
+          higherSlice * rates.higher +
+          additionalSlice * rates.additional
+        );
+      }
+
+      function getMtdStatus(grossRentalIncome) {
+        var amount = typeof grossRentalIncome === "number"
+          ? grossRentalIncome
+          : parseMoney(grossRentalIncome);
+
+        if (isNaN(amount)) {
+          throw new Error("Gross rental income must be a non-negative number.");
+        }
+
+        if (amount > TAX_CONFIG.mtd.alreadyFrom2026) {
+          return {
+            code: "already",
+            tone: "now",
+            threshold: "over-50000",
+            label: "Already in MTD",
+            detail:
+              "Your gross rental income of " +
+              formatMoney(amount) +
+              " is over £50,000, so Making Tax Digital for Income Tax applies from 6 April 2026."
+          };
+        }
+
+        if (amount > TAX_CONFIG.mtd.from2027) {
+          return {
+            code: "from-2027",
+            tone: "due",
+            threshold: "over-30000",
+            label: "MTD from 6 April 2027",
+            detail:
+              "Your gross rental income of " +
+              formatMoney(amount) +
+              " is over £30,000, so Making Tax Digital for Income Tax applies from 6 April 2027."
+          };
+        }
+
+        return {
+          code: "below",
+          tone: "ok",
+          threshold: "up-to-30000",
+          label: "Below the £30,000 threshold",
+          detail:
+            "Your gross rental income of " +
+            formatMoney(amount) +
+            " is " +
+            (amount === TAX_CONFIG.mtd.from2027 ? "at" : "below") +
+            " the £30,000 threshold, so Making Tax Digital is not mandatory from 6 April 2027. Check GOV.UK if you have other qualifying income such as self-employment turnover."
+        };
+      }
+
+      /**
+       * Work out the 2026/27 and 2027/28 property tax position for an
+       * individual landlord. All amounts are annual pounds sterling.
+       */
+      function calculateTaxImpact(rawInputs) {
+        var data = rawInputs || {};
+        var nonPropertyIncome = parseMoney(data.nonPropertyIncome);
+        var rentalIncome = parseMoney(data.rentalIncome);
+        var expenses = parseMoney(data.expenses);
+        var mortgageInterest = parseMoney(data.mortgageInterest);
+
+        if (
+          isNaN(nonPropertyIncome) ||
+          isNaN(rentalIncome) ||
+          isNaN(expenses) ||
+          isNaN(mortgageInterest)
+        ) {
+          throw new Error("All amounts must be non-negative numbers.");
+        }
+
+        var rentalProfit = roundCurrency(Math.max(0, rentalIncome - expenses));
+        var totalIncome = roundCurrency(nonPropertyIncome + rentalProfit);
+
+        var taper = Math.max(
+          0,
+          (totalIncome - TAX_CONFIG.taperThreshold) * TAX_CONFIG.taperRate
+        );
+        var personalAllowance = roundCurrency(
+          Math.max(0, TAX_CONFIG.personalAllowance - taper)
+        );
+        var taxableTotal = roundCurrency(
+          Math.max(0, totalIncome - personalAllowance)
+        );
+
+        // Personal Allowance is applied to non-property income first, then
+        // rental profit is stacked on top of the remaining tax bands.
+        var taxableNonProperty = roundCurrency(
+          Math.max(0, nonPropertyIncome - personalAllowance)
+        );
+
+        var creditBase = roundCurrency(
+          Math.max(
+            0,
+            Math.min(mortgageInterest, rentalProfit, taxableTotal)
+          )
+        );
+
+        var years = {};
+
+        Object.keys(TAX_CONFIG.years).forEach(function (key) {
+          var rates = TAX_CONFIG.years[key];
+
+          var grossPropertyTax = roundCurrency(
+            incomeTaxOn(taxableTotal, rates) -
+            incomeTaxOn(taxableNonProperty, rates)
+          );
+          if (grossPropertyTax < 0) grossPropertyTax = 0;
+
+          var section24Credit = roundCurrency(
+            creditBase * rates.section24
+          );
+          var netPropertyTax = roundCurrency(
+            Math.max(0, grossPropertyTax - section24Credit)
+          );
+          var realCashProfit = roundCurrency(
+            rentalIncome - expenses - mortgageInterest - netPropertyTax
+          );
+
+          years[key] = {
+            taxableRentalProfit: rentalProfit,
+            grossPropertyTax: grossPropertyTax,
+            section24Credit: section24Credit,
+            netPropertyTax: netPropertyTax,
+            realCashProfit: realCashProfit
+          };
+        });
+
+        var y2026 = years["2026/27"];
+        var y2027 = years["2027/28"];
+        var annualDifference = roundCurrency(
+          y2027.netPropertyTax - y2026.netPropertyTax
+        );
+        var monthlyDifference = roundCurrency(annualDifference / 12);
+
+        return {
+          inputs: {
+            nonPropertyIncome: nonPropertyIncome,
+            rentalIncome: rentalIncome,
+            expenses: expenses,
+            mortgageInterest: mortgageInterest
+          },
+          rentalProfit: rentalProfit,
+          totalIncome: totalIncome,
+          personalAllowance: personalAllowance,
+          taxableTotal: taxableTotal,
+          taxableNonProperty: taxableNonProperty,
+          creditBase: creditBase,
+          years: years,
+          difference: {
+            annual: annualDifference,
+            monthly: monthlyDifference
+          },
+          mtd: getMtdStatus(rentalIncome)
+        };
+      }
+
+      /* ---------------------------------------------------------------------
+         DOM controller
+         --------------------------------------------------------------------- */
+
+      function init() {
+        if (typeof document === "undefined") return;
+        var form = document.getElementById("tax-form");
+        if (!form) return;
+
+        var inputs = {};
+        var errorEls = {};
+        var controls = {};
+
+        FIELD_IDS.forEach(function (id) {
+          inputs[id] = document.getElementById(id);
+          errorEls[id] = document.getElementById(id + "-error");
+          controls[id] = inputs[id].closest(".money-control");
+        });
+
+        var els = {
+          impactEyebrow: document.getElementById("impact-eyebrow"),
+          diffAnnual: document.getElementById("diff-annual"),
+          diffMonthly: document.getElementById("diff-monthly"),
+          netBill2027: document.getElementById("net-bill-2027"),
+          netBill2026: document.getElementById("net-bill-2026"),
+          mtdBadge: document.getElementById("mtd-badge"),
+          mtdDetail: document.getElementById("mtd-detail"),
+          resetBtn: document.getElementById("reset-btn")
+        };
+
+        var tableIds = {
+          profit2026: "profit-2026",
+          profit2027: "profit-2027",
+          gross2026: "gross-2026",
+          gross2027: "gross-2027",
+          credit2026: "credit-2026",
+          credit2027: "credit-2027",
+          net2026: "net-2026",
+          net2027: "net-2027",
+          cash2026: "cash-2026",
+          cash2027: "cash-2027"
+        };
+
+        var tableEls = {};
+        Object.keys(tableIds).forEach(function (key) {
+          tableEls[key] = document.getElementById(tableIds[key]);
+        });
+
+        var updateTimer = null;
+
+        function setFieldError(id, message) {
+          var input = inputs[id];
+          var errorEl = errorEls[id];
+          var control = controls[id];
+
+          if (message) {
+            input.setAttribute("aria-invalid", "true");
+            control.classList.add("is-invalid");
+            errorEl.textContent = message;
+            errorEl.hidden = false;
+          } else {
+            input.removeAttribute("aria-invalid");
+            control.classList.remove("is-invalid");
+            errorEl.textContent = "";
+            errorEl.hidden = true;
+          }
+        }
+
+        function readInputs() {
+          var values = {};
+          var valid = true;
+
+          FIELD_IDS.forEach(function (id) {
+            var raw = inputs[id].value;
+            var value = parseMoney(raw);
+
+            if (isNaN(value)) {
+              valid = false;
+              var isNegative = /^\s*\u2212?-/.test(raw);
+              setFieldError(
+                id,
+                isNegative
+                  ? "Enter a positive amount, or 0."
+                  : "Enter a valid amount in pounds, like 18,000."
+              );
+              values[id] = NaN;
+            } else {
+              setFieldError(id, null);
+              values[id] = value;
+            }
+          });
+
+          return valid ? { valid: true, values: values } : { valid: false };
+        }
+
+        function setTableValue(el, value, isNegative) {
+          el.textContent = value;
+          if (isNegative) {
+            el.classList.add("is-negative");
+          } else {
+            el.classList.remove("is-negative");
+          }
+        }
+
+        function formatCredit(credit) {
+          return credit > 0
+            ? "\u2212" + formatMoney(credit)
+            : formatMoney(0);
+        }
+
+        function renderEmpty() {
+          els.impactEyebrow.textContent = "Check your figures";
+          els.diffAnnual.textContent = "—";
+          els.diffMonthly.textContent = "—";
+          els.netBill2026.textContent = "—";
+          els.netBill2027.textContent = "—";
+          els.mtdBadge.className = "mtd-badge mtd-badge--neutral";
+          els.mtdBadge.textContent = "Waiting for valid figures";
+          els.mtdDetail.textContent = "Fix the highlighted field to see your estimate and Making Tax Digital status.";
+
+          Object.keys(tableEls).forEach(function (key) {
+            setTableValue(tableEls[key], "—", false);
+          });
+        }
+
+        function render(result) {
+          var y2026 = result.years["2026/27"];
+          var y2027 = result.years["2027/28"];
+          var diff = result.difference.annual;
+
+          if (diff > 0) {
+            els.impactEyebrow.textContent = "Estimated extra property tax in 2027/28";
+          } else if (diff < 0) {
+            els.impactEyebrow.textContent = "Estimated property tax saving in 2027/28";
+          } else {
+            els.impactEyebrow.textContent = "Estimated property tax change in 2027/28";
+          }
+
+          els.diffAnnual.textContent = formatSignedMoney(diff);
+          els.diffMonthly.textContent = formatSignedMoney(result.difference.monthly);
+          els.netBill2026.textContent = formatMoney(y2026.netPropertyTax);
+          els.netBill2027.textContent = formatMoney(y2027.netPropertyTax);
+
+          setTableValue(tableEls.profit2026, formatMoney(y2026.taxableRentalProfit), false);
+          setTableValue(tableEls.profit2027, formatMoney(y2027.taxableRentalProfit), false);
+          setTableValue(tableEls.gross2026, formatMoney(y2026.grossPropertyTax), false);
+          setTableValue(tableEls.gross2027, formatMoney(y2027.grossPropertyTax), false);
+          setTableValue(tableEls.credit2026, formatCredit(y2026.section24Credit), false);
+          setTableValue(tableEls.credit2027, formatCredit(y2027.section24Credit), false);
+          setTableValue(tableEls.net2026, formatMoney(y2026.netPropertyTax), false);
+          setTableValue(tableEls.net2027, formatMoney(y2027.netPropertyTax), false);
+          setTableValue(tableEls.cash2026, formatMoney(y2026.realCashProfit), y2026.realCashProfit < 0);
+          setTableValue(tableEls.cash2027, formatMoney(y2027.realCashProfit), y2027.realCashProfit < 0);
+
+          els.mtdBadge.className = "mtd-badge mtd-badge--" + result.mtd.tone;
+          els.mtdBadge.textContent = result.mtd.label;
+          els.mtdDetail.textContent = result.mtd.detail;
+        }
+
+        function update() {
+          var read = readInputs();
+          if (!read.valid) {
+            renderEmpty();
+            return;
+          }
+          render(calculateTaxImpact(read.values));
+        }
+
+        FIELD_IDS.forEach(function (id) {
+          inputs[id].addEventListener("input", function () {
+            clearTimeout(updateTimer);
+            updateTimer = setTimeout(update, 120);
+          });
+
+          inputs[id].addEventListener("blur", function () {
+            clearTimeout(updateTimer);
+            var value = parseMoney(inputs[id].value);
+            if (!isNaN(value)) {
+              inputs[id].value = formatInputValue(value);
+            }
+            update();
+          });
+        });
+
+        form.addEventListener("submit", function (event) {
+          event.preventDefault();
+          clearTimeout(updateTimer);
+          update();
+        });
+
+        els.resetBtn.addEventListener("click", function () {
+          clearTimeout(updateTimer);
+          FIELD_IDS.forEach(function (id) {
+            inputs[id].value = formatInputValue(DEFAULTS[id]);
+            setFieldError(id, null);
+          });
+          update();
+          inputs.nonPropertyIncome.focus();
+        });
+
+        update();
+      }
+
+      if (typeof window !== "undefined") {
+        window.SimplifyLetTaxEstimator = {
+          TAX_CONFIG: TAX_CONFIG,
+          DEFAULTS: DEFAULTS,
+          parseMoney: parseMoney,
+          formatMoney: formatMoney,
+          formatSignedMoney: formatSignedMoney,
+          incomeTaxOn: incomeTaxOn,
+          getMtdStatus: getMtdStatus,
+          calculateTaxImpact: calculateTaxImpact
+        };
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>

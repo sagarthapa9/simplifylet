@@ -14,15 +14,26 @@
 /** @typedef {{ q: string, a: string }} Faq */
 /**
  * @typedef {Object} Block
- * @property {"p"|"h3"|"ul"|"checklist"} type
+ * @property {"p"|"h3"|"ul"|"checklist"|"table"} type
  * @property {string} [text]
  * @property {string[]} [items]
+ * @property {string} [caption]
+ * @property {string[]} [headers]
+ * @property {string[][]} [rows]
  */
 /**
  * @typedef {Object} GuideSection
  * @property {string} id
  * @property {string} title
  * @property {Block[]} blocks
+ */
+/**
+ * @typedef {Object} ToolTeaser
+ * @property {string} eyebrow
+ * @property {string} title
+ * @property {string} text
+ * @property {string} href
+ * @property {string} button
  */
 /**
  * @typedef {Object} Guide
@@ -34,9 +45,11 @@
  * @property {string} readingTime
  * @property {string} summary
  * @property {string} intro
+ * @property {string} [glanceTitle]
  * @property {GlanceItem[]} atAGlance
  * @property {GuideSection[]} sections
  * @property {Faq[]} faqs
+ * @property {ToolTeaser} [toolTeaser]
  */
 
 export const SITE_ORIGIN = "https://simplifylet.co.uk";
@@ -48,7 +61,7 @@ export const GUIDES_LAST_CHECKED = "December 2026";
 export const GUIDES_LAST_CHECKED_ISO = "2026-12-19";
 
 export const GUIDES_DISCLAIMER =
-  "Independent guide for landlords in England, not part of GOV.UK. Not legal advice.";
+  "Independent guide for landlords in England, not part of GOV.UK. General information only, not legal or tax advice.";
 
 export const GUIDES_LAST_CHECKED_LABEL = `Last checked against GOV.UK: ${GUIDES_LAST_CHECKED}`;
 
@@ -786,6 +799,242 @@ export const GUIDES = [
         a: "Yes. It is safest to re-serve the Prescribed Information within 30 days of any renewal or replacement tenancy, and to check whether the scheme requires the deposit to be re-protected. Keep the new proof of service with your records."
       }
     ]
+  },
+  {
+    slug: "april-2027-landlord-tax-changes",
+    title: "How the April 2027 Property Tax Changes Affect Landlords",
+    seoTitle:
+      "April 2027 Landlord Tax Changes Explained (24%, 44% & 49% Rates) | SimplifyLet",
+    description:
+      "From 6 April 2027, rental profit tax rates rise to 24%, 44% and 49% in England, Wales and Northern Ireland. See how the new rules, Section 24 relief and £30,000 MTD threshold affect self-managing landlords.",
+    category: "Tax & Accounting",
+    readingTime: "8 min read",
+    summary:
+      "From 6 April 2027, rental profit is taxed at 24%, 44% and 49%. See how the new rates, the Section 24 mortgage interest credit and the £30,000 Making Tax Digital threshold affect your take-home profit.",
+    intro:
+      "From 6 April 2027, income from letting residential property in England, Wales, and Northern Ireland gets its own set of Income Tax rates — 4 percentage points higher than standard salary or pension rates. This plain-English guide for self-managing landlords explains what the new 24%, 44%, and 49% rates mean for your take-home profit, how mortgage interest relief adjusts, and why April 2027 also brings a £30,000 Making Tax Digital deadline. An independent guide, not part of GOV.UK.",
+    glanceTitle: "At a glance: what changes in April 2027",
+    atAGlance: [
+      {
+        label: "New property tax rates",
+        value:
+          "From 6 April 2027: 24% basic, 44% higher and 49% additional on rental profit."
+      },
+      {
+        label: "Section 24 finance cost credit",
+        value:
+          "Rises from 20% to 24% on mortgage interest, still capped at the basic property rate."
+      },
+      {
+        label: "Making Tax Digital",
+        value:
+          "Quarterly updates required from 6 April 2027 if gross qualifying income exceeded £30,000 in 2025/26."
+      },
+      {
+        label: "Who it applies to",
+        value:
+          "Individual landlords in England, Wales and Northern Ireland — not Scotland or limited companies."
+      }
+    ],
+    sections: [
+      {
+        id: "new-property-tax-rates",
+        title: "What are the new property tax rates from April 2027?",
+        blocks: [
+          {
+            type: "p",
+            text: "Previously, rental profits were added on top of your wages or pension and taxed at standard Income Tax rates (20%, 40%, and 45%). Following the 2025 and October 2026 Budgets, the government created separate rates specifically for property income starting in the 2027 to 2028 tax year (from 6 April 2027)."
+          },
+          {
+            type: "table",
+            caption: "Property income tax rates compared for 2026/27 and from 6 April 2027",
+            headers: [
+              "Tax band (2027/28 thresholds)",
+              "Salary, pension & trading income",
+              "Rental profit (2026/27)",
+              "Rental profit (from 6 April 2027)"
+            ],
+            rows: [
+              ["Personal Allowance (up to £12,570)", "0%", "0%", "0%"],
+              ["Basic rate (£12,571 to £50,270)", "20%", "20%", "**24%**"],
+              ["Higher rate (£50,271 to £125,140)", "40%", "40%", "**44%**"],
+              ["Additional rate (over £125,140)", "45%", "45%", "**49%**"]
+            ]
+          },
+          {
+            type: "p",
+            text: "**Note:** These rates apply to individual landlords resident in England, Wales, and Northern Ireland. Scotland sets separate devolved rates, and the Senedd has powers to set separate Welsh property rates in future. Landlords who hold properties inside a Limited Company pay Corporation Tax instead and are unaffected by these personal Income Tax changes."
+          }
+        ]
+      },
+      {
+        id: "hidden-rules",
+        title: "Three rules that catch self-managing landlords out",
+        blocks: [
+          {
+            type: "h3",
+            text: "1. Your Personal Allowance is used against wages first"
+          },
+          {
+            type: "p",
+            text: "Under the April 2027 ordering rules, HMRC applies your £12,570 tax-free Personal Allowance and your £37,700 basic-rate band to your employment, self-employment, or pension income first. Your rental profit sits on top as the final slice."
+          },
+          {
+            type: "p",
+            text: "If your salary already uses up your basic-rate band (over £50,270), every pound of taxable rental profit is taxed at 44%."
+          },
+          {
+            type: "h3",
+            text: "2. Mortgage interest relief (Section 24) stays capped at the basic rate"
+          },
+          {
+            type: "p",
+            text: "If you have a buy-to-let mortgage in your own name, you still cannot deduct mortgage interest as an expense before calculating your taxable profit. Instead, you receive a tax credit at the basic property rate."
+          },
+          {
+            type: "ul",
+            items: [
+              "**From 6 April 2027**, that finance cost tax credit rises from 20% to 24% to match the new basic property rate.",
+              "**Why higher-rate landlords feel the squeeze:** if you pay 44% tax on your rental profit, you pay 44p in tax for every £1 of gross profit, while only getting 24p back on every £1 of mortgage interest — a 20p gap on your finance costs."
+            ]
+          },
+          {
+            type: "h3",
+            text: "3. The £30,000 Making Tax Digital (MTD) threshold hits on the same day"
+          },
+          {
+            type: "p",
+            text: "6 April 2027 is also the date Making Tax Digital for Income Tax becomes mandatory for landlords and sole traders whose combined gross income (rent before expenses, plus any self-employment turnover) exceeded £30,000 in the 2025/26 tax year."
+          },
+          {
+            type: "ul",
+            items: [
+              "**It is based on total rent collected, not profit.** If you collect £2,600 a month in rent (£31,200 a year), you are in scope even if mortgage payments and repairs leave you with a small profit.",
+              "You will need HMRC-recognised software to keep digital records and send quarterly updates.",
+              "Check if and when you need to join MTD with our [free Making Tax Digital check](/mtd-check.html)."
+            ]
+          }
+        ]
+      },
+      {
+        id: "worked-example",
+        title: "Worked example: Higher-rate landlord with a mortgage",
+        blocks: [
+          {
+            type: "p",
+            text: "To see how the 4-percentage-point rise works in practice, look at a typical self-managing landlord in England:"
+          },
+          {
+            type: "ul",
+            items: [
+              "**Salary:** £55,000 (already uses the full £12,570 Personal Allowance and £37,700 basic-rate band)",
+              "**Annual rent collected:** £18,000 (£1,500/month)",
+              "**Allowable running expenses** (repairs, insurance, gas safety, database fee): £3,000",
+              "**Annual mortgage interest:** £6,000"
+            ]
+          },
+          {
+            type: "table",
+            caption:
+              "Worked example comparing the property tax bill in 2026/27 and from 6 April 2027",
+            headers: ["Step", "2026/27 Tax Year", "From 6 April 2027"],
+            rows: [
+              [
+                "1. Taxable rental profit (£18,000 rent minus £3,000 expenses)",
+                "£15,000",
+                "£15,000"
+              ],
+              [
+                "2. Tax on rental profit (at higher property rate)",
+                "£6,000 (40%)",
+                "£6,600 (44%)"
+              ],
+              [
+                "3. Minus mortgage interest tax credit (£6,000 at basic property rate)",
+                "−£1,200 (20%)",
+                "−£1,440 (24%)"
+              ],
+              ["**Total property tax bill**", "**£4,800**", "**£5,160**"],
+              [
+                "Real cash profit left (£15,000 minus £6,000 interest minus tax)",
+                "£4,200",
+                "£3,840"
+              ]
+            ]
+          },
+          {
+            type: "p",
+            text: "In this example, the landlord pays **£360 more tax per year** — a 4% direct rise on the £9,000 real profit after mortgage interest. If the property is owned mortgage-free, the tax on £15,000 profit rises by £600 (from £6,000 to £6,600)."
+          },
+          {
+            type: "p",
+            text: "Try your own figures with the [2027 landlord tax impact estimator](/landlord-tax-estimator.html) to see your 2026/27 and 2027/28 tax bills, Section 24 credit and Making Tax Digital status side by side."
+          }
+        ]
+      },
+      {
+        id: "prepare",
+        title: "Practical steps to prepare before April 2027",
+        blocks: [
+          {
+            type: "checklist",
+            items: [
+              "**Check every allowable expense you claim:** At a 44% marginal tax rate, missing £500 of legitimate deductible expenses (such as CP12 gas checks, EICRs, landlord insurance, replacement of domestic items, or the £65 annual property registration fee) costs you £220 in unnecessary tax.",
+              "**Review your rent against market rates:** Under the Renters’ Rights Act, rent increases can only be made once a year using a Section 13 notice (Form 4A) with at least two months’ notice. Work out your earliest valid rent increase date with our [Form 4A calculator](/form-4a-calculator/).",
+              "**Check whether MTD applies to your 2025/26 rent:** Add up your gross rental income (your share only, if jointly owned) from 6 April 2025 to 5 April 2026. If it is over £30,000, choose MTD-compatible software before April 2027.",
+              "**Speak to a property accountant before restructuring:** Moving existing properties into a Limited Company triggers Capital Gains Tax and Stamp Duty Land Tax (SDLT) on the transfer, plus early repayment charges on mortgages. Always get personalised numbers from a qualified UK tax adviser before changing ownership structure."
+            ]
+          }
+        ]
+      },
+      {
+        id: "sources",
+        title: "Official GOV.UK sources & further reading",
+        blocks: [
+          {
+            type: "ul",
+            items: [
+              "[GOV.UK: Income Tax — changes to tax rates for property and savings income](https://www.gov.uk/income-tax-rates) (published 29 October 2026)",
+              "[GOV.UK: Find out if and when you need to use Making Tax Digital for Income Tax](https://www.gov.uk/guidance/check-when-to-sign-up-for-making-tax-digital-for-income-tax)",
+              "[GOV.UK: Work out your rental income when you let property](https://www.gov.uk/renting-out-a-property)"
+            ]
+          },
+          {
+            type: "p",
+            text: "General information for landlords in England, not legal or tax advice. Tax rates and legislation are subject to parliamentary approval and may change, so check GOV.UK for the latest position before making decisions."
+          }
+        ]
+      }
+    ],
+    faqs: [
+      {
+        q: "When do the new 24%, 44% and 49% property tax rates start?",
+        a: "The new property rates apply from 6 April 2027, the start of the 2027/28 tax year. For 2026/27, rental profit continues to be taxed at the standard 20%, 40% and 45% rates, with a 20% Section 24 finance cost credit."
+      },
+      {
+        q: "Do the new property tax rates apply in Scotland or to limited companies?",
+        a: "No. These rates apply to individual landlords in England, Wales and Northern Ireland. Scotland sets its own devolved income tax rates, and properties held inside a limited company are subject to Corporation Tax instead of these personal Income Tax rates."
+      },
+      {
+        q: "Can I still deduct mortgage interest from my rental profit?",
+        a: "No. Under Section 24 you cannot deduct mortgage interest as an expense when working out taxable rental profit. Instead you receive a finance cost tax credit at the basic property rate, rising from 20% to 24% on 6 April 2027, capped at the lower of your mortgage interest, rental profit or adjusted total income above the Personal Allowance."
+      },
+      {
+        q: "How are rental profits taxed on top of my salary or pension?",
+        a: "HMRC applies your Personal Allowance and basic-rate band to your salary, pension or self-employment income first. Taxable rental profit then sits on top as the final slice. If your other income already exceeds £50,270, your rental profit falls into the 44% higher property rate from 6 April 2027; above £125,140 it is taxed at 49%."
+      },
+      {
+        q: "Do the new property tax rates affect jointly owned rental properties?",
+        a: "Yes, but each owner is taxed on their own share of the rental profit at their own marginal rate. Enter only your share of rent and expenses in the tax estimator, and take advice if the ownership shares are unequal or held through a trust."
+      }
+    ],
+    toolTeaser: {
+      eyebrow: "Free landlord tax estimator",
+      title: "Estimate your 2027 tax bill",
+      text: "Put in your salary, rent, expenses and mortgage interest to compare 2026/27 and 2027/28 side by side, including the Section 24 credit and your Making Tax Digital status.",
+      href: "/landlord-tax-estimator.html",
+      button: "Open the tax estimator"
+    }
   }
 ];
 
