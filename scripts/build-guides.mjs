@@ -114,6 +114,7 @@ function renderDocument(options) {
     mtdHref,
     form4aHref,
     guidesHref,
+    rentersRightsHref,
     taxGuideHref,
     privacyHref,
     guidesCurrent,
@@ -168,6 +169,7 @@ ${safeJsonLd(jsonLd)}
           <img class="brand__logo" src="${assetBase}assets/simplifylet-logo.svg" alt="SimplifyLet — home" width="190" height="52">
         </a>
         <nav class="site-nav" aria-label="Main">
+          <a class="nav-link" href="${rentersRightsHref}">Renters' Rights Act</a>
           <a class="nav-link" href="${hubHref}">Landlord database</a>
           <a class="nav-link" href="${form4aHref}">Form 4A calculator</a>
           <a class="nav-link" href="${mtdHref}">MTD check</a>
@@ -188,6 +190,7 @@ ${content}
         <p class="site-footer__legal">General information for landlords in England, not legal or tax advice. Rules and dates change, so check GOV.UK for the latest position.</p>
         <p class="site-footer__meta">SimplifyLet · contact@simplifylet.co.uk</p>
         <nav class="site-footer__links" aria-label="Footer">
+          <a href="${rentersRightsHref}">Renters' Rights Act</a>
           <a href="${homeHref}">Home</a>
           <a href="${hubHref}">Landlord database</a>
           <a href="${form4aHref}">Form 4A calculator</a>
@@ -481,6 +484,7 @@ ${renderGuideCta(base)}
     mtdHref: `${base}mtd-check.html`,
     form4aHref: `${base}form-4a-calculator/`,
     guidesHref: "../",
+    rentersRightsHref: "../renters-rights-act-2026-landlord-guide/",
     taxGuideHref: "../april-2027-landlord-tax-changes/",
     privacyHref: `${base}privacy_policy.html`,
     guidesCurrent: true,
@@ -498,9 +502,9 @@ function renderGuidesHubPage() {
   const base = "../";
   const canonical = guidesHubUrl();
   const title =
-    "Landlord Guides for England: April 2027 Tax Changes, Gas, EICR, EPC & Deposits | SimplifyLet";
+    "Landlord Guides for England: Renters' Rights Act, April 2027 Tax Changes, Gas, EICR, EPC & Deposits | SimplifyLet";
   const description =
-    "Plain-English landlord guides for England: the April 2027 tax changes and tax estimator, gas safety certificates, EICR electrical checks, EPC rules and exemptions, and tenancy deposit protection deadlines.";
+    "Plain-English landlord guides for England: the Renters' Rights Act 2026 catch-up guide, the April 2027 tax changes and tax estimator, gas safety certificates, EICR electrical checks, EPC rules and exemptions, and tenancy deposit protection deadlines.";
 
   const cards = GUIDES.map(
     (guide) => `            <li>
@@ -556,7 +560,7 @@ function renderGuidesHubPage() {
         <section class="ldb-hero" aria-labelledby="guides-title">
           <p class="hero__badge">Landlord guides · England</p>
           <h1 class="ldb-hero__title" id="guides-title">Landlord Guides for England</h1>
-          <p class="ldb-hero__lead">Plain-English guides to safety certificates, deposits, the April 2027 tax changes and the dates to record on the government’s landlord database — plus free tools including the 2027 landlord tax estimator. Free to read, no signup required.</p>
+          <p class="ldb-hero__lead">Plain-English guides to the Renters’ Rights Act 2026, safety certificates, deposits, the April 2027 tax changes and the dates to record on the government’s landlord database — plus free tools including the 2027 landlord tax estimator. Free to read, no signup required.</p>
           <p class="guide-hero__meta"><span>${esc(GUIDES_LAST_CHECKED_LABEL)}</span></p>
           <p class="guide-disclaimer">${esc(GUIDES_DISCLAIMER)}</p>
         </section>
@@ -618,6 +622,7 @@ ${renderGuideCta(base)}
     mtdHref: `${base}mtd-check.html`,
     form4aHref: `${base}form-4a-calculator/`,
     guidesHref: "./",
+    rentersRightsHref: "renters-rights-act-2026-landlord-guide/",
     taxGuideHref: "april-2027-landlord-tax-changes/",
     privacyHref: `${base}privacy_policy.html`,
     guidesCurrent: true,

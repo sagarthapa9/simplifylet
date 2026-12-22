@@ -118,6 +118,7 @@ const FONTS = `  <link rel="preconnect" href="https://fonts.googleapis.com">
  * @param {string} options.mtdHref
  * @param {string} options.form4aHref
  * @param {string} options.guidesHref
+ * @param {string} options.rentersRightsHref
  * @param {string} options.taxGuideHref
  * @param {string} options.privacyHref
  * @param {boolean} options.isHub
@@ -135,6 +136,7 @@ function renderDocument(options) {
     mtdHref,
     form4aHref,
     guidesHref,
+    rentersRightsHref,
     taxGuideHref,
     privacyHref,
     isHub,
@@ -188,6 +190,7 @@ ${safeJsonLd(jsonLd)}
           <img class="brand__logo" src="${assetBase}assets/simplifylet-logo.svg" alt="SimplifyLet — home" width="190" height="52">
         </a>
         <nav class="site-nav" aria-label="Main">
+          <a class="nav-link" href="${rentersRightsHref}">Renters' Rights Act</a>
           <a class="nav-link" href="${hubHref}"${hubCurrent}>Landlord database</a>
           <a class="nav-link" href="${form4aHref}">Form 4A calculator</a>
           <a class="nav-link" href="${mtdHref}">MTD check</a>
@@ -208,6 +211,7 @@ ${content}
         <p class="site-footer__legal">General information for landlords in England, not legal or tax advice. Rules and dates change, so check GOV.UK for the latest position.</p>
         <p class="site-footer__meta">SimplifyLet · contact@simplifylet.co.uk</p>
         <nav class="site-footer__links" aria-label="Footer">
+          <a href="${rentersRightsHref}">Renters' Rights Act</a>
           <a href="${homeHref}">Home</a>
           <a href="${hubHref}"${hubCurrent}>Landlord database</a>
           <a href="${form4aHref}">Form 4A calculator</a>
@@ -505,6 +509,7 @@ ${renderSourceNote()}
     mtdHref: `${base}mtd-check.html`,
     form4aHref: `${base}form-4a-calculator/`,
     guidesHref: `${base}guides/`,
+    rentersRightsHref: `${base}guides/renters-rights-act-2026-landlord-guide/`,
     taxGuideHref: `${base}guides/april-2027-landlord-tax-changes/`,
     privacyHref: `${base}privacy_policy.html`,
     isHub: false,
@@ -601,6 +606,7 @@ ${renderSourceNote()}
     mtdHref: `${base}mtd-check.html`,
     form4aHref: `${base}form-4a-calculator/`,
     guidesHref: `${base}guides/`,
+    rentersRightsHref: `${base}guides/renters-rights-act-2026-landlord-guide/`,
     taxGuideHref: `${base}guides/april-2027-landlord-tax-changes/`,
     privacyHref: `${base}privacy_policy.html`,
     isHub: true,

@@ -45,7 +45,21 @@ const TAX_GUIDE = {
     "From 6 April 2027, rental profit tax rates rise to 24%, 44% and 49% in England, Wales and Northern Ireland. See how the new rules, Section 24 relief and £30,000 MTD threshold affect self-managing landlords."
 };
 
-const ALL_GUIDES = [...EXPECTED_GUIDES, TAX_GUIDE];
+const RENTERS_RIGHTS_GUIDE = {
+  slug: "renters-rights-act-2026-landlord-guide",
+  title:
+    "Renters' Rights Act 2026: What Self-Managing Landlords in England Must Do Now",
+  seoTitle:
+    "Renters' Rights Act 2026: Plain-English Landlord Guide (England) | SimplifyLet",
+  description:
+    "What the Renters' Rights Act means for self-managing landlords in England in 2026: no Section 21, periodic tenancies, Form 4A rent rules, Information Sheet fines and the new database."
+};
+
+const ALL_GUIDES = [
+  RENTERS_RIGHTS_GUIDE,
+  ...EXPECTED_GUIDES,
+  TAX_GUIDE
+];
 
 const LAST_CHECKED = "Last checked against GOV.UK: December 2026";
 const DISCLAIMER =
@@ -150,7 +164,7 @@ function esc(text) {
 test("generated guides output on disk is up to date with the content module", async () => {
   const { buildGuideOutputs } = await import("../scripts/build-guides.mjs");
   const outputs = await buildGuideOutputs();
-  assert.equal(outputs.size, 6);
+  assert.equal(outputs.size, 7);
   for (const [file, expected] of outputs) {
     assert.equal(
       read(file),
@@ -160,7 +174,7 @@ test("generated guides output on disk is up to date with the content module", as
   }
 });
 
-test("guides hub and all 5 guide pages exist", () => {
+test("guides hub and all guide pages exist", () => {
   assert.ok(fs.existsSync(hubPagePath()), "missing guides hub");
   for (const guide of ALL_GUIDES) {
     assert.ok(
@@ -451,6 +465,69 @@ test("April 2027 landlord tax guide has the required metadata, tables, figures a
   assert.ok(html.includes("https://www.gov.uk/renting-out-a-property"));
 });
 
+test("Renters' Rights Act guide has the required metadata, timeline, rules, checklist and links", () => {
+  const html = read(guidePagePath(RENTERS_RIGHTS_GUIDE.slug));
+  const text = decodeEntities(html);
+  assert.equal(extractTitle(html), RENTERS_RIGHTS_GUIDE.seoTitle);
+  assert.equal(extractMeta(html, "description"), RENTERS_RIGHTS_GUIDE.description);
+  assert.equal(extractH1s(html)[0], RENTERS_RIGHTS_GUIDE.title);
+  assert.ok(html.includes("Tenancy Law &amp; Compliance"), "missing category");
+  assert.ok(html.includes("10 min read"), "missing reading time");
+  assert.ok(html.includes("Last checked against GOV.UK: December 2026"));
+
+  for (const text_ of [
+    "1 May 2026", "31 May 2026", "15 December 2026", "27 December 2025",
+    "£7,000", "£65", "November 2027", "Section 21", "Section 8",
+    "Form 4A", "Ground 8", "First-tier Tribunal", "28 days",
+    "written statement of prescribed tenancy terms",
+    "Renters' Rights Act Information Sheet 2026",
+    "The 7 core rules already in force (since 1 May 2026)",
+    "4-step catch-up checklist for self-managing landlords",
+    "What is happening right now: The English Landlord Database",
+    "Official GOV.UK & legislation sources"
+  ]) {
+    assert.ok(text.includes(text_), `Renters' Rights guide missing content: ${text_}`);
+  }
+  assert.ok(html.includes('<table class="guide-table">'), "missing timeline table");
+  assert.ok(html.includes("Awaiting secondary legislation"), "missing timeline row");
+
+  // Internal and official links.
+  assert.ok(html.includes('href="../../form-4a-calculator/"'));
+  assert.ok(html.includes('href="../../landlord-database/"'));
+  assert.ok(html.includes('href="../../landlord-database/west-midlands/"'));
+  assert.ok(html.includes("https://www.gov.uk/government/publications/the-renters-rights-act-information-sheet-2026"));
+  assert.ok(html.includes("https://www.gov.uk/guidance/repossessing-your-privately-rented-property-after-1-may-2026"));
+  assert.ok(html.includes("https://www.gov.uk/guidance/renters-rights-act-overview-for-tenants"));
+  assert.ok(html.includes("https://www.legislation.gov.uk/ukpga/2025/26/contents"));
+
+  // Cross-links from the safety and deposit guides back to this pillar guide.
+  for (const guide of EXPECTED_GUIDES) {
+    const other = read(guidePagePath(guide.slug));
+    assert.ok(
+      other.includes('href="../../guides/renters-rights-act-2026-landlord-guide/"'),
+      `${guide.slug}: missing link to the Renters' Rights Act guide`
+    );
+  }
+
+  // Hub and homepage feature it as the first guide card.
+  const hub = read(hubPagePath());
+  assert.ok(
+    hub.indexOf('class="guide-card" href="renters-rights-act-2026-landlord-guide/"') <
+      hub.indexOf('class="guide-card" href="april-2027-landlord-tax-changes/"'),
+    "Renters' Rights guide should be the first card on the guides hub"
+  );
+  const home = read(path.join(LANDING, "index.html"));
+  assert.ok(
+    home.includes('<p class="hero__subtitle">Free checklists to comply with the <a href="guides/renters-rights-act-2026-landlord-guide/">Renters’ Rights Act 2026</a>'),
+    "homepage hero should link to the Renters' Rights Act guide"
+  );
+  assert.ok(
+    home.indexOf('class="guide-card guide-card--compact" href="guides/renters-rights-act-2026-landlord-guide/"') <
+      home.indexOf('class="guide-card guide-card--compact" href="guides/april-2027-landlord-tax-changes/"'),
+    "Renters' Rights guide should be the first card in Latest Landlord Guides"
+  );
+});
+
 test("landlord tax estimator page exists and is linked from the guides hub", () => {
   const estimator = path.join(LANDING, "landlord-tax-estimator.html");
   assert.ok(fs.existsSync(estimator), "missing landlord tax estimator page");
@@ -522,6 +599,35 @@ test("every site page has the April 2027 tax changes header and footer menu item
       html,
       /<a href="[^"]*april-2027-landlord-tax-changes\/">April 2027 tax changes<\/a>/,
       `${path.relative(ROOT, file)}: missing April 2027 footer menu item`
+    );
+  }
+});
+
+test("every live site page has the Renters' Rights Act header and footer menu item", () => {
+  function allHtmlFiles(dir) {
+    const results = [];
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) results.push(...allHtmlFiles(full));
+      else if (entry.name.endsWith(".html")) results.push(full);
+    }
+    return results;
+  }
+  const livePages = allHtmlFiles(LANDING).filter(
+    (file) => path.basename(file) !== "sender-signup.html"
+  );
+  assert.ok(livePages.length >= 20, "expected to scan all live site pages");
+  for (const file of livePages) {
+    const html = read(file);
+    assert.match(
+      html,
+      /<a class="nav-link" href="[^"]*renters-rights-act-2026-landlord-guide\/">Renters' Rights Act<\/a>/,
+      `${path.relative(ROOT, file)}: missing Renters' Rights Act header menu item`
+    );
+    assert.match(
+      html,
+      /<a href="[^"]*renters-rights-act-2026-landlord-guide\/">Renters' Rights Act<\/a>/,
+      `${path.relative(ROOT, file)}: missing Renters' Rights Act footer menu item`
     );
   }
 });

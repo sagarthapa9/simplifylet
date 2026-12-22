@@ -68,6 +68,269 @@ export const GUIDES_LAST_CHECKED_LABEL = `Last checked against GOV.UK: ${GUIDES_
 /** @type {Guide[]} */
 export const GUIDES = [
   {
+    slug: "renters-rights-act-2026-landlord-guide",
+    title:
+      "Renters' Rights Act 2026: What Self-Managing Landlords in England Must Do Now",
+    seoTitle:
+      "Renters' Rights Act 2026: Plain-English Landlord Guide (England) | SimplifyLet",
+    description:
+      "What the Renters' Rights Act means for self-managing landlords in England in 2026: no Section 21, periodic tenancies, Form 4A rent rules, Information Sheet fines and the new database.",
+    category: "Tenancy Law & Compliance",
+    readingTime: "10 min read",
+    summary:
+      "Which Renters' Rights Act rules are already live since 1 May 2026, what to do if you missed the Information Sheet deadline, and how the landlord database rollout affects you.",
+    intro:
+      "Although formally passed as the Renters' Rights Act 2025, almost all day-to-day changes for private landlords in England came into force during 2026 — starting with tenancy reforms on 1 May 2026 and the “Register your rental property” database rollout from 15 December 2026. A plain-English summary for self-managing landlords in England: which rules are already live, what to do if you missed the May 2026 Information Sheet deadline, and what comes next in 2027. An independent guide, not part of GOV.UK.",
+    glanceTitle: "At a glance: Renters' Rights Act key dates",
+    atAGlance: [
+      {
+        label: "1 May 2026 — Phase 1 live",
+        value:
+          "Section 21 “no-fault” evictions ended, all fixed-term ASTs converted to rolling periodic tenancies, and rent rises require Form 4A with 2 months' notice."
+      },
+      {
+        label: "31 May 2026 — Information Sheet deadline",
+        value:
+          "Existing pre-May 2026 tenants should have received the official GOV.UK Information Sheet 2026. Missed it? Serve it now and keep proof to reduce the risk of a council fine of up to £7,000."
+      },
+      {
+        label: "15 December 2026 — database open",
+        value:
+          "Regional property registration has begun rolling out across England (starting in the West Midlands), with a £65 annual fee per property."
+      },
+      {
+        label: "Later phases",
+        value:
+          "Remaining regions through November 2027, the PRS Landlord Ombudsman (expected 2028), and Phase 3 including Awaab's Law and the Decent Homes Standard."
+      }
+    ],
+    sections: [
+      {
+        id: "timeline",
+        title: "Renters' Rights Act timeline at a glance",
+        blocks: [
+          {
+            type: "p",
+            text: "The government is introducing the Act in three phases across England."
+          },
+          {
+            type: "table",
+            caption: "Renters' Rights Act timeline at a glance",
+            headers: ["Date", "What happened / is happening", "Current status"],
+            rows: [
+              [
+                "27 December 2025",
+                "Local councils gained expanded investigatory powers to inspect properties and demand tenancy/safety records.",
+                "In force"
+              ],
+              [
+                "1 May 2026",
+                "Phase 1 went live: Section 21 abolished, fixed terms converted to rolling periodic tenancies, new Section 8 grounds, bidding wars banned, 1-month advance rent cap.",
+                "In force"
+              ],
+              [
+                "31 May 2026",
+                "Deadline to give existing pre-1 May tenants the official GOV.UK Information Sheet 2026 (or written terms for verbal tenancies).",
+                "In force"
+              ],
+              [
+                "15 December 2026",
+                "Phase 2 began: “Register your rental property” database opened in the West Midlands, rolling out region by region until November 2027.",
+                "Rolling out now"
+              ],
+              [
+                "Future dates (TBC)",
+                "Mandatory PRS Landlord Ombudsman (expected 2028), plus Phase 3 (Awaab's Law and Decent Homes Standard for private rentals).",
+                "Awaiting secondary legislation"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        id: "core-rules",
+        title: "The 7 core rules already in force (since 1 May 2026)",
+        blocks: [
+          {
+            type: "h3",
+            text: "1. Fixed-term tenancies no longer exist"
+          },
+          {
+            type: "p",
+            text: "All existing Assured Shorthold Tenancies (ASTs) automatically converted into assured periodic (rolling) tenancies on 1 May 2026, and any new tenancy you grant is periodic from day one."
+          },
+          {
+            type: "ul",
+            items: [
+              "Break clauses in older agreements no longer apply.",
+              "Tenants can end the tenancy at any time by giving 2 months' written notice ending on a rent period day."
+            ]
+          },
+          {
+            type: "h3",
+            text: "2. Section 21 is abolished — you must use Section 8"
+          },
+          {
+            type: "p",
+            text: "You can no longer evict a tenant without a legal reason. To regain possession, you must serve a Section 8 notice citing a valid statutory ground and prove it in court if the tenant does not leave."
+          },
+          {
+            type: "ul",
+            items: [
+              "**Selling or moving in (Grounds 1 & 1A):** You cannot use these grounds during the first 12 months of a tenancy, and you must give 4 months' notice. You are also barred from re-letting the property for 12 months after serving notice on these grounds.",
+              "**Serious rent arrears (Ground 8):** Threshold increased to 3 months' arrears (up from 2 months), with a 4-week notice period."
+            ]
+          },
+          {
+            type: "h3",
+            text: "3. Rent increases are limited to once a year via Form 4A"
+          },
+          {
+            type: "p",
+            text: "Contractual rent-review clauses in old tenancy agreements are no longer valid."
+          },
+          {
+            type: "ul",
+            items: [
+              "You can only increase the rent once every 12 months.",
+              "You must serve a statutory Section 13 notice (Form 4A) giving at least 2 months' notice before the new rent takes effect.",
+              "Tenants can challenge above-market increases free of charge at the First-tier Tribunal.",
+              "Calculate your earliest valid rent start date with our [Form 4A calculator](/form-4a-calculator/)."
+            ]
+          },
+          {
+            type: "h3",
+            text: "4. Rental bidding and high advance rent are banned"
+          },
+          {
+            type: "ul",
+            items: [
+              "**No bidding wars:** You must advertise a clear asking rent and cannot invite, encourage, or accept offers above that published figure.",
+              "**Max 1 month's rent in advance:** You cannot ask for rent before the tenancy agreement is signed, and once signed, you can require at most 1 month's rent (or 28 days for weekly tenancies) upfront."
+            ]
+          },
+          {
+            type: "h3",
+            text: "5. Mandatory Information Sheet (31 May 2026 rule)"
+          },
+          {
+            type: "p",
+            text: "For tenancies created before 1 May 2026 that had a written agreement, landlords had until 31 May 2026 to give every tenant a copy of the official GOV.UK Renters' Rights Act Information Sheet 2026."
+          },
+          {
+            type: "ul",
+            items: [
+              "For new tenancies starting on or after 1 May 2026, you must provide a written statement of prescribed tenancy terms instead.",
+              "**If you missed 31 May 2026:** Send the PDF Information Sheet to your tenant today by email or post and save proof of delivery."
+            ]
+          },
+          {
+            type: "p",
+            text: "Download the official [Renters' Rights Act Information Sheet 2026](https://www.gov.uk/government/publications/the-renters-rights-act-information-sheet-2026) from GOV.UK. Only the version downloaded from that page is valid, so do not alter it."
+          },
+          {
+            type: "h3",
+            text: "6. Pet requests must be considered within 28 days"
+          },
+          {
+            type: "p",
+            text: "Blanket “no pets” clauses in old contracts no longer block a tenant from asking. If a tenant requests a pet in writing, you must respond within 28 days (4 weeks) and can only refuse on reasonable grounds (such as a superior freeholder lease prohibition or an unsuitable property size)."
+          },
+          {
+            type: "h3",
+            text: "7. No discrimination against families with children or benefit claimants"
+          },
+          {
+            type: "p",
+            text: "It is unlawful to refuse a prospective tenant — or use adverts/referencing rules that block them — because they receive benefits or have children. You can still carry out standard affordability and credit checks based on income."
+          }
+        ]
+      },
+      {
+        id: "landlord-database",
+        title: "What is happening right now: The English Landlord Database",
+        blocks: [
+          {
+            type: "p",
+            text: "From 15 December 2026, the government began rolling out the mandatory “Register your rental property” service across nine English regions."
+          },
+          {
+            type: "ul",
+            items: [
+              "**Cost:** £65 per property per year (landlord account registration is free; rollout fees are pro-rated around the 15 November 2027 national cut-off).",
+              "**What you must upload:** Your contact details, property details, tenancy rent, and valid Gas Safety (CP12), EICR, and EPC evidence.",
+              "**Consequence of not registering:** Local councils can issue civil penalties, and you will be restricted from obtaining possession orders until registered."
+            ]
+          },
+          {
+            type: "p",
+            text: "Check your region's opening and deadline dates on the [landlord database hub](/landlord-database/) — the [West Midlands](/landlord-database/west-midlands/) is already open, followed by the [East of England](/landlord-database/east-of-england/) on 15 January 2027 and the [East Midlands](/landlord-database/east-midlands/) on 15 February 2027."
+          },
+          {
+            type: "p",
+            text: "Get your certificate evidence ready with our guides to [Gas Safety (CP12) certificates](/guides/gas-safety-certificate-landlord-database/), [EICR electrical safety](/guides/eicr-electrical-safety-rules-landlords-england/) and [EPC rules and exemptions](/guides/epc-rules-exemptions-landlord-database/)."
+          }
+        ]
+      },
+      {
+        id: "catch-up-checklist",
+        title: "4-step catch-up checklist for self-managing landlords",
+        blocks: [
+          {
+            type: "checklist",
+            items: [
+              "**Check you served the 2026 Information Sheet:** If your tenancy started before 1 May 2026 and you haven't sent the GOV.UK Information Sheet 2026, send it today and log the date.",
+              "**Update your new-tenancy template:** Stop using pre-May 2026 fixed-term AST templates; ensure any new tenancy includes the required written statement of terms.",
+              "**Audit your safety certificates before your database window opens:** Verify your CP12 (annual), EICR (5-year), and EPC are all in date so you can upload them without delay.",
+              "**Keep a dated repair and communication log:** With councils holding stronger inspection powers and Awaab's Law on the horizon, save dated records of every tenant repair report and contractor visit."
+            ]
+          },
+          {
+            type: "p",
+            text: "Taking a new deposit? Our [deposit protection and prescribed information checklist](/guides/deposit-protection-prescribed-information-checklist/) covers the 30-day protection and paperwork deadlines."
+          }
+        ]
+      },
+      {
+        id: "sources",
+        title: "Official GOV.UK & legislation sources",
+        blocks: [
+          {
+            type: "ul",
+            items: [
+              "[GOV.UK: The Renters' Rights Act Information Sheet 2026](https://www.gov.uk/government/publications/the-renters-rights-act-information-sheet-2026)",
+              "[GOV.UK: Repossessing your privately rented property after 1 May 2026](https://www.gov.uk/guidance/repossessing-your-privately-rented-property-after-1-may-2026)",
+              "[GOV.UK: Renters' Rights Act overview for tenants](https://www.gov.uk/guidance/renters-rights-act-overview-for-tenants)",
+              "[Legislation.gov.uk: Renters' Rights Act 2025 (2025 c. 26)](https://www.legislation.gov.uk/ukpga/2025/26/contents)"
+            ]
+          },
+          {
+            type: "p",
+            text: "General information for landlords in England, not legal or tax advice. Rules and dates change, so check GOV.UK for the latest position."
+          }
+        ]
+      }
+    ],
+    faqs: [
+      {
+        q: "Does the Renters' Rights Act apply to my existing tenants?",
+        a: "Yes. On 1 May 2026, all existing private Assured Shorthold Tenancies in England automatically converted into rolling assured periodic tenancies, and the new eviction, rent increase, and pet rules applied immediately."
+      },
+      {
+        q: "What if I served a Section 21 notice before 1 May 2026?",
+        a: "To remain valid, court possession proceedings for a pre-1 May 2026 Section 21 notice had to be issued by 31 July 2026. Any pre-May Section 21 notice where court action was not started by that date has now expired."
+      },
+      {
+        q: "Can a tenant still leave after 1 month?",
+        a: "No. Unless you both agree in writing to an earlier surrender, tenants must now give at least 2 months' written notice to end a periodic tenancy."
+      },
+      {
+        q: "Does this Act apply in Wales, Scotland, or Northern Ireland?",
+        a: "No. The Renters' Rights Act applies to private tenancies in England only. Wales (Renting Homes Wales Act), Scotland, and Northern Ireland have separate housing laws."
+      }
+    ]
+  },
+  {
     slug: "gas-safety-certificate-landlord-database",
     title:
       "Gas Safety Certificate (CP12) Rules for Landlords in England & the Landlord Database",
@@ -217,6 +480,10 @@ export const GUIDES = [
               "Update the landlord database within 28 days whenever the certificate is renewed or expires.",
               "Link your property to any rent increase plans — check the earliest valid date with the [Form 4A calculator](/form-4a-calculator/) and keep [Making Tax Digital records](/mtd-check.html) in order too."
             ]
+          },
+          {
+            type: "p",
+            text: "For the wider tenancy rules that changed on 1 May 2026, read our [Renters' Rights Act 2026 landlord guide](/guides/renters-rights-act-2026-landlord-guide/)."
           }
         ]
       }
@@ -402,6 +669,10 @@ export const GUIDES = [
               "Enter valid EICR dates and details on the landlord database within 28 days of registering and after every renewal.",
               "If you are planning a rent increase, check the earliest valid start date with the [Form 4A calculator](/form-4a-calculator/)."
             ]
+          },
+          {
+            type: "p",
+            text: "For the wider tenancy rules that changed on 1 May 2026, read our [Renters' Rights Act 2026 landlord guide](/guides/renters-rights-act-2026-landlord-guide/)."
           }
         ]
       }
@@ -585,6 +856,10 @@ export const GUIDES = [
               "Update the landlord database within 28 days of a renewal or rating change.",
               "Before raising the rent, check the earliest valid date with the [Form 4A calculator](/form-4a-calculator/)."
             ]
+          },
+          {
+            type: "p",
+            text: "For the wider tenancy rules that changed on 1 May 2026, read our [Renters' Rights Act 2026 landlord guide](/guides/renters-rights-act-2026-landlord-guide/)."
           }
         ]
       }
@@ -781,6 +1056,10 @@ export const GUIDES = [
               "Record the deposit protection details on the landlord database and update them within 28 days of any change.",
               "Check the earliest valid start date for any rent increase using the [Form 4A calculator](/form-4a-calculator/)."
             ]
+          },
+          {
+            type: "p",
+            text: "For the wider tenancy rules that changed on 1 May 2026, read our [Renters' Rights Act 2026 landlord guide](/guides/renters-rights-act-2026-landlord-guide/)."
           }
         ]
       }
