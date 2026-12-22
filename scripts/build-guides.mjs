@@ -13,6 +13,7 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
+import { REGIONS } from "../src/landlord-database/regions.mjs";
 import {
   GUIDES,
   GUIDES_DISCLAIMER,
@@ -103,6 +104,36 @@ const FONTS = `  <link rel="preconnect" href="https://fonts.googleapis.com">
    Shared document shell
    -------------------------------------------------------------------------- */
 
+const CHEVRON_ICON = `<svg class="nav-dropdown__chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>`;
+
+function renderRegionsDropdown(hubHref) {
+  const items = REGIONS.map(
+    (region) =>
+      `              <li><a href="${esc(hubHref)}${esc(region.slug)}/">${esc(region.name)}</a></li>`
+  ).join("\n");
+  return `          <div class="nav-dropdown">
+            <a class="nav-link nav-dropdown__toggle" href="${hubHref}" aria-haspopup="true">Landlord database${CHEVRON_ICON}</a>
+            <ul class="nav-dropdown__menu">
+              <li><a class="nav-dropdown__all" href="${hubHref}">All regions and dates</a></li>
+${items}
+            </ul>
+          </div>`;
+}
+
+function renderGuidesDropdown(guidesHref, guidesCurrentAttr) {
+  const items = GUIDES.map(
+    (guide) =>
+      `              <li><a href="${esc(guidesHref)}${esc(guide.slug)}/">${esc(guide.menuLabel)}</a></li>`
+  ).join("\n");
+  return `          <div class="nav-dropdown">
+            <a class="nav-link nav-dropdown__toggle" href="${guidesHref}"${guidesCurrentAttr} aria-haspopup="true">Guides${CHEVRON_ICON}</a>
+            <ul class="nav-dropdown__menu">
+              <li><a class="nav-dropdown__all" href="${guidesHref}">All landlord guides</a></li>
+${items}
+            </ul>
+          </div>`;
+}
+
 function renderDocument(options) {
   const {
     title,
@@ -170,11 +201,11 @@ ${safeJsonLd(jsonLd)}
         </a>
         <nav class="site-nav" aria-label="Main">
           <a class="nav-link" href="${rentersRightsHref}">Renters' Rights Act</a>
-          <a class="nav-link" href="${hubHref}">Landlord database</a>
+          <a class="nav-link" href="${taxGuideHref}">April 2027 tax changes</a>
+${renderRegionsDropdown(hubHref)}
           <a class="nav-link" href="${form4aHref}">Form 4A calculator</a>
           <a class="nav-link" href="${mtdHref}">MTD check</a>
-          <a class="nav-link" href="${guidesHref}"${guidesCurrentAttr}>Guides</a>
-          <a class="nav-link" href="${taxGuideHref}">April 2027 tax changes</a>
+${renderGuidesDropdown(guidesHref, guidesCurrentAttr)}
           <a class="nav-link" href="${homeHref}#signup">Get the registration checklist</a>
         </nav>
       </div>
@@ -191,12 +222,12 @@ ${content}
         <p class="site-footer__meta">SimplifyLet · contact@simplifylet.co.uk</p>
         <nav class="site-footer__links" aria-label="Footer">
           <a href="${rentersRightsHref}">Renters' Rights Act</a>
+          <a href="${taxGuideHref}">April 2027 tax changes</a>
           <a href="${homeHref}">Home</a>
           <a href="${hubHref}">Landlord database</a>
           <a href="${form4aHref}">Form 4A calculator</a>
           <a href="${mtdHref}">MTD check</a>
           <a href="${guidesHref}"${guidesCurrentAttr}>Guides</a>
-          <a href="${taxGuideHref}">April 2027 tax changes</a>
           <a href="${privacyHref}">Privacy policy</a>
         </nav>
       </div>

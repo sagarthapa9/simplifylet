@@ -1024,6 +1024,83 @@ a:focus-visible {
   text-underline-offset: 4px;
 }
 
+/* Guides dropdown menu */
+
+.nav-dropdown {
+  position: relative;
+}
+
+.nav-dropdown__toggle {
+  gap: 6px;
+  cursor: pointer;
+}
+
+.nav-dropdown__chevron {
+  flex: none;
+  transition: transform 0.15s ease;
+}
+
+.nav-dropdown:hover .nav-dropdown__chevron,
+.nav-dropdown:focus-within .nav-dropdown__chevron {
+  transform: rotate(180deg);
+}
+
+.nav-dropdown__menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 60;
+  min-width: 270px;
+  margin: 0;
+  padding: 8px;
+  list-style: none;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface, #FFFFFF);
+  box-shadow: 0 12px 30px rgba(26, 36, 33, 0.14);
+}
+
+.nav-dropdown:hover .nav-dropdown__menu,
+.nav-dropdown:focus-within .nav-dropdown__menu {
+  display: block;
+}
+
+.nav-dropdown__menu li + li {
+  border-top: 1px solid var(--border);
+}
+
+.nav-dropdown__menu a {
+  display: block;
+  padding: 10px 12px;
+  border-radius: 8px;
+  color: var(--ink, #1A2421);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-decoration: none;
+}
+
+.nav-dropdown__menu a:hover,
+.nav-dropdown__menu a:focus-visible {
+  background: var(--green-tint, #E8F1ED);
+  color: var(--green-dark, #164536);
+}
+
+.nav-dropdown__menu a.nav-dropdown__all {
+  color: var(--green, #1F5E4A);
+}
+
+@media (max-width: 900px) {
+  .nav-dropdown__menu {
+    position: static;
+    min-width: 0;
+    width: min(280px, calc(100vw - 40px));
+    margin-top: 4px;
+    box-shadow: none;
+  }
+}
+
 .visually-hidden {
   position: absolute;
   width: 1px;

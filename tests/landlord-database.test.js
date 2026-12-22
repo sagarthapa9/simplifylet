@@ -401,12 +401,70 @@ test("homepage and site headers link to the landlord database hub and upcoming r
   ]) {
     const html = read(path.join(LANDING, file));
     assert.ok(
-      html.includes('<a class="nav-link" href="landlord-database/">Landlord database</a>'),
-      `${file}: missing top menu item`
+      html.includes('<a class="nav-link nav-dropdown__toggle" href="landlord-database/" aria-haspopup="true">Landlord database'),
+      `${file}: missing top menu dropdown`
     );
     assert.ok(
       html.includes('<a href="landlord-database/">Landlord database</a>'),
       `${file}: missing footer link`
     );
+  }
+});
+
+test("every live page has a Landlord database dropdown listing the hub and all regions", () => {
+  function allHtmlFiles(dir) {
+    const results = [];
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) results.push(...allHtmlFiles(full));
+      else if (entry.name.endsWith(".html")) results.push(full);
+    }
+    return results;
+  }
+  const livePages = allHtmlFiles(LANDING).filter(
+    (file) => path.basename(file) !== "sender-signup.html"
+  );
+  assert.ok(livePages.length >= 20, "expected to scan all live site pages");
+
+  for (const file of livePages) {
+    const html = read(file);
+    const label = path.relative(ROOT, file);
+
+    const toggle = html.match(
+      /<a class="nav-link nav-dropdown__toggle" href="([^"]+)"(?: aria-current="page")? aria-haspopup="true">Landlord database<svg class="nav-dropdown__chevron"/
+    );
+    assert.ok(toggle, `${label}: missing Landlord database dropdown toggle`);
+    assert.equal(
+      resolveLocalHref(file, toggle[1]),
+      path.join(LDB_DIR, "index.html"),
+      `${label}: Landlord database dropdown toggle should link to the hub`
+    );
+
+    const nav = html.match(/<nav class="site-nav" aria-label="Main">([\s\S]*?)<\/nav>/);
+    assert.ok(nav, `${label}: missing main navigation`);
+    const dropdowns = [
+      ...nav[1].matchAll(/<div class="nav-dropdown">([\s\S]*?)<\/div>/g)
+    ].map((m) => m[1]);
+    const regionsMenu = dropdowns.find((block) =>
+      block.includes("All regions and dates")
+    );
+    assert.ok(regionsMenu, `${label}: missing Landlord database dropdown markup`);
+
+    const resolvedTargets = new Set(
+      getAllHrefs(regionsMenu)
+        .map((href) => resolveLocalHref(file, href))
+        .filter(Boolean)
+    );
+
+    assert.ok(
+      resolvedTargets.has(path.join(LDB_DIR, "index.html")),
+      `${label}: Landlord database dropdown missing link to the hub`
+    );
+    for (const [slug] of EXPECTED_REGIONS) {
+      assert.ok(
+        resolvedTargets.has(path.join(LDB_DIR, slug, "index.html")),
+        `${label}: Landlord database dropdown missing working link to ${slug}`
+      );
+    }
   }
 });

@@ -400,8 +400,8 @@ test("site header, footer and homepage feature the guides", () => {
   ]) {
     const html = read(path.join(LANDING, file));
     assert.ok(
-      html.includes('<a class="nav-link" href="guides/">Guides</a>'),
-      `${file}: missing top menu Guides item`
+      html.includes('<a class="nav-link nav-dropdown__toggle" href="guides/" aria-haspopup="true">Guides'),
+      `${file}: missing top menu Guides dropdown`
     );
     assert.ok(
       html.includes('<a href="guides/">Guides</a>'),
@@ -526,6 +526,64 @@ test("Renters' Rights Act guide has the required metadata, timeline, rules, chec
       home.indexOf('class="guide-card guide-card--compact" href="guides/april-2027-landlord-tax-changes/"'),
     "Renters' Rights guide should be the first card in Latest Landlord Guides"
   );
+});
+
+test("every live page has a Guides dropdown listing all guides with working links", () => {
+  function allHtmlFiles(dir) {
+    const results = [];
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) results.push(...allHtmlFiles(full));
+      else if (entry.name.endsWith(".html")) results.push(full);
+    }
+    return results;
+  }
+  const livePages = allHtmlFiles(LANDING).filter(
+    (file) => path.basename(file) !== "sender-signup.html"
+  );
+  assert.ok(livePages.length >= 20, "expected to scan all live site pages");
+
+  for (const file of livePages) {
+    const html = read(file);
+    const label = path.relative(ROOT, file);
+
+    const toggle = html.match(
+      /<a class="nav-link nav-dropdown__toggle" href="([^"]+)"(?: aria-current="page")? aria-haspopup="true">Guides<svg class="nav-dropdown__chevron"/
+    );
+    assert.ok(toggle, `${label}: missing Guides dropdown toggle`);
+    assert.equal(
+      resolveLocalHref(file, toggle[1]),
+      path.join(GUIDES_DIR, "index.html"),
+      `${label}: Guides dropdown toggle should link to the guides hub`
+    );
+
+    const nav = html.match(/<nav class="site-nav" aria-label="Main">([\s\S]*?)<\/nav>/);
+    assert.ok(nav, `${label}: missing main navigation`);
+    const dropdowns = [
+      ...nav[1].matchAll(/<div class="nav-dropdown">([\s\S]*?)<\/div>/g)
+    ].map((m) => m[1]);
+    const guidesMenu = dropdowns.find((block) =>
+      block.includes("All landlord guides")
+    );
+    assert.ok(guidesMenu, `${label}: missing Guides dropdown markup`);
+
+    const resolvedTargets = new Set(
+      getAllHrefs(guidesMenu)
+        .map((href) => resolveLocalHref(file, href))
+        .filter(Boolean)
+    );
+
+    assert.ok(
+      resolvedTargets.has(path.join(GUIDES_DIR, "index.html")),
+      `${label}: Guides dropdown missing link to the guides hub`
+    );
+    for (const guide of ALL_GUIDES) {
+      assert.ok(
+        resolvedTargets.has(path.join(GUIDES_DIR, guide.slug, "index.html")),
+        `${label}: Guides dropdown missing working link to ${guide.slug}`
+      );
+    }
+  }
 });
 
 test("landlord tax estimator page exists and is linked from the guides hub", () => {

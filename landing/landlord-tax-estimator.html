@@ -291,6 +291,84 @@
       text-underline-offset: 4px;
     }
 
+    /* Guides dropdown menu */
+
+    .nav-dropdown {
+      position: relative;
+    }
+
+    .nav-dropdown__toggle {
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .nav-dropdown__chevron {
+      flex: none;
+      transition: transform 0.15s ease;
+    }
+
+    .nav-dropdown:hover .nav-dropdown__chevron,
+    .nav-dropdown:focus-within .nav-dropdown__chevron {
+      transform: rotate(180deg);
+    }
+
+    .nav-dropdown__menu {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      z-index: 60;
+      min-width: 270px;
+      margin: 0;
+      padding: 8px;
+      list-style: none;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--white, #FFFFFF);
+      box-shadow: 0 12px 30px rgba(26, 36, 33, 0.14);
+    }
+
+    .nav-dropdown:hover .nav-dropdown__menu,
+    .nav-dropdown:focus-within .nav-dropdown__menu {
+      display: block;
+    }
+
+    .nav-dropdown__menu li + li {
+      border-top: 1px solid var(--border);
+    }
+
+    .nav-dropdown__menu a {
+      display: block;
+      padding: 10px 12px;
+      border-radius: 8px;
+      color: var(--slate, #1A2421);
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.35;
+      text-decoration: none;
+      white-space: normal;
+    }
+
+    .nav-dropdown__menu a:hover,
+    .nav-dropdown__menu a:focus-visible {
+      background: var(--green-tint, #E8F1ED);
+      color: var(--green-dark, #164536);
+    }
+
+    .nav-dropdown__menu a.nav-dropdown__all {
+      color: var(--green, #1F5E4A);
+    }
+
+    @media (max-width: 900px) {
+      .nav-dropdown__menu {
+        position: static;
+        min-width: 0;
+        width: min(280px, calc(100vw - 40px));
+        margin-top: 4px;
+        box-shadow: none;
+      }
+    }
+
     /* Hero ------------------------------------------------------------------- */
 
     .hero {
@@ -1199,11 +1277,36 @@
       </a>
       <nav class="site-nav" aria-label="Main">
         <a class="nav-link" href="guides/renters-rights-act-2026-landlord-guide/">Renters' Rights Act</a>
-        <a class="nav-link" href="landlord-database/">Landlord database</a>
+        <a class="nav-link" href="guides/april-2027-landlord-tax-changes/">April 2027 tax changes</a>
+        <div class="nav-dropdown">
+          <a class="nav-link nav-dropdown__toggle" href="landlord-database/" aria-haspopup="true">Landlord database<svg class="nav-dropdown__chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
+          <ul class="nav-dropdown__menu">
+            <li><a class="nav-dropdown__all" href="landlord-database/">All regions and dates</a></li>
+            <li><a href="landlord-database/west-midlands/">West Midlands</a></li>
+            <li><a href="landlord-database/east-of-england/">East of England</a></li>
+            <li><a href="landlord-database/east-midlands/">East Midlands</a></li>
+            <li><a href="landlord-database/south-east/">South East</a></li>
+            <li><a href="landlord-database/yorkshire-and-humber/">Yorkshire and the Humber</a></li>
+            <li><a href="landlord-database/north-west/">North West</a></li>
+            <li><a href="landlord-database/north-east/">North East</a></li>
+            <li><a href="landlord-database/london/">London</a></li>
+            <li><a href="landlord-database/south-west/">South West</a></li>
+          </ul>
+        </div>
         <a class="nav-link" href="form-4a-calculator/">Form 4A calculator</a>
         <a class="nav-link" href="mtd-check.html">MTD check</a>
-        <a class="nav-link" href="guides/">Guides</a>
-        <a class="nav-link" href="guides/april-2027-landlord-tax-changes/">April 2027 tax changes</a>
+        <div class="nav-dropdown">
+          <a class="nav-link nav-dropdown__toggle" href="guides/" aria-haspopup="true">Guides<svg class="nav-dropdown__chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
+          <ul class="nav-dropdown__menu">
+            <li><a class="nav-dropdown__all" href="guides/">All landlord guides</a></li>
+            <li><a href="guides/renters-rights-act-2026-landlord-guide/">Renters' Rights Act 2026</a></li>
+            <li><a href="guides/gas-safety-certificate-landlord-database/">Gas safety certificate (CP12)</a></li>
+            <li><a href="guides/eicr-electrical-safety-rules-landlords-england/">EICR electrical safety</a></li>
+            <li><a href="guides/epc-rules-exemptions-landlord-database/">EPC rules and exemptions</a></li>
+            <li><a href="guides/deposit-protection-prescribed-information-checklist/">Deposit protection</a></li>
+            <li><a href="guides/april-2027-landlord-tax-changes/">April 2027 tax changes</a></li>
+          </ul>
+        </div>
         <a class="nav-link" href="index.html#signup">Get the registration checklist</a>
       </nav>
     </div>
@@ -1476,12 +1579,12 @@
       <p class="site-footer__meta">SimplifyLet · contact@simplifylet.co.uk</p>
       <nav class="site-footer__links" aria-label="Footer">
         <a href="guides/renters-rights-act-2026-landlord-guide/">Renters' Rights Act</a>
+        <a href="guides/april-2027-landlord-tax-changes/">April 2027 tax changes</a>
         <a href="index.html">Home</a>
         <a href="landlord-database/">Landlord database</a>
         <a href="form-4a-calculator/">Form 4A calculator</a>
         <a href="mtd-check.html">MTD check</a>
         <a href="guides/">Guides</a>
-        <a href="guides/april-2027-landlord-tax-changes/">April 2027 tax changes</a>
         <a href="privacy_policy.html">Privacy policy</a>
       </nav>
     </div>

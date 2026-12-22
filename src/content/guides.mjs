@@ -38,6 +38,7 @@
 /**
  * @typedef {Object} Guide
  * @property {string} slug
+ * @property {string} menuLabel
  * @property {string} title
  * @property {string} seoTitle
  * @property {string} description
@@ -69,6 +70,7 @@ export const GUIDES_LAST_CHECKED_LABEL = `Last checked against GOV.UK: ${GUIDES_
 export const GUIDES = [
   {
     slug: "renters-rights-act-2026-landlord-guide",
+    menuLabel: "Renters' Rights Act 2026",
     title:
       "Renters' Rights Act 2026: What Self-Managing Landlords in England Must Do Now",
     seoTitle:
@@ -332,6 +334,7 @@ export const GUIDES = [
   },
   {
     slug: "gas-safety-certificate-landlord-database",
+    menuLabel: "Gas safety certificate (CP12)",
     title:
       "Gas Safety Certificate (CP12) Rules for Landlords in England & the Landlord Database",
     seoTitle:
@@ -505,6 +508,7 @@ export const GUIDES = [
   },
   {
     slug: "eicr-electrical-safety-rules-landlords-england",
+    menuLabel: "EICR electrical safety",
     title:
       "EICR Rules for Landlords in England: 5-Year Checks & Landlord Database Upload",
     seoTitle:
@@ -694,6 +698,7 @@ export const GUIDES = [
   },
   {
     slug: "epc-rules-exemptions-landlord-database",
+    menuLabel: "EPC rules and exemptions",
     title:
       "EPC Rules for Rental Properties in England: Minimum Ratings, Exemptions & Registration",
     seoTitle:
@@ -881,6 +886,7 @@ export const GUIDES = [
   },
   {
     slug: "deposit-protection-prescribed-information-checklist",
+    menuLabel: "Deposit protection",
     title:
       "Tenancy Deposit Protection Rules: 30-Day Deadline & Prescribed Information Checklist",
     seoTitle:
@@ -1081,6 +1087,7 @@ export const GUIDES = [
   },
   {
     slug: "april-2027-landlord-tax-changes",
+    menuLabel: "April 2027 tax changes",
     title: "How the April 2027 Property Tax Changes Affect Landlords",
     seoTitle:
       "April 2027 Landlord Tax Changes Explained (24%, 44% & 49% Rates) | SimplifyLet",
