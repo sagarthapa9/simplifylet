@@ -649,37 +649,33 @@ ${renderSourceNote()}
    Sitemap and robots.txt
    -------------------------------------------------------------------------- */
 
-function renderSitemap(lastmod) {
+/** Date the static pages and shared site navigation last changed. */
+const STATIC_PAGES_LAST_MODIFIED_ISO = "2026-12-22";
+
+function renderSitemap(dbLastmod) {
+  const staticLastmod = STATIC_PAGES_LAST_MODIFIED_ISO;
   const entries = [
-    { loc: `${SITE_ORIGIN}/`, changefreq: "weekly", priority: "1.0" },
-    { loc: hubUrl(), changefreq: "weekly", priority: "0.9" },
+    { loc: `${SITE_ORIGIN}/`, lastmod: staticLastmod },
+    { loc: hubUrl(), lastmod: dbLastmod },
     ...REGIONS.map((region) => ({
       loc: regionUrl(region.slug),
-      changefreq: "monthly",
-      priority: "0.8"
+      lastmod: dbLastmod
     })),
-    { loc: guidesHubUrl(), changefreq: "monthly", priority: "0.8" },
+    { loc: guidesHubUrl(), lastmod: GUIDES_LAST_CHECKED_ISO },
     ...GUIDES.map((guide) => ({
       loc: guideUrl(guide.slug),
-      changefreq: "monthly",
-      priority: "0.8"
+      lastmod: GUIDES_LAST_CHECKED_ISO
     })),
-    { loc: `${SITE_ORIGIN}/form-4a-calculator/`, changefreq: "monthly", priority: "0.8" },
-    { loc: `${SITE_ORIGIN}/mtd-check.html`, changefreq: "monthly", priority: "0.8" },
-    { loc: `${SITE_ORIGIN}/landlord-tax-estimator.html`, changefreq: "monthly", priority: "0.8" },
-    { loc: `${SITE_ORIGIN}/privacy_policy.html`, changefreq: "yearly", priority: "0.2" }
+    { loc: `${SITE_ORIGIN}/form-4a-calculator/`, lastmod: staticLastmod },
+    { loc: `${SITE_ORIGIN}/mtd-check.html`, lastmod: staticLastmod },
+    { loc: `${SITE_ORIGIN}/landlord-tax-estimator.html`, lastmod: staticLastmod },
+    { loc: `${SITE_ORIGIN}/privacy_policy.html`, lastmod: staticLastmod }
   ];
   const urls = entries
     .map(
       (entry) => `  <url>
     <loc>${esc(entry.loc)}</loc>
-    <lastmod>${
-      entry.loc.startsWith(`${SITE_ORIGIN}/guides/`)
-        ? GUIDES_LAST_CHECKED_ISO
-        : lastmod
-    }</lastmod>
-    <changefreq>${entry.changefreq}</changefreq>
-    <priority>${entry.priority}</priority>
+    <lastmod>${entry.lastmod}</lastmod>
   </url>`
     )
     .join("\n");

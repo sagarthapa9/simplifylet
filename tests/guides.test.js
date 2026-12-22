@@ -377,6 +377,36 @@ test("sitemap includes the guides hub, all 5 guide URLs and the tax estimator", 
   assert.equal(new Set(locs).size, locs.length, "sitemap has duplicate URLs");
 });
 
+test("sitemap has only loc/lastmod and every indexable page declares a non-www canonical", () => {
+  const sitemap = read(path.join(LANDING, "sitemap.xml"));
+  assert.ok(!sitemap.includes("<changefreq>"), "sitemap should not include changefreq");
+  assert.ok(!sitemap.includes("<priority>"), "sitemap should not include priority");
+  const urls = [...sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)].map((m) => m[1]);
+  assert.ok(urls.length >= 20, "expected all sitemap URLs");
+  for (const url of urls) {
+    assert.match(url, /<loc>https:\/\/simplifylet\.co\.uk\/[^<]*<\/loc>/);
+    assert.match(url, /<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/);
+  }
+  assert.ok(
+    urls.some((url) => url.includes("<lastmod>2026-12-22</lastmod>")),
+    "static pages should carry an updated lastmod"
+  );
+
+  // Indexable pages must declare a matching non-www canonical tag.
+  const home = read(path.join(LANDING, "index.html"));
+  assert.ok(
+    home.includes('<link rel="canonical" href="https://simplifylet.co.uk/">'),
+    "homepage missing canonical tag"
+  );
+  const privacy = read(path.join(LANDING, "privacy_policy.html"));
+  assert.ok(
+    privacy.includes(
+      '<link rel="canonical" href="https://simplifylet.co.uk/privacy_policy.html">'
+    ),
+    "privacy policy missing canonical tag"
+  );
+});
+
 test("site header, footer and homepage feature the guides", () => {
   const home = read(path.join(LANDING, "index.html"));
   assert.ok(home.includes('href="guides/"'), "homepage missing guides hub link");
