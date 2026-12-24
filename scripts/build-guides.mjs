@@ -321,6 +321,43 @@ function renderBlocks(blocks, assetBase) {
 ${items}
             </ul>`;
       }
+      if (block.type === "certReminder") {
+        const order =
+          block.defaultType === "EICR"
+            ? [
+                ["EICR", "Electrical Safety (EICR — 5 years)"],
+                ["CP12", "Gas Safety (CP12 — 1 year)"]
+              ]
+            : [
+                ["CP12", "Gas Safety (CP12 — 1 year)"],
+                ["EICR", "Electrical Safety (EICR — 5 years)"]
+              ];
+        const options = order
+          .map(([value, label]) => `                  <option value="${value}">${esc(label)}</option>`)
+          .join("\n");
+        return `            <section class="cert-reminder" aria-label="Certificate renewal reminder generator">
+              <p class="cert-reminder__intro">Download a calendar reminder set <strong>2 months before your expiry date</strong> so you can book an engineer early and keep your renewal anniversary date. Nothing is saved or sent to our servers.</p>
+              <div class="cert-reminder__grid">
+                <div class="cert-reminder__field">
+                  <label for="cert-type">Certificate type</label>
+                  <select id="cert-type">
+${options}
+                  </select>
+                </div>
+                <div class="cert-reminder__field">
+                  <label for="cert-date">Last inspection date</label>
+                  <input type="date" id="cert-date">
+                </div>
+                <div class="cert-reminder__field">
+                  <label for="prop-label">Property nickname (optional)</label>
+                  <input type="text" id="prop-label" placeholder="e.g. 14 Oak Road">
+                </div>
+              </div>
+              <button type="button" id="download-ics-btn" class="cert-reminder__button">Download Calendar Reminder (.ics)</button>
+              <p id="reminder-feedback" aria-live="polite" class="cert-reminder__feedback"></p>
+              <script src="${assetBase}assets/certificate-reminder.js" defer></script>
+            </section>`;
+      }
       if (block.type === "checklist") {
         const items = (block.items || [])
           .map(

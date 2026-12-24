@@ -3548,6 +3548,76 @@ a:focus-visible {
   max-width: 100%;
 }
 
+.cert-reminder {
+  margin-top: 18px;
+  max-width: 640px;
+  padding: 22px;
+  border: 1px solid #DCE4E0;
+  border-left: 4px solid var(--amber);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+.guide-section .cert-reminder__intro {
+  margin: 0 0 16px;
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.cert-reminder__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.cert-reminder__field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.cert-reminder__field label {
+  color: var(--ink);
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.cert-reminder__field input,
+.cert-reminder__field select {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #DCE4E0;
+  border-radius: var(--radius-sm);
+  background: var(--cream);
+  color: var(--ink);
+  font-size: 15px;
+}
+
+.cert-reminder__button {
+  padding: 12px 18px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: var(--green);
+  color: #FFFFFF;
+  font-size: 15.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.cert-reminder__button:hover {
+  background: var(--green-dark);
+}
+
+.guide-section .cert-reminder__feedback {
+  margin: 12px 0 0;
+  color: var(--green);
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
 .guide-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

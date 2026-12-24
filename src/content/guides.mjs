@@ -14,8 +14,9 @@
 /** @typedef {{ q: string, a: string }} Faq */
 /**
  * @typedef {Object} Block
- * @property {"p"|"h3"|"ul"|"checklist"|"table"} type
+ * @property {"p"|"h3"|"ul"|"checklist"|"table"|"certReminder"} type
  * @property {string} [text]
+ * @property {"CP12"|"EICR"} [defaultType]
  * @property {string[]} [items]
  * @property {string} [caption]
  * @property {string[]} [headers]
@@ -406,6 +407,20 @@ export const GUIDES = [
         ]
       },
       {
+        id: "cp12-reminder",
+        title: "Set a free Gas Safety Certificate (CP12) renewal reminder",
+        blocks: [
+          {
+            type: "p",
+            text: "A gas safety certificate reminder set two months early gives you time to book a Gas Safe registered engineer without losing your renewal anniversary date. Enter your last inspection date below and download the .ics reminder to Apple Calendar, Google Calendar or Outlook — nothing is saved or sent to our servers."
+          },
+          {
+            type: "certReminder",
+            defaultType: "CP12"
+          }
+        ]
+      },
+      {
         id: "tenant-copies",
         title: "Giving copies to tenants within 28 days",
         blocks: [
@@ -510,17 +525,17 @@ export const GUIDES = [
     slug: "eicr-electrical-safety-rules-landlords-england",
     menuLabel: "EICR electrical safety",
     title:
-      "EICR Rules for Landlords in England: 5-Year Checks & Landlord Database Upload",
+      "Landlord 5-Year Electrical Test (EICR) Rules in England (2026)",
     seoTitle:
-      "EICR Rules for Landlords in England: 5-Year Checks & Landlord Database Upload | SimplifyLet",
+      "Landlord 5-Year Electrical Test (EICR) Rules in England (2026) | SimplifyLet",
     description:
-      "Mandatory 5-year EICR checks in England, the 28-day remedial work rule for C1, C2 and FI codes, tenant and council copies, and landlord database uploads.",
+      "Landlord 5-year electrical test (EICR) rules in England: 5-yearly inspection, the 28-day remedial work rule for C1, C2 and FI codes, tenant and council copies, what happens when an EICR expires, and landlord database uploads.",
     category: "Electrical safety",
     readingTime: "8 min read",
     summary:
-      "Mandatory 5-year EICRs by a qualified person, the 28-day rule for remedial work and written confirmation, copies for tenants and councils, and database uploads.",
+      "Landlord 5-year electrical test (EICR) rules in England: mandatory 5-yearly EICRs, the 28-day rule for remedial work and written confirmation, copies for tenants and councils, what happens when an EICR expires, and database uploads.",
     intro:
-      "Private landlords in England must have the fixed electrical installation of each rental property inspected and tested by a qualified person at least every 5 years. The report — an Electrical Installation Condition Report (EICR) — can flag work that must be done within 28 days. This guide explains what the codes mean, who needs a copy, and how to record valid EICR dates on the landlord database.",
+      "Landlord 5-year electrical test (EICR) rules in England require private landlords to have the fixed electrical installation of each rental property inspected and tested by a qualified person at least every 5 years. The report — an Electrical Installation Condition Report (EICR) — can flag work that must be done within 28 days. This guide explains what the codes mean, who needs a copy, what happens when your 5-year EICR expires, and how to record valid EICR dates on the landlord database.",
     atAGlance: [
       {
         label: "Inspection cycle",
@@ -590,6 +605,45 @@ export const GUIDES = [
         ]
       },
       {
+        id: "eicr-expires",
+        title: "What happens when your 5-year EICR expires?",
+        blocks: [
+          {
+            type: "p",
+            text: "An EICR is valid for up to 5 years from the date of the inspection, or for a shorter period if the report says so. Once your 5-year EICR expires, you no longer hold valid evidence that the fixed electrical installation is safe — and the electrical safety standards still apply to the tenancy."
+          },
+          {
+            type: "ul",
+            items: [
+              "**Arrange a new inspection and test straight away:** book a qualified electrician to carry out a fresh EICR. Do not rely on an expired report while you wait.",
+              "**If the EICR expires mid-tenancy:** the installation must continue to meet the electrical safety standards throughout the tenancy. Commission a new inspection without delay and tell the tenant what is happening.",
+              "**Fix any C1, C2 or FI codes within 28 days:** a new report may flag dangerous or potentially dangerous defects, which must be remedied within 28 days of the inspection (or sooner if the report says so), with written confirmation from a qualified person.",
+              "**Expect council enforcement:** local authorities can require remedial work and, if it is not done, carry out the work themselves and recover the cost from you. Financial penalties of up to **£30,000** can apply.",
+              "**Update the landlord database:** an expired EICR needs updating on the [Register your rental property service](/landlord-database/) within 28 days, so the record is not left showing out-of-date evidence.",
+              "**Possession and enforcement risk:** a history of missing or expired electrical reports can count against you in enforcement action and in possession proceedings under the Renters’ Rights Act."
+            ]
+          },
+          {
+            type: "p",
+            text: "The simplest way to avoid a gap is to diarise the expiry date as soon as the report arrives and book the next inspection before it runs out. Keep the expired report with the new one so your paper trail shows continuous compliance."
+          }
+        ]
+      },
+      {
+        id: "eicr-reminder",
+        title: "Set a free 5-year EICR renewal reminder",
+        blocks: [
+          {
+            type: "p",
+            text: "An EICR renewal reminder set two months before the 5-year expiry date gives you time to book a qualified electrician and keep your inspection anniversary. Enter your last EICR inspection date below and download the .ics reminder to Apple Calendar, Google Calendar or Outlook — nothing is saved or sent to our servers."
+          },
+          {
+            type: "certReminder",
+            defaultType: "EICR"
+          }
+        ]
+      },
+      {
         id: "remedial-work",
         title: "The 28-day rule for remedial work",
         blocks: [
@@ -645,7 +699,7 @@ export const GUIDES = [
       },
       {
         id: "penalties",
-        title: "What happens if the EICR is missing or out of date",
+        title: "Penalties for a missing or expired EICR",
         blocks: [
           {
             type: "p",
@@ -693,6 +747,10 @@ export const GUIDES = [
       {
         q: "What should I do if the EICR has C3 codes?",
         a: "C3 means improvement is recommended, not that the installation is dangerous. You do not have to complete C3 work within 28 days, but fixing it at the next opportunity is sensible and can prevent bigger problems later."
+      },
+      {
+        q: "What happens when my 5-year EICR expires?",
+        a: "Once the 5-year EICR expires, you no longer have valid evidence that the electrical installation is safe. Arrange a new inspection and test by a qualified electrician as soon as possible, remedy any C1, C2 or FI codes within 28 days, update the landlord database within 28 days, and keep the old report with the new one. Councils can impose penalties of up to £30,000 for breaches of the electrical safety standards."
       }
     ]
   },

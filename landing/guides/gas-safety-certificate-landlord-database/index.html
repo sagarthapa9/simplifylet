@@ -142,6 +142,34 @@
             <p>Before the visit, tell tenants when the engineer is coming and make sure access is arranged. Keep a note of every appointment and attempted visit in case a tenant refuses access.</p>
         </section>
 
+        <section class="guide-section" id="cp12-reminder" aria-labelledby="cp12-reminder-title">
+          <h2 id="cp12-reminder-title">Set a free Gas Safety Certificate (CP12) renewal reminder</h2>
+            <p>A gas safety certificate reminder set two months early gives you time to book a Gas Safe registered engineer without losing your renewal anniversary date. Enter your last inspection date below and download the .ics reminder to Apple Calendar, Google Calendar or Outlook — nothing is saved or sent to our servers.</p>
+            <section class="cert-reminder" aria-label="Certificate renewal reminder generator">
+              <p class="cert-reminder__intro">Download a calendar reminder set <strong>2 months before your expiry date</strong> so you can book an engineer early and keep your renewal anniversary date. Nothing is saved or sent to our servers.</p>
+              <div class="cert-reminder__grid">
+                <div class="cert-reminder__field">
+                  <label for="cert-type">Certificate type</label>
+                  <select id="cert-type">
+                  <option value="CP12">Gas Safety (CP12 — 1 year)</option>
+                  <option value="EICR">Electrical Safety (EICR — 5 years)</option>
+                  </select>
+                </div>
+                <div class="cert-reminder__field">
+                  <label for="cert-date">Last inspection date</label>
+                  <input type="date" id="cert-date">
+                </div>
+                <div class="cert-reminder__field">
+                  <label for="prop-label">Property nickname (optional)</label>
+                  <input type="text" id="prop-label" placeholder="e.g. 14 Oak Road">
+                </div>
+              </div>
+              <button type="button" id="download-ics-btn" class="cert-reminder__button">Download Calendar Reminder (.ics)</button>
+              <p id="reminder-feedback" aria-live="polite" class="cert-reminder__feedback"></p>
+              <script src="../../assets/certificate-reminder.js" defer></script>
+            </section>
+        </section>
+
         <section class="guide-section" id="tenant-copies" aria-labelledby="tenant-copies-title">
           <h2 id="tenant-copies-title">Giving copies to tenants within 28 days</h2>
             <p>Rules on sharing the record are strict:</p>
@@ -221,7 +249,7 @@
             <li>
               <a class="guide-card guide-card--compact" href="../../guides/eicr-electrical-safety-rules-landlords-england/">
                 <span class="guide-card__tag">Electrical safety</span>
-                <span class="guide-card__title">EICR Rules for Landlords in England: 5-Year Checks &amp; Landlord Database Upload</span>
+                <span class="guide-card__title">Landlord 5-Year Electrical Test (EICR) Rules in England (2026)</span>
                 <span class="guide-card__meta">8 min read · Last checked against GOV.UK: December 2026</span>
               </a>
             </li>

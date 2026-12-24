@@ -19,7 +19,7 @@ const EXPECTED_GUIDES = [
   {
     slug: "eicr-electrical-safety-rules-landlords-england",
     title:
-      "EICR Rules for Landlords in England: 5-Year Checks & Landlord Database Upload",
+      "Landlord 5-Year Electrical Test (EICR) Rules in England (2026)",
     timeframe: "5 years"
   },
   {
@@ -718,4 +718,71 @@ test("every live site page has the Renters' Rights Act header and footer menu it
       `${path.relative(ROOT, file)}: missing Renters' Rights Act footer menu item`
     );
   }
+});
+
+test("gas safety guide has the CP12 renewal reminder H2 and calendar widget", () => {
+  const html = read(guidePagePath("gas-safety-certificate-landlord-database"));
+  assert.ok(
+    html.includes(
+      '<h2 id="cp12-reminder-title">Set a free Gas Safety Certificate (CP12) renewal reminder</h2>'
+    ),
+    "gas guide missing CP12 renewal reminder H2"
+  );
+  assert.ok(html.includes('id="cert-type"'), "missing certificate type select");
+  assert.ok(html.includes('id="cert-date"'), "missing last inspection date input");
+  assert.ok(html.includes('id="prop-label"'), "missing property nickname input");
+  assert.ok(html.includes('id="download-ics-btn"'), "missing reminder download button");
+  assert.ok(html.includes('id="reminder-feedback"'), "missing reminder feedback line");
+  assert.ok(html.includes("Download Calendar Reminder (.ics)"), "missing .ics button label");
+  assert.ok(
+    html.includes('<option value="CP12">Gas Safety (CP12 — 1 year)</option>'),
+    "gas guide should offer CP12 (1 year)"
+  );
+  assert.ok(
+    html.indexOf('<option value="CP12">') < html.indexOf('<option value="EICR">'),
+    "gas safety guide must list CP12 first so it is the default"
+  );
+  assert.ok(
+    html.includes('src="../../assets/certificate-reminder.js"'),
+    "missing certificate reminder script"
+  );
+  const js = read(path.join(LANDING, "assets", "certificate-reminder.js"));
+  assert.ok(js.includes("BEGIN:VCALENDAR"), "reminder script should build an .ics calendar");
+  assert.ok(js.includes("type === \"CP12\" ? 1 : 5"), "CP12 should expire after 1 year and EICR after 5 years");
+  assert.ok(js.includes("addMonths(expiry, -2)"), "reminder should be set 2 months before expiry");
+  assert.ok(js.includes("text/calendar"), "reminder should download as text/calendar");
+});
+
+test("EICR guide leads with the landlord 5-year electrical test phrase, expiry H2 and reminder widget", () => {
+  const html = read(guidePagePath("eicr-electrical-safety-rules-landlords-england"));
+  assert.equal(
+    extractTitle(html),
+    "Landlord 5-Year Electrical Test (EICR) Rules in England (2026) | SimplifyLet"
+  );
+  assert.equal(
+    extractH1s(html)[0],
+    "Landlord 5-Year Electrical Test (EICR) Rules in England (2026)"
+  );
+  assert.ok(
+    html.includes(
+      '<h2 id="eicr-expires-title">What happens when your 5-year EICR expires?</h2>'
+    ),
+    "EICR guide missing 5-year expiry H2"
+  );
+  const lead = html.match(/<p class="guide-hero__lead">([\s\S]*?)<\/p>/);
+  assert.ok(lead && lead[1].includes("Landlord 5-year electrical test (EICR) rules in England"), "EICR intro should lead with the phrase");
+  assert.ok(html.includes("What happens when my 5-year EICR expires?"), "EICR guide missing expiry FAQ");
+  assert.ok(
+    html.includes('<h2 id="eicr-reminder-title">Set a free 5-year EICR renewal reminder</h2>'),
+    "EICR guide missing 5-year EICR renewal reminder H2"
+  );
+  assert.ok(html.includes('id="download-ics-btn"'), "EICR guide missing reminder download button");
+  assert.ok(
+    html.indexOf('<option value="EICR">') < html.indexOf('<option value="CP12">'),
+    "EICR guide should default to the 5-year EICR option"
+  );
+  assert.ok(
+    html.includes('src="../../assets/certificate-reminder.js"'),
+    "EICR guide missing certificate reminder script"
+  );
 });
