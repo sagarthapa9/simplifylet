@@ -22,7 +22,8 @@ import {
   RULES_CHECKED,
   GOV_UK_SERVICE_URL,
   GOV_UK_GUIDANCE_URL,
-  countCouncils
+  countCouncils,
+  getCouncilLicensing
 } from "../src/landlord-database/regions.mjs";
 import {
   GUIDES,
@@ -438,11 +439,54 @@ function renderSourceNote() {
    Region page
    -------------------------------------------------------------------------- */
 
+function renderCouncilLicensingTable(region) {
+  const rows = region.councils
+    .flatMap((group) =>
+      group.councils.map((council) => {
+        const licensing = getCouncilLicensing(council);
+        return `                  <tr><th scope="row">${esc(council)}</th><td>${esc(group.area)}</td><td>${esc(licensing.selective)}</td><td>${esc(licensing.additionalHmo)}</td><td>Yes — £65 per property per year (separate from council licences)</td></tr>`;
+      })
+    )
+    .join("\n");
+  const councilCount = countCouncils(region);
+  const scopeLabel =
+    region.slug === "london"
+      ? "all 32 London boroughs and the City of London"
+      : `all ${councilCount} councils listed for the region`;
+  return `          <h3 class="ldb-subheading" id="council-licensing-table">Local council licensing table for the ${esc(region.name)}: selective licensing and additional HMO checks</h3>
+          <p class="ldb-section__intro">This table covers ${scopeLabel} and notes the selective licensing and additional HMO licensing schemes to check alongside the national £65 landlord database. Mandatory HMO licensing applies in every council area and is separate from both local schemes and the national register. Where the table says “Check current designation”, the council sets its own scheme areas, fees and exemptions — confirm the property’s postcode on the council’s property licensing map before letting. Designations change, so always check the council’s current page before relying on this table.</p>
+          <div class="guide-table-wrap">
+            <table class="guide-table ldb-table">
+              <caption class="visually-hidden">Selective licensing and additional HMO licensing by council in the ${esc(region.name)}</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Council / London borough</th>
+                  <th scope="col">Area</th>
+                  <th scope="col">Selective licensing (council scheme)</th>
+                  <th scope="col">Additional HMO licensing (council scheme)</th>
+                  <th scope="col">National landlord database</th>
+                </tr>
+              </thead>
+              <tbody>
+${rows}
+              </tbody>
+            </table>
+          </div>`;
+}
+
+function renderNextRegionBanner() {
+  return `        <section class="ldb-next-up" aria-labelledby="ldb-next-up-title">
+          <p class="ldb-next-up__eyebrow">Opens next · 15 January 2027</p>
+          <h2 class="ldb-next-up__title" id="ldb-next-up-title">East of England landlord registration opens 15 January 2027</h2>
+          <p class="ldb-next-up__text">Landlords in Bedfordshire, Cambridgeshire, Essex, Hertfordshire, Norfolk and Suffolk have until <strong>14 April 2027</strong> to register each occupied rental property on the national £65-per-property database. <a href="east-of-england/">See the East of England dates, councils and local licensing table</a>.</p>
+        </section>`;
+}
+
 function renderRegionPage(region) {
   const base = "../../";
   const canonical = regionUrl(region.slug);
   const title = `Landlord database ${region.name}: dates, £65 fee and councils | SimplifyLet`;
-  const description = `Landlord database registration in the ${region.name}: opens ${region.openDate}, deadline ${region.deadlineDate}. £65 per property a year, 28-day update rule and councils covered.`;
+  const description = `Landlord database registration in the ${region.name}: opens ${region.openDate}, deadline ${region.deadlineDate}. £65 per property a year, every council's selective licensing and additional HMO checks, and the 28-day update rule.`;
 
   const councilsHtml = region.councils
     .map(
@@ -497,6 +541,8 @@ ${factsForRegion(region)}
         <section class="ldb-section" id="councils" aria-labelledby="ldb-councils-title">
           <h2 id="ldb-councils-title">Councils and major rental cities in the ${esc(region.name)}</h2>
           <p class="ldb-section__intro">The ${esc(region.name)} registration region covers ${countCouncils(region)} upper-tier and unitary councils. Local council boundaries matter for licensing and enforcement, while registration itself is handled through the national GOV.UK service.</p>
+${renderCouncilLicensingTable(region)}
+          <h3 class="ldb-subheading">Councils by area</h3>
           <div class="ldb-council-grid">
 ${councilsHtml}
           </div>
@@ -560,10 +606,13 @@ function renderHubPage() {
     "Register your rental property in England: rollout dates for all 9 regions, £65 per property fee, 28-day update rule, councils and a free pre-registration checklist.";
 
   const rolloutCards = REGIONS.map((region) => {
+    const isNext = region.slug === "east-of-england";
+    const cardClass = isNext ? "ldb-rollout-card ldb-rollout-card--next" : "ldb-rollout-card";
+    const nextLabel = isNext ? " · Opens next" : "";
     return `            <li>
-              <a class="ldb-rollout-card" href="${region.slug}/">
+              <a class="${cardClass}" href="${region.slug}/">
                 <span class="ldb-rollout-card__name">${esc(region.name)}</span>
-                <span class="ldb-rollout-card__dates">Opens ${esc(region.openDate)} · Deadline ${esc(region.deadlineDate)}</span>
+                <span class="ldb-rollout-card__dates">Opens ${esc(region.openDate)} · Deadline ${esc(region.deadlineDate)}${nextLabel}</span>
                 <span class="ldb-rollout-card__meta">${countCouncils(region)} upper-tier and unitary councils · Read the ${esc(region.name)} guide</span>
               </a>
             </li>`;
@@ -598,8 +647,10 @@ ${renderBreadcrumb([
         <section class="ldb-hero" aria-labelledby="ldb-title">
           <p class="hero__badge">Register your rental property · England</p>
           <h1 class="ldb-hero__title" id="ldb-title">Landlord database registration by region in England</h1>
-          <p class="ldb-hero__lead">Private landlords in England must register themselves and each occupied rental property on the government’s Register your rental property service. Registration rolls out across nine regions from 15 December 2026 to 14 November 2027, starting in the West Midlands. Pick your region below for exact dates, councils, local licensing and a free checklist.</p>
+          <p class="ldb-hero__lead">Private landlords in England must register themselves and each occupied rental property on the government’s Register your rental property service. Registration rolls out across nine regions from 15 December 2026 to 14 November 2027, starting in the West Midlands and opening next in the East of England on 15 January 2027. Pick your region below for exact dates, councils, local licensing and a free checklist.</p>
         </section>
+
+${renderNextRegionBanner()}
 
 ${renderFacts()}
 
@@ -669,6 +720,7 @@ function renderSitemap(dbLastmod) {
     { loc: `${SITE_ORIGIN}/form-4a-calculator/`, lastmod: staticLastmod },
     { loc: `${SITE_ORIGIN}/mtd-check.html`, lastmod: staticLastmod },
     { loc: `${SITE_ORIGIN}/landlord-tax-estimator.html`, lastmod: staticLastmod },
+    { loc: `${SITE_ORIGIN}/landlord-pack/`, lastmod: "2026-12-23" },
     { loc: `${SITE_ORIGIN}/privacy_policy.html`, lastmod: staticLastmod }
   ];
   const urls = entries

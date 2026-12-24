@@ -7,6 +7,7 @@
 
 /** @typedef {{ area: string, councils: string[] }} CouncilGroup */
 /** @typedef {{ title: string, body: string }} LicensingCallout */
+/** @typedef {{ selective: string, additionalHmo: string }} CouncilLicensing */
 /** @typedef {{ q: string, a: string }} Faq */
 
 /**
@@ -24,7 +25,7 @@
 
 export const SITE_ORIGIN = "https://simplifylet.co.uk";
 
-export const RULES_CHECKED = "19 December 2026";
+export const RULES_CHECKED = "24 December 2026";
 
 export const GOV_UK_SERVICE_URL =
   "https://www.gov.uk/register-your-rental-property";
@@ -855,6 +856,204 @@ export const REGIONS = [
     ]
   }
 ];
+
+const CHECK_LICENSING = "Check current designation";
+
+/** @type {CouncilLicensing} */
+const COUNTY_COUNCIL_LICENSING = {
+  selective: "Not a licensing authority — district/borough councils license",
+  additionalHmo: "District/borough councils handle additional HMO licensing"
+};
+
+/**
+ * Local licensing notes for the councils listed on each regional page.
+ * Values describe schemes the council has operated or consulted on; scheme
+ * areas, exemptions and designations change frequently, so the pages tell
+ * landlords to confirm the current position with the council before acting.
+ * Councils not listed here default to "Check current designation".
+ * @type {Record<string, CouncilLicensing>}
+ */
+export const COUNCIL_LICENSING = {
+  // West Midlands
+  "Birmingham City Council": {
+    selective: "Selective licensing in designated wards",
+    additionalHmo: CHECK_LICENSING
+  },
+  "Coventry City Council": {
+    selective: "Selective licensing in designated parts",
+    additionalHmo: CHECK_LICENSING
+  },
+  "Sandwell Metropolitan Borough Council": {
+    selective: "Selective licensing in designated wards",
+    additionalHmo: CHECK_LICENSING
+  },
+  "Walsall Metropolitan Borough Council": {
+    selective: "Selective licensing in designated areas",
+    additionalHmo: CHECK_LICENSING
+  },
+  "City of Wolverhampton Council": {
+    selective: "Selective licensing in designated wards",
+    additionalHmo: CHECK_LICENSING
+  },
+  "Stoke-on-Trent City Council": {
+    selective: "Selective licensing in designated areas",
+    additionalHmo: CHECK_LICENSING
+  },
+  // East of England
+  "Luton Borough Council": {
+    selective: "Selective licensing in designated areas",
+    additionalHmo: CHECK_LICENSING
+  },
+  "Peterborough City Council": {
+    selective: "Selective licensing in designated neighbourhoods",
+    additionalHmo: CHECK_LICENSING
+  },
+  "Southend-on-Sea City Council": {
+    selective: "Selective licensing in designated areas",
+    additionalHmo: CHECK_LICENSING
+  },
+  "Thurrock Council": {
+    selective: "Selective licensing in designated areas",
+    additionalHmo: CHECK_LICENSING
+  },
+  // East Midlands
+  "Derby City Council": {
+    selective: "Selective licensing in designated areas",
+    additionalHmo: CHECK_LICENSING
+  },
+  "Leicester City Council": {
+    selective: "Selective licensing in designated areas",
+    additionalHmo: CHECK_LICENSING
+  },
+  "Nottingham City Council": {
+    selective: "Selective licensing in designated parts",
+    additionalHmo: CHECK_LICENSING
+  },
+  // South East
+  "Reading Borough Council": {
+    selective: "Selective licensing in designated wards",
+    additionalHmo: CHECK_LICENSING
+  },
+  "Slough Borough Council": {
+    selective: "Selective licensing in designated parts",
+    additionalHmo: CHECK_LICENSING
+  },
+  "Southampton City Council": {
+    selective: "Selective licensing in designated wards",
+    additionalHmo: CHECK_LICENSING
+  },
+  "Portsmouth City Council": {
+    selective: "Selective licensing in designated wards",
+    additionalHmo: CHECK_LICENSING
+  },
+  // Yorkshire and the Humber
+  "Kingston upon Hull City Council": {
+    selective: "Selective licensing in designated neighbourhoods",
+    additionalHmo: CHECK_LICENSING
+  },
+  "Leeds City Council": {
+    selective: "Selective licensing in designated areas",
+    additionalHmo: CHECK_LICENSING
+  },
+  // North West
+  "Blackburn with Darwen Borough Council": {
+    selective: "Selective licensing in designated areas",
+    additionalHmo: CHECK_LICENSING
+  },
+  "Blackpool Council": {
+    selective: "Selective licensing in designated parts",
+    additionalHmo: CHECK_LICENSING
+  },
+  "Bolton Council": {
+    selective: "Selective licensing in designated areas",
+    additionalHmo: CHECK_LICENSING
+  },
+  "Oldham Council": {
+    selective: "Selective licensing in designated areas",
+    additionalHmo: CHECK_LICENSING
+  },
+  "Rochdale Borough Council": {
+    selective: "Selective licensing in designated areas",
+    additionalHmo: CHECK_LICENSING
+  },
+  "Salford City Council": {
+    selective: "Selective licensing in designated areas",
+    additionalHmo: CHECK_LICENSING
+  },
+  "Liverpool City Council": {
+    selective: "Selective licensing in designated areas",
+    additionalHmo: "Additional HMO licensing in designated areas"
+  },
+  // North East
+  "Newcastle City Council": {
+    selective: "Selective licensing in designated wards",
+    additionalHmo: CHECK_LICENSING
+  },
+  "Middlesbrough Council": {
+    selective: "Selective licensing in designated wards",
+    additionalHmo: CHECK_LICENSING
+  },
+  // London
+  "Hackney London Borough Council": {
+    selective: CHECK_LICENSING,
+    additionalHmo: "Additional HMO licensing in designated wards"
+  },
+  "Haringey London Borough Council": {
+    selective: "Selective licensing in designated wards",
+    additionalHmo: "Additional HMO licensing in designated wards"
+  },
+  "Islington London Borough Council": {
+    selective: CHECK_LICENSING,
+    additionalHmo: "Additional HMO licensing in designated wards"
+  },
+  "Lewisham London Borough Council": {
+    selective: "Selective licensing in designated wards",
+    additionalHmo: "Additional HMO licensing in designated wards"
+  },
+  "Newham London Borough Council": {
+    selective: "Selective licensing across much of the borough",
+    additionalHmo: "Additional HMO licensing in designated areas"
+  },
+  "Tower Hamlets London Borough Council": {
+    selective: CHECK_LICENSING,
+    additionalHmo: "Additional HMO licensing in designated wards"
+  },
+  "Brent London Borough Council": {
+    selective: "Selective licensing in designated wards",
+    additionalHmo: "Additional HMO licensing in designated wards"
+  },
+  "Croydon London Borough Council": {
+    selective: "Selective licensing in designated wards",
+    additionalHmo: CHECK_LICENSING
+  },
+  "Ealing London Borough Council": {
+    selective: CHECK_LICENSING,
+    additionalHmo: "Additional HMO licensing in designated wards"
+  },
+  "Redbridge London Borough Council": {
+    selective: "Selective licensing in designated wards",
+    additionalHmo: CHECK_LICENSING
+  },
+  "Waltham Forest London Borough Council": {
+    selective: "Selective licensing across designated parts",
+    additionalHmo: "Additional HMO licensing in designated areas"
+  },
+  // South West
+  "Bristol City Council": {
+    selective: "Selective licensing in designated areas",
+    additionalHmo: CHECK_LICENSING
+  }
+};
+
+/**
+ * Licensing note for a named council in the regional tables.
+ * @param {string} council
+ * @returns {CouncilLicensing}
+ */
+export function getCouncilLicensing(council) {
+  if (council.includes("County Council")) return COUNTY_COUNCIL_LICENSING;
+  return COUNCIL_LICENSING[council] || { selective: CHECK_LICENSING, additionalHmo: CHECK_LICENSING };
+}
 
 /**
  * Region lookup by slug.

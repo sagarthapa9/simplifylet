@@ -3548,6 +3548,161 @@ a:focus-visible {
   max-width: 100%;
 }
 
+.guide-steps {
+  margin-top: 14px;
+  padding-left: 1.5em;
+  list-style: decimal;
+  color: var(--text);
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+.guide-steps li {
+  margin-top: 10px;
+  padding-left: 4px;
+}
+
+.guide-steps li::marker {
+  color: var(--green);
+  font-weight: 600;
+}
+
+.guide-section .guide-callout {
+  margin-top: 18px;
+  padding: 20px 22px;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--amber);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+}
+
+.guide-section .guide-callout h3 {
+  margin-top: 0;
+  font-size: 19px;
+}
+
+.guide-section .guide-callout p {
+  margin-top: 8px;
+}
+
+.cert-reminder {
+  margin-top: 18px;
+  max-width: 640px;
+  padding: 22px;
+  border: 1px solid #DCE4E0;
+  border-left: 4px solid var(--amber);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+.guide-section .cert-reminder__intro {
+  margin: 0 0 16px;
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.cert-reminder__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.cert-reminder__field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.cert-reminder__field label {
+  color: var(--ink);
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.cert-reminder__field input,
+.cert-reminder__field select {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #DCE4E0;
+  border-radius: var(--radius-sm);
+  background: var(--cream);
+  color: var(--ink);
+  font-size: 15px;
+}
+
+.cert-reminder__button {
+  padding: 12px 18px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: var(--green);
+  color: #FFFFFF;
+  font-size: 15.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.cert-reminder__button:hover {
+  background: var(--green-dark);
+}
+
+.guide-section .cert-reminder__feedback {
+  margin: 12px 0 0;
+  color: var(--green);
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.ldb-next-up {
+  margin-top: 26px;
+  padding: 20px 24px;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--green);
+  border-radius: var(--radius-lg);
+  background: var(--green-tint);
+}
+
+.ldb-next-up__eyebrow {
+  color: var(--green-dark);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.ldb-next-up__title {
+  margin-top: 6px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 23px;
+  line-height: 1.25;
+}
+
+.ldb-next-up__text {
+  margin-top: 8px;
+  color: var(--text);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.ldb-next-up__text a {
+  color: var(--green);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.ldb-table {
+  min-width: 720px;
+}
+
+.ldb-rollout-card--next {
+  border-color: var(--green);
+  box-shadow: 0 0 0 1px var(--green);
+}
+
 .guide-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

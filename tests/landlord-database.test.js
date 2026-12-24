@@ -468,3 +468,60 @@ test("every live page has a Landlord database dropdown listing the hub and all r
     }
   }
 });
+
+test("every region page has a council licensing table listing every council and London borough", async () => {
+  const { REGIONS, countCouncils } = await import(
+    "../src/landlord-database/regions.mjs"
+  );
+  for (const region of REGIONS) {
+    const html = read(pagePath(region.slug));
+    assert.ok(
+      html.includes('id="council-licensing-table"'),
+      `${region.slug}: missing council licensing table heading`
+    );
+    assert.ok(html.includes("Selective licensing (council scheme)"), `${region.slug}: missing selective column`);
+    assert.ok(html.includes("Additional HMO licensing (council scheme)"), `${region.slug}: missing additional HMO column`);
+    assert.ok(html.includes("National landlord database"), `${region.slug}: missing national database column`);
+    assert.ok(html.includes("Check current designation"), `${region.slug}: missing check-current note`);
+    const tableStart = html.indexOf('<table class="guide-table ldb-table">');
+    const tableEnd = html.indexOf("</table>", tableStart);
+    assert.ok(tableStart !== -1 && tableEnd > tableStart, `${region.slug}: missing licensing table markup`);
+    const table = html.slice(tableStart, tableEnd);
+    const rows = (table.match(/<th scope="row">/g) || []).length;
+    assert.equal(rows, countCouncils(region), `${region.slug}: licensing table should have one row per council`);
+    const decoded = decodeEntities(table);
+    for (const group of region.councils) {
+      for (const council of group.councils) {
+        assert.ok(decoded.includes(council), `${region.slug}: licensing table missing ${council}`);
+      }
+    }
+    assert.ok(
+      table.includes("£65 per property per year"),
+      `${region.slug}: table should tie each council back to the £65 national database`
+    );
+  }
+  const london = read(pagePath("london"));
+  const londonTable = london.slice(
+    london.indexOf('<table class="guide-table ldb-table">'),
+    london.indexOf("</table>", london.indexOf('<table class="guide-table ldb-table">'))
+  );
+  assert.equal(
+    (londonTable.match(/<th scope="row">/g) || []).length,
+    33,
+    "London table should list all 32 boroughs plus the City of London"
+  );
+});
+
+test("landlord database hub puts East of England (15 January 2027) front and centre", () => {
+  const hub = read(pagePath("hub"));
+  assert.ok(hub.includes('class="ldb-next-up"'), "hub missing next-region banner");
+  assert.ok(
+    hub.includes("East of England landlord registration opens 15 January 2027"),
+    "hub missing East of England headline"
+  );
+  assert.ok(hub.includes("14 April 2027"), "hub next-region banner missing East of England deadline");
+  assert.ok(
+    hub.includes('class="ldb-rollout-card ldb-rollout-card--next" href="east-of-england/"'),
+    "hub should highlight the East of England rollout card"
+  );
+});

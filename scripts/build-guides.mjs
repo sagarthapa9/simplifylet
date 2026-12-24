@@ -321,6 +321,66 @@ function renderBlocks(blocks, assetBase) {
 ${items}
             </ul>`;
       }
+      if (block.type === "ol") {
+        const items = (block.items || [])
+          .map((item) => `              <li>${renderInline(item, assetBase)}</li>`)
+          .join("\n");
+        return `            <ol class="guide-steps">
+${items}
+            </ol>`;
+      }
+      if (block.type === "callout") {
+        const title = block.title
+          ? `\n              <h3>${renderInline(block.title, assetBase)}</h3>`
+          : "";
+        const text = block.text
+          ? `\n              <p>${renderInline(block.text, assetBase)}</p>`
+          : "";
+        const items = (block.items || []).length
+          ? `\n              <ul class="guide-list">\n${block.items
+              .map((item) => `                <li>${renderInline(item, assetBase)}</li>`)
+              .join("\n")}\n              </ul>`
+          : "";
+        return `            <aside class="guide-callout">${title}${text}${items}
+            </aside>`;
+      }
+      if (block.type === "certReminder") {
+        const order =
+          block.defaultType === "EICR"
+            ? [
+                ["EICR", "Electrical Safety (EICR — 5 years)"],
+                ["CP12", "Gas Safety (CP12 — 1 year)"]
+              ]
+            : [
+                ["CP12", "Gas Safety (CP12 — 1 year)"],
+                ["EICR", "Electrical Safety (EICR — 5 years)"]
+              ];
+        const options = order
+          .map(([value, label]) => `                  <option value="${value}">${esc(label)}</option>`)
+          .join("\n");
+        return `            <section class="cert-reminder" aria-label="Certificate renewal reminder generator">
+              <p class="cert-reminder__intro">Download a calendar reminder set <strong>2 months before your expiry date</strong> so you can book an engineer early and keep your renewal anniversary date. Nothing is saved or sent to our servers.</p>
+              <div class="cert-reminder__grid">
+                <div class="cert-reminder__field">
+                  <label for="cert-type">Certificate type</label>
+                  <select id="cert-type">
+${options}
+                  </select>
+                </div>
+                <div class="cert-reminder__field">
+                  <label for="cert-date">Last inspection date</label>
+                  <input type="date" id="cert-date">
+                </div>
+                <div class="cert-reminder__field">
+                  <label for="prop-label">Property nickname (optional)</label>
+                  <input type="text" id="prop-label" placeholder="e.g. 14 Oak Road">
+                </div>
+              </div>
+              <button type="button" id="download-ics-btn" class="cert-reminder__button">Download Calendar Reminder (.ics)</button>
+              <p id="reminder-feedback" aria-live="polite" class="cert-reminder__feedback"></p>
+              <script src="${assetBase}assets/certificate-reminder.js" defer></script>
+            </section>`;
+      }
       if (block.type === "checklist") {
         const items = (block.items || [])
           .map(
@@ -376,6 +436,15 @@ function renderGuideCta(assetBase) {
             <p class="ldb-cta__text">One email with the Renters’ Rights Act registration checklist and a key dates tracker attached, so your certificates and landlord database deadlines sit in one place. Unsubscribe any time.</p>
           </div>
           <a class="btn btn--primary ldb-cta__button" href="${assetBase}index.html#signup">Get the free checklist</a>
+        </section>`;
+}
+
+function renderNextRegion(assetBase, idPrefix) {
+  const titleId = `${idPrefix}-next-region-title`;
+  return `        <section class="ldb-next-up" aria-labelledby="${titleId}">
+          <p class="ldb-next-up__eyebrow">Next landlord database deadline</p>
+          <h2 class="ldb-next-up__title" id="${titleId}">East of England landlord registration opens 15 January 2027</h2>
+          <p class="ldb-next-up__text">Landlords with occupied rental properties in Bedfordshire, Cambridgeshire, Essex, Hertfordshire, Norfolk and Suffolk have until <strong>14 April 2027</strong> to register on the £65-per-property national database. <a href="${rewriteHref("/landlord-database/east-of-england/", assetBase)}">Read the East of England registration guide</a> or <a href="${rewriteHref("/landlord-database/", assetBase)}">see all nine regional dates</a>.</p>
         </section>`;
 }
 
@@ -488,6 +557,8 @@ ${glanceItems}
             </dl>
           </section>
 
+${renderNextRegion(base, "guide")}
+
 ${sectionsHtml}
 
           <section class="guide-section guide-faqs" id="faqs" aria-labelledby="faqs-title">
@@ -595,6 +666,8 @@ function renderGuidesHubPage() {
           <p class="guide-hero__meta"><span>${esc(GUIDES_LAST_CHECKED_LABEL)}</span></p>
           <p class="guide-disclaimer">${esc(GUIDES_DISCLAIMER)}</p>
         </section>
+
+${renderNextRegion(base, "guides-hub")}
 
         <section class="ldb-section" id="guides-list" aria-labelledby="guides-list-title">
           <h2 id="guides-list-title">Landlord guides</h2>

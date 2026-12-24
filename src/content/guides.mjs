@@ -14,8 +14,10 @@
 /** @typedef {{ q: string, a: string }} Faq */
 /**
  * @typedef {Object} Block
- * @property {"p"|"h3"|"ul"|"checklist"|"table"} type
+ * @property {"p"|"h3"|"ul"|"ol"|"checklist"|"table"|"callout"|"certReminder"} type
  * @property {string} [text]
+ * @property {string} [title]
+ * @property {"CP12"|"EICR"} [defaultType]
  * @property {string[]} [items]
  * @property {string} [caption]
  * @property {string[]} [headers]
@@ -59,7 +61,7 @@ export const SITE_ORIGIN = "https://simplifylet.co.uk";
 export const GUIDES_LAST_CHECKED = "December 2026";
 
 /** ISO date used in JSON-LD and the sitemap lastmod value. */
-export const GUIDES_LAST_CHECKED_ISO = "2026-12-19";
+export const GUIDES_LAST_CHECKED_ISO = "2026-12-24";
 
 export const GUIDES_DISCLAIMER =
   "Independent guide for landlords in England, not part of GOV.UK. General information only, not legal or tax advice.";
@@ -406,6 +408,20 @@ export const GUIDES = [
         ]
       },
       {
+        id: "cp12-reminder",
+        title: "Set a free Gas Safety Certificate (CP12) renewal reminder",
+        blocks: [
+          {
+            type: "p",
+            text: "A gas safety certificate reminder set two months early gives you time to book a Gas Safe registered engineer without losing your renewal anniversary date. Enter your last inspection date below and download the .ics reminder to Apple Calendar, Google Calendar or Outlook — nothing is saved or sent to our servers."
+          },
+          {
+            type: "certReminder",
+            defaultType: "CP12"
+          }
+        ]
+      },
+      {
         id: "tenant-copies",
         title: "Giving copies to tenants within 28 days",
         blocks: [
@@ -510,17 +526,17 @@ export const GUIDES = [
     slug: "eicr-electrical-safety-rules-landlords-england",
     menuLabel: "EICR electrical safety",
     title:
-      "EICR Rules for Landlords in England: 5-Year Checks & Landlord Database Upload",
+      "Landlord 5-Year Electrical Test (EICR) Rules in England (2026)",
     seoTitle:
-      "EICR Rules for Landlords in England: 5-Year Checks & Landlord Database Upload | SimplifyLet",
+      "Landlord 5-Year Electrical Test (EICR) Rules in England (2026) | SimplifyLet",
     description:
-      "Mandatory 5-year EICR checks in England, the 28-day remedial work rule for C1, C2 and FI codes, tenant and council copies, and landlord database uploads.",
+      "Landlord 5-year electrical test (EICR) rules in England: 5-yearly inspection, the 28-day remedial work rule for C1, C2 and FI codes, tenant and council copies, what happens when an EICR expires, and landlord database uploads.",
     category: "Electrical safety",
     readingTime: "8 min read",
     summary:
-      "Mandatory 5-year EICRs by a qualified person, the 28-day rule for remedial work and written confirmation, copies for tenants and councils, and database uploads.",
+      "Landlord 5-year electrical test (EICR) rules in England: mandatory 5-yearly EICRs, the 28-day rule for remedial work and written confirmation, copies for tenants and councils, what happens when an EICR expires, and database uploads.",
     intro:
-      "Private landlords in England must have the fixed electrical installation of each rental property inspected and tested by a qualified person at least every 5 years. The report — an Electrical Installation Condition Report (EICR) — can flag work that must be done within 28 days. This guide explains what the codes mean, who needs a copy, and how to record valid EICR dates on the landlord database.",
+      "Landlord 5-year electrical test (EICR) rules in England require private landlords to have the fixed electrical installation of each rental property inspected and tested by a qualified person at least every 5 years. The report — an Electrical Installation Condition Report (EICR) — can flag work that must be done within 28 days. This guide explains what the codes mean, who needs a copy, what happens when your 5-year EICR expires, and how to record valid EICR dates on the landlord database.",
     atAGlance: [
       {
         label: "Inspection cycle",
@@ -590,6 +606,45 @@ export const GUIDES = [
         ]
       },
       {
+        id: "eicr-expires",
+        title: "What happens when your 5-year EICR expires?",
+        blocks: [
+          {
+            type: "p",
+            text: "An EICR is valid for up to 5 years from the date of the inspection, or for a shorter period if the report says so. Once your 5-year EICR expires, you no longer hold valid evidence that the fixed electrical installation is safe — and the electrical safety standards still apply to the tenancy."
+          },
+          {
+            type: "ul",
+            items: [
+              "**Arrange a new inspection and test straight away:** book a qualified electrician to carry out a fresh EICR. Do not rely on an expired report while you wait.",
+              "**If the EICR expires mid-tenancy:** the installation must continue to meet the electrical safety standards throughout the tenancy. Commission a new inspection without delay and tell the tenant what is happening.",
+              "**Fix any C1, C2 or FI codes within 28 days:** a new report may flag dangerous or potentially dangerous defects, which must be remedied within 28 days of the inspection (or sooner if the report says so), with written confirmation from a qualified person.",
+              "**Expect council enforcement:** local authorities can require remedial work and, if it is not done, carry out the work themselves and recover the cost from you. Financial penalties of up to **£30,000** can apply.",
+              "**Update the landlord database:** an expired EICR needs updating on the [Register your rental property service](/landlord-database/) within 28 days, so the record is not left showing out-of-date evidence.",
+              "**Possession and enforcement risk:** a history of missing or expired electrical reports can count against you in enforcement action and in possession proceedings under the Renters’ Rights Act."
+            ]
+          },
+          {
+            type: "p",
+            text: "The simplest way to avoid a gap is to diarise the expiry date as soon as the report arrives and book the next inspection before it runs out. Keep the expired report with the new one so your paper trail shows continuous compliance."
+          }
+        ]
+      },
+      {
+        id: "eicr-reminder",
+        title: "Set a free 5-year EICR renewal reminder",
+        blocks: [
+          {
+            type: "p",
+            text: "An EICR renewal reminder set two months before the 5-year expiry date gives you time to book a qualified electrician and keep your inspection anniversary. Enter your last EICR inspection date below and download the .ics reminder to Apple Calendar, Google Calendar or Outlook — nothing is saved or sent to our servers."
+          },
+          {
+            type: "certReminder",
+            defaultType: "EICR"
+          }
+        ]
+      },
+      {
         id: "remedial-work",
         title: "The 28-day rule for remedial work",
         blocks: [
@@ -645,7 +700,7 @@ export const GUIDES = [
       },
       {
         id: "penalties",
-        title: "What happens if the EICR is missing or out of date",
+        title: "Penalties for a missing or expired EICR",
         blocks: [
           {
             type: "p",
@@ -693,6 +748,10 @@ export const GUIDES = [
       {
         q: "What should I do if the EICR has C3 codes?",
         a: "C3 means improvement is recommended, not that the installation is dangerous. You do not have to complete C3 work within 28 days, but fixing it at the next opportunity is sensible and can prevent bigger problems later."
+      },
+      {
+        q: "What happens when my 5-year EICR expires?",
+        a: "Once the 5-year EICR expires, you no longer have valid evidence that the electrical installation is safe. Arrange a new inspection and test by a qualified electrician as soon as possible, remedy any C1, C2 or FI codes within 28 days, update the landlord database within 28 days, and keep the old report with the new one. Councils can impose penalties of up to £30,000 for breaches of the electrical safety standards."
       }
     ]
   },
@@ -702,9 +761,9 @@ export const GUIDES = [
     title:
       "EPC Rules for Rental Properties in England: Minimum Ratings, Exemptions & Registration",
     seoTitle:
-      "EPC Rules for Rental Properties in England: Minimum Ratings, Exemptions & Registration | SimplifyLet",
+      "Landlord EPC Rules & MEES Exemption Register Guide (England) | SimplifyLet",
     description:
-      "Minimum EPC Band E for rentals in England, 10-year validity, exempting a property on the PRS Exemptions Register, higher standards direction, and landlord database details.",
+      "Landlord EPC rules in England: minimum Band E rating, 10-year validity, MEES exemption registration on the PRS Exemptions Register, higher standards direction, and landlord database details.",
     category: "Energy efficiency",
     readingTime: "9 min read",
     summary:
@@ -789,7 +848,8 @@ export const GUIDES = [
       },
       {
         id: "exemptions",
-        title: "How to register a valid PRS exemption",
+        title:
+          "How to register an EPC / MEES exemption on the PRS Exemptions Register",
         blocks: [
           {
             type: "p",
@@ -805,7 +865,30 @@ export const GUIDES = [
           },
           {
             type: "p",
-            text: "Register the exemption on the government’s **PRS Exemptions Register** before relying on it. Some listed buildings are exempt without registration where compliance would unacceptably alter the property’s character or appearance, but keep evidence of why the exemption applies; if you are unsure, take advice."
+            text: "MEES exemption registration is done through the government’s **PRS Exemptions Register** (the EPC exemption register for private rented homes in England and Wales). Register the exemption before relying on it so there is a dated record on the register."
+          },
+          {
+            type: "h3",
+            text: "Step-by-step: register an exemption on the PRS Exemptions Register"
+          },
+          {
+            type: "ol",
+            items: [
+              "**Check the EPC is valid:** confirm the property’s EPC is in date and note its rating and reference number. You will need the EPC when you register.",
+              "**Identify which MEES exemption applies:** cost cap, wall insulation or third-party consent. Gather the evidence listed above — quotes, installer or assessor advice, or the written refusal.",
+              "**Sign in to GOV.UK:** open the [Register a private rented sector energy standards exemption](https://www.gov.uk/register-prs-energy-standard-exemption) service and sign in with GOV.UK One Login. You can also manage existing exemptions from the same service.",
+              "**Enter the property and exemption details:** provide your details (or the landlord’s details if you are an agent), the property address, the valid EPC and the evidence showing how the property qualifies for the exemption.",
+              "**Submit and save the confirmation:** keep the confirmation email or reference with your property file, and add the exemption details to the landlord database within 28 days.",
+              "**Diarise the 5-year renewal:** set a reminder to review the exemption before it expires, because the property must meet Band E again or a new exemption must be registered."
+            ]
+          },
+          {
+            type: "p",
+            text: "You can check what is already on the register using the GOV.UK [view private rented sector energy standards exemptions](https://www.gov.uk/guidance/view-private-rented-sector-energy-standards-exemptions) service, and read the evidence requirements in the [GOV.UK landlord guidance](https://www.gov.uk/guidance/domestic-private-rented-property-minimum-energy-efficiency-standard-landlord-guidance)."
+          },
+          {
+            type: "p",
+            text: "Some listed buildings are exempt without registration where compliance would unacceptably alter the property’s character or appearance, but keep evidence of why the exemption applies; if you are unsure, take advice."
           },
           {
             type: "p",
@@ -881,6 +964,10 @@ export const GUIDES = [
       {
         q: "What if I own a listed building?",
         a: "Listed buildings can be exempt from the minimum rating requirement where carrying out the improvements would unacceptably alter the building’s character or appearance. The rules are technical, so keep written evidence and take advice if you are unsure."
+      },
+      {
+        q: "How do I register a MEES exemption on the PRS Exemptions Register?",
+        a: "Sign in to the GOV.UK Register a private rented sector energy standards exemption service, enter the property address and valid EPC, choose the exemption type (cost cap, wall insulation or third-party consent) and upload the evidence. Save the confirmation and diarise the 5-year expiry. You can also view existing exemptions on GOV.UK."
       }
     ]
   },
@@ -944,6 +1031,12 @@ export const GUIDES = [
         id: "protect-within-30-days",
         title: "The 30-calendar-day protection deadline",
         blocks: [
+          {
+            type: "callout",
+            title:
+              "Does the 30-day deadline run from the date the deposit is paid or the tenancy start date?",
+            text: "**30 calendar days from the date you receive the deposit.** The deadline runs from the date of the deposit — the date the money is paid and reaches you (or your agent) — not from the tenancy start date. If you receive the deposit before the tenancy begins, your 30-day window still starts when you receive it. Calendar days include weekends and bank holidays."
+          },
           {
             type: "p",
             text: "You must protect the deposit **within 30 calendar days of receiving it**. Calendar days include weekends and bank holidays, so count every day from the date the money reaches you."
@@ -1071,6 +1164,10 @@ export const GUIDES = [
       }
     ],
     faqs: [
+      {
+        q: "Do the 30-day deposit protection rules run from the date of the deposit or the tenancy start date?",
+        a: "They run from the date you receive the deposit, not the tenancy start date. Protect the deposit and serve the Prescribed Information within 30 calendar days of the date the deposit reaches you or your agent. If the deposit is paid before the tenancy begins, start counting from the date you receive it."
+      },
       {
         q: "Do the 30 days include weekends and bank holidays?",
         a: "Yes. The deadline is 30 calendar days, so weekends and bank holidays count. Start counting from the day after you receive the deposit and aim to protect it and serve the Prescribed Information as early as possible."
