@@ -1417,6 +1417,243 @@ export const GUIDES = [
       href: "/landlord-tax-estimator.html",
       button: "Open the tax calculator"
     }
+  },
+  {
+    slug: "costs-of-being-a-landlord-england",
+    menuLabel: "Costs of being a landlord",
+    title: "Costs of Being a Landlord in England (2026/27): Is It Still Worth It?",
+    seoTitle:
+      "Costs of Being a Landlord in England (2026/27): Is It Still Worth It? | SimplifyLet",
+    description:
+      "A plain-English breakdown of the real annual costs of being a landlord in England in 2026 and 2027—from safety certificates and the £65 database fee to the April 2027 24% & 44% tax rates.",
+    category: "Property Management & Tax",
+    readingTime: "9 min read",
+    summary:
+      "Every mandatory compliance cost, maintenance and void allowance, and how the April 2027 property tax rates affect real take-home cash profit for self-managing landlords in England.",
+    intro:
+      "Whether you are thinking about letting out a property for the first time or deciding whether to keep an existing buy-to-let, working out the real costs of being a landlord in England matters more in 2026 and 2027 than ever before. A plain-English breakdown for self-managing landlords in England: every mandatory annual compliance cost, typical maintenance and void allowances, and how the April 2027 property tax rates affect take-home cash profit. An independent guide, not part of GOV.UK.",
+    glanceTitle: "At a glance: the real costs of being a landlord in England",
+    atAGlance: [
+      {
+        label: "Mandatory compliance costs",
+        value:
+          "Expect roughly £350 to £650 per year on average for Gas Safety (CP12), 5-year EICR amortisation, EPC, deposit protection, and the new £65 annual Landlord Database fee."
+      },
+      {
+        label: "Self-managing vs. letting agent",
+        value:
+          "Managing a property yourself saves £1,200 to £2,500+ per year in high-street management fees (typically 8%–15% + VAT), which is often the difference between breaking even and losing money."
+      },
+      {
+        label: "The April 2027 tax squeeze",
+        value:
+          "From 6 April 2027, rental profit tax rates rise to 24% (basic rate) and 44% (higher rate)—making it essential to calculate your post-tax cashflow before committing."
+      }
+    ],
+    sections: [
+      {
+        id: "is-being-a-landlord-worth-it",
+        title: "Is being a landlord worth it in England in 2026 and 2027?",
+        blocks: [
+          {
+            type: "p",
+            text: "Being a landlord in England is still worth it primarily for investors who self-manage, own properties with low or moderate borrowing, and buy for long-term capital growth rather than immediate high monthly cashflow. With higher interest rates, stricter Renters' Rights Act compliance rules, and 24%–44% property tax rates from April 2027, heavily mortgaged properties managed by full-service letting agents often generate slim net cash profit after tax."
+          },
+          {
+            type: "p",
+            text: "To see whether the numbers work for your property, break your expenses into three buckets: fixed legal compliance, running and maintenance costs, and Income Tax."
+          }
+        ]
+      },
+      {
+        id: "mandatory-compliance-costs",
+        title: "1. Mandatory compliance & registration costs in England",
+        blocks: [
+          {
+            type: "p",
+            text: "Even if nothing breaks all year, every private landlord in England must budget for statutory safety checks and registration fees."
+          },
+          {
+            type: "table",
+            caption: "Typical mandatory compliance costs for landlords in England",
+            headers: [
+              "Cost item",
+              "Typical cost (England)",
+              "How often?",
+              "Annualised cost"
+            ],
+            rows: [
+              [
+                "Landlord Database registration (“Register your rental property”)",
+                "£65 (no VAT)",
+                "Annual",
+                "£65 / yr"
+              ],
+              [
+                "Gas Safety Certificate (CP12) (if property has gas)",
+                "£65 – £110",
+                "Annual",
+                "~£85 / yr"
+              ],
+              [
+                "Electrical Safety Report (EICR)",
+                "£150 – £280",
+                "Every 5 years",
+                "~£45 / yr"
+              ],
+              [
+                "Energy Performance Certificate (EPC)",
+                "£65 – £110",
+                "Every 10 years (when re-letting)",
+                "~£10 / yr"
+              ],
+              [
+                "Tenancy Deposit Protection",
+                "Free (custodial) or £15–£30 (insured)",
+                "Per tenancy",
+                "£0 – £30"
+              ],
+              [
+                "Local Council Selective / Additional Licensing (postcode dependent)",
+                "£500 – £1,000+",
+                "Every 5 years (where applicable)",
+                "£0 – £200 / yr"
+              ]
+            ]
+          },
+          {
+            type: "p",
+            text: "**Note:** Under the Tenant Fees Act 2019, landlords cannot pass referencing, inventory, or tenancy setup fees onto tenants—those costs sit with you."
+          }
+        ]
+      },
+      {
+        id: "running-maintenance-void-costs",
+        title: "2. Day-to-day running, maintenance & void costs",
+        blocks: [
+          {
+            type: "p",
+            text: "Alongside legal certificates, realistic landlords set aside money every month for wear and tear, insurance, and empty periods between tenancies:"
+          },
+          {
+            type: "ul",
+            items: [
+              "**Landlord buildings & liability insurance:** Typically £180 to £350 per year (standard residential home insurance does not cover rental properties).",
+              "**Repairs & maintenance reserve:** A sensible rule of thumb is 10% of annual rent (or roughly £1,000–£1,500/year) to cover boiler servicing, plumbing callouts, appliance replacements, and redecorating between tenancies.",
+              "**Void periods (empty weeks):** Allowing 2 to 3 weeks of empty property per year (roughly 4%–6% of annual rent) covers tenant changeovers and council tax/standing utility bills while the property is vacant.",
+              "**Letting agent fees (if you don't self-manage):** Full management typically costs 10% to 15% + VAT of monthly rent, plus £300–£600 tenant-find/renewal fees. Self-managing keeps that £1,500–£2,500+ in your pocket."
+            ]
+          }
+        ]
+      },
+      {
+        id: "worked-example",
+        title: "3. Worked example: Real cash profit on a typical £1,350/month rental",
+        blocks: [
+          {
+            type: "p",
+            text: "Look at how the numbers add up for a self-managing landlord in England collecting £16,200/year (£1,350/month) in rent:"
+          },
+          {
+            type: "table",
+            caption: "Worked example: annual cash profit for a £1,350/month rental in 2027/28",
+            headers: [
+              "Line item",
+              "Mortgage-free property",
+              "Property with £6,500/yr mortgage interest"
+            ],
+            rows: [
+              ["Gross annual rent collected", "£16,200", "£16,200"],
+              [
+                "Minus mandatory certificates & £65 database fee",
+                "-£220",
+                "-£220"
+              ],
+              ["Minus landlord insurance", "-£250", "-£250"],
+              [
+                "Minus repairs, maintenance & void allowance",
+                "-£1,730",
+                "-£1,730"
+              ],
+              ["Taxable rental profit", "£14,000", "£14,000"],
+              ["Minus mortgage interest paid", "£0", "-£6,500"],
+              ["Pre-tax cash surplus", "£14,000", "£7,500"],
+              [
+                "Estimated Income Tax (2027/28 — 24% basic rate)",
+                "-£3,360",
+                "-£1,800 (after 24% Section 24 credit)"
+              ],
+              [
+                "Estimated Income Tax (2027/28 — 44% higher rate)",
+                "-£6,160",
+                "-£4,600 (44% tax minus 24% Section 24 credit)"
+              ],
+              [
+                "**Net take-home cash profit (Basic / Higher rate)**",
+                "**£10,640 / £7,840**",
+                "**£5,700 / £2,900**"
+              ]
+            ]
+          },
+          {
+            type: "p",
+            text: "As the table shows, your tax bracket and mortgage interest make the biggest difference to whether being a landlord is worth it—especially once the April 2027 property tax rates take effect."
+          },
+          {
+            type: "p",
+            text: "Run your own numbers with our free [UK Landlord Tax Calculator](/landlord-tax-estimator.html)."
+          }
+        ]
+      },
+      {
+        id: "protect-your-profit",
+        title: "Four ways self-managing landlords protect their profit",
+        blocks: [
+          {
+            type: "ul",
+            items: [
+              "**Self-manage with a repeatable checklist instead of paying 12% + VAT:** With modern online referencing (£20–£30 per tenant), free custodial deposit schemes, and a simple renewal calendar, managing 1–3 properties yourself takes only a few hours a month.",
+              "**Claim every allowable running expense:** Keep receipts for repairs, safety certificates, landlord insurance, mileage to property inspections, software, and your £65 annual registration fee—every £100 of allowable expenses saves £24 (basic rate) or £44 (higher rate) in tax from April 2027.",
+              "**Review rents annually using Form 4A:** Under the Renters' Rights Act, you can adjust rent to market rates once every 12 months by serving a Section 13 notice (Form 4A) with at least 2 months' notice. Check your earliest valid rent increase date with our [Form 4A Calculator](/form-4a-calculator/).",
+              "**Stay ahead of compliance deadlines to avoid fines:** A single missed deposit deadline or unserved certificate can cost far more than a full year's rental profit."
+            ]
+          }
+        ]
+      },
+      {
+        id: "sources",
+        title: "Official GOV.UK sources & useful tools",
+        blocks: [
+          {
+            type: "ul",
+            items: [
+              "[GOV.UK: Renting out your property — landlord responsibilities](https://www.gov.uk/renting-out-a-property/landlord-responsibilities)",
+              "[GOV.UK: Work out your rental income when you let property](https://www.gov.uk/renting-out-a-property/working-out-your-rental-income)",
+              "[SimplifyLet free registration checklist](/index.html#signup) and [Renters' Rights Act guide](/guides/renters-rights-act-2026-landlord-guide/)",
+              "[SimplifyLet UK Landlord Tax Calculator (2026/27 & 2027/28)](/landlord-tax-estimator.html)"
+            ]
+          },
+          {
+            type: "p",
+            text: "General information for landlords in England, not legal or tax advice. Rules, tax rates, and costs vary by property and personal circumstances, so check GOV.UK or speak to a qualified accountant before making investment decisions."
+          }
+        ]
+      }
+    ],
+    faqs: [
+      {
+        q: "How much does it cost to become a landlord in England for the first time?",
+        a: "Before your first tenant moves in, expect to spend roughly £400 to £750 on initial compliance setup: Gas Safety certificate (~£85), 5-year EICR (~£200), EPC (~£80), smoke/carbon monoxide alarms (~£60), landlord insurance (~£250), and the £65 Landlord Database registration fee—plus any repairs needed to meet safety standards."
+      },
+      {
+        q: "Is it worth being a landlord if I am a higher-rate taxpayer?",
+        a: "From 6 April 2027, higher-rate taxpayers in England pay 44% tax on rental profits while receiving only a 24% tax credit on mortgage interest. If you have a large mortgage and pay 44% tax, net monthly cashflow can be tight unless you own the property with low borrowing, split ownership with a basic-rate spouse, or invest for long-term house price growth."
+      },
+      {
+        q: "How much do letting agents charge compared to self-managing?",
+        a: "Full-management letting agents in England typically charge 8% to 15% + VAT (9.6% to 18% inclusive) of monthly rent, plus extra fees for tenancy setup, renewals, and inventories. On a £1,350/month property, self-managing typically saves £1,800 to £2,800 every year."
+      }
+    ]
   }
 ];
 

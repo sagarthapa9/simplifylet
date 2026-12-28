@@ -55,10 +55,20 @@ const RENTERS_RIGHTS_GUIDE = {
     "What the Renters' Rights Act means for self-managing landlords in England in 2026: no Section 21, periodic tenancies, Form 4A rent rules, Information Sheet fines and the new database."
 };
 
+const COSTS_GUIDE = {
+  slug: "costs-of-being-a-landlord-england",
+  title: "Costs of Being a Landlord in England (2026/27): Is It Still Worth It?",
+  seoTitle:
+    "Costs of Being a Landlord in England (2026/27): Is It Still Worth It? | SimplifyLet",
+  description:
+    "A plain-English breakdown of the real annual costs of being a landlord in England in 2026 and 2027—from safety certificates and the £65 database fee to the April 2027 24% & 44% tax rates."
+};
+
 const ALL_GUIDES = [
   RENTERS_RIGHTS_GUIDE,
   ...EXPECTED_GUIDES,
-  TAX_GUIDE
+  TAX_GUIDE,
+  COSTS_GUIDE
 ];
 
 const LAST_CHECKED = "Last checked against GOV.UK: December 2026";
@@ -164,7 +174,7 @@ function esc(text) {
 test("generated guides output on disk is up to date with the content module", async () => {
   const { buildGuideOutputs } = await import("../scripts/build-guides.mjs");
   const outputs = await buildGuideOutputs();
-  assert.equal(outputs.size, 7);
+  assert.equal(outputs.size, 8);
   for (const [file, expected] of outputs) {
     assert.equal(
       read(file),
@@ -524,6 +534,58 @@ test("April 2027 landlord tax guide has the required metadata, tables, figures a
   assert.ok(html.includes('href="../../form-4a-calculator/"'));
   assert.ok(html.includes("https://www.gov.uk/income-tax-rates"));
   assert.ok(html.includes("https://www.gov.uk/renting-out-a-property"));
+});
+
+test("Costs of being a landlord guide has the required metadata, tables, figures, FAQs and links", () => {
+  const html = read(guidePagePath(COSTS_GUIDE.slug));
+  assert.equal(extractTitle(html), COSTS_GUIDE.seoTitle);
+  assert.equal(extractMeta(html, "description"), COSTS_GUIDE.description);
+  assert.equal(extractH1s(html)[0], COSTS_GUIDE.title);
+  assert.ok(html.includes("Property Management &amp; Tax"), "missing category");
+  assert.ok(html.includes("9 min read"), "missing reading time");
+  assert.ok(html.includes("Last checked against GOV.UK: December 2026"));
+  assert.ok(
+    html.includes("Is being a landlord worth it in England in 2026 and 2027?"),
+    "missing worth-it question section"
+  );
+  for (const text of [
+    "£350 to £650",
+    "£65 (no VAT)",
+    "£16,200",
+    "£14,000",
+    "£10,640 / £7,840",
+    "£5,700 / £2,900",
+    "Section 24 credit",
+    "Tenant Fees Act 2019",
+    "24% basic rate",
+    "44% higher rate",
+    "Four ways self-managing landlords protect their profit",
+    "Official GOV.UK sources &amp; useful tools"
+  ]) {
+    assert.ok(html.includes(text), `costs guide missing content: ${text}`);
+  }
+  assert.equal(
+    (html.match(/<table class="guide-table">/g) || []).length,
+    2,
+    "costs guide should include both compliance and worked-example tables"
+  );
+  assert.ok(html.includes("£400 to £750"), "missing first-time landlord FAQ cost");
+  assert.ok(html.includes("higher-rate taxpayer"), "missing higher-rate FAQ");
+
+  const faq = findGraphNode(html, "FAQPage");
+  assert.ok(faq, "costs guide missing FAQPage schema");
+  assert.equal(faq.mainEntity.length, 3, "costs guide should have 3 FAQs");
+
+  for (const href of [
+    'href="../../landlord-tax-estimator.html"',
+    'href="../../form-4a-calculator/"',
+    'href="../../index.html#signup"',
+    'href="../../guides/renters-rights-act-2026-landlord-guide/"',
+    'href="https://www.gov.uk/renting-out-a-property/landlord-responsibilities"',
+    'href="https://www.gov.uk/renting-out-a-property/working-out-your-rental-income"'
+  ]) {
+    assert.ok(html.includes(href), `costs guide missing link: ${href}`);
+  }
 });
 
 test("Renters' Rights Act guide has the required metadata, timeline, rules, checklist and links", () => {
