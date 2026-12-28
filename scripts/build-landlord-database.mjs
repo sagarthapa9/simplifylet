@@ -26,7 +26,7 @@ import {
 } from "../src/landlord-database/regions.mjs";
 import {
   GUIDES,
-  GUIDES_LAST_CHECKED_ISO,
+  GUIDES_LAST_MODIFIED_ISO,
   guideUrl,
   guidesHubUrl
 } from "../src/content/guides.mjs";
@@ -655,10 +655,14 @@ ${renderSourceNote()}
    -------------------------------------------------------------------------- */
 
 /** Date the static pages and shared site navigation last changed. */
-const STATIC_PAGES_LAST_MODIFIED_ISO = "2026-12-22";
+const STATIC_PAGES_LAST_MODIFIED_ISO = "2026-12-28";
 
-function renderSitemap(dbLastmod) {
+/** Date the landlord database hub and regional pages last changed. */
+const LANDLORD_DATABASE_LAST_MODIFIED_ISO = "2026-12-28";
+
+function renderSitemap() {
   const staticLastmod = STATIC_PAGES_LAST_MODIFIED_ISO;
+  const dbLastmod = LANDLORD_DATABASE_LAST_MODIFIED_ISO;
   const entries = [
     { loc: `${SITE_ORIGIN}/`, lastmod: staticLastmod },
     { loc: hubUrl(), lastmod: dbLastmod },
@@ -666,10 +670,10 @@ function renderSitemap(dbLastmod) {
       loc: regionUrl(region.slug),
       lastmod: dbLastmod
     })),
-    { loc: guidesHubUrl(), lastmod: GUIDES_LAST_CHECKED_ISO },
+    { loc: guidesHubUrl(), lastmod: GUIDES_LAST_MODIFIED_ISO },
     ...GUIDES.map((guide) => ({
       loc: guideUrl(guide.slug),
-      lastmod: GUIDES_LAST_CHECKED_ISO
+      lastmod: GUIDES_LAST_MODIFIED_ISO
     })),
     { loc: `${SITE_ORIGIN}/form-4a-calculator/`, lastmod: staticLastmod },
     { loc: `${SITE_ORIGIN}/mtd-check.html`, lastmod: staticLastmod },
@@ -704,14 +708,6 @@ Sitemap: ${SITE_ORIGIN}/sitemap.xml
    Build
    -------------------------------------------------------------------------- */
 
-function isoDateFromChecked(dateText) {
-  const parsed = new Date(`${dateText} UTC`);
-  if (Number.isNaN(parsed.getTime())) {
-    throw new Error(`Invalid RULES_CHECKED date: ${dateText}`);
-  }
-  return parsed.toISOString().slice(0, 10);
-}
-
 /**
  * Compute all generated files as { absolutePath: content }.
  * @returns {Promise<Map<string, string>>}
@@ -727,10 +723,7 @@ export async function buildOutputs() {
       renderRegionPage(region)
     );
   }
-  outputs.set(
-    path.join(LANDING_DIR, "sitemap.xml"),
-    renderSitemap(isoDateFromChecked(RULES_CHECKED))
-  );
+  outputs.set(path.join(LANDING_DIR, "sitemap.xml"), renderSitemap());
   outputs.set(path.join(LANDING_DIR, "robots.txt"), renderRobots());
 
   return outputs;

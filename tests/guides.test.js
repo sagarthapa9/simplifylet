@@ -423,7 +423,7 @@ test("sitemap has only loc/lastmod and every indexable page declares a non-www c
     assert.match(url, /<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/);
   }
   assert.ok(
-    urls.some((url) => url.includes("<lastmod>2026-12-22</lastmod>")),
+    urls.some((url) => url.includes("<lastmod>2026-12-28</lastmod>")),
     "static pages should carry an updated lastmod"
   );
 

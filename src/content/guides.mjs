@@ -59,8 +59,11 @@ export const SITE_ORIGIN = "https://simplifylet.co.uk";
 /** "Last checked against GOV.UK" metadata shown on the hub and every guide. */
 export const GUIDES_LAST_CHECKED = "December 2026";
 
-/** ISO date used in JSON-LD and the sitemap lastmod value. */
+/** ISO date used in JSON-LD for the guide pages. */
 export const GUIDES_LAST_CHECKED_ISO = "2026-12-19";
+
+/** ISO date the guides hub and guide pages were last modified, used for sitemap lastmod. */
+export const GUIDES_LAST_MODIFIED_ISO = "2026-12-28";
 
 export const GUIDES_DISCLAIMER =
   "Independent guide for landlords in England, not part of GOV.UK. General information only, not legal or tax advice.";
