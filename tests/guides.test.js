@@ -25,7 +25,7 @@ const EXPECTED_GUIDES = [
   {
     slug: "epc-rules-exemptions-landlord-database",
     title:
-      "EPC Rules for Rental Properties in England: Minimum Ratings, Exemptions & Registration",
+      "EPC Rules & Upcoming EPC Changes for Landlords in England",
     timeframe: "10 years"
   },
   {
@@ -40,7 +40,7 @@ const TAX_GUIDE = {
   slug: "april-2027-landlord-tax-changes",
   title: "How the April 2027 Property Tax Changes Affect Landlords",
   seoTitle:
-    "April 2027 Landlord Tax Changes Explained (24%, 44% & 49% Rates) | SimplifyLet",
+    "April 2027 Government Landlord Tax Hikes Explained (24% & 44%) | SimplifyLet",
   description:
     "From 6 April 2027, rental profit tax rates rise to 24%, 44% and 49% in England, Wales and Northern Ireland. See how the new rules, Section 24 relief and £30,000 MTD threshold affect self-managing landlords."
 };
@@ -316,6 +316,20 @@ test("guide pages carry Article, FAQPage and BreadcrumbList JSON-LD", () => {
   }
 });
 
+test("hub targets landlord obligations and requirements with the updated title, H1 and checklist link", () => {
+  const html = read(hubPagePath());
+  assert.equal(
+    extractTitle(html),
+    "Landlord Obligations & Requirements in England: Plain-English Guides | SimplifyLet"
+  );
+  assert.equal(
+    extractH1s(html)[0],
+    "Landlord Obligations & Legal Requirements in England"
+  );
+  assert.ok(html.includes("landlord responsibilities checklist"));
+  assert.ok(html.includes('href="../index.html#signup"'));
+});
+
 test("hub lists all guides with category, reading time, last checked and tool links", () => {
   const html = read(hubPagePath());
   const crumbs = findGraphNode(html, "BreadcrumbList");
@@ -477,9 +491,26 @@ test("April 2027 landlord tax guide has the required metadata, tables, figures a
   assert.ok(html.includes("Practical steps to prepare before April 2027"));
   assert.ok(html.includes("Official GOV.UK sources &amp; further reading"));
 
-  // Internal links and estimator teaser.
+  // Internal links and calculator teaser.
   assert.ok(html.includes('href="../../landlord-tax-estimator.html"'));
-  assert.ok(html.includes("Open the tax estimator"));
+  assert.ok(html.includes("Open the tax calculator"));
+  assert.ok(html.includes("How the Budget landlord tax hikes change rental profit from April 2027"));
+  assert.ok(html.includes("UK landlord tax calculator"));
+  const hikesSection = html.match(
+    /<h2 id="budget-tax-hikes-title">How the Budget landlord tax hikes change rental profit from April 2027<\/h2>\s*<p>([\s\S]*?)<\/p>/
+  );
+  assert.ok(hikesSection, "Budget tax hikes question should be followed immediately by an answer");
+  const hikesWords = decodeEntities(hikesSection[1].replace(/<[^>]+>/g, ""))
+    .trim()
+    .split(/\s+/);
+  assert.ok(
+    hikesWords.length >= 40 && hikesWords.length <= 60,
+    `Budget tax hikes direct answer should be 40-60 words but was ${hikesWords.length}`
+  );
+  assert.ok(
+    hikesSection[1].includes('href="../../landlord-tax-estimator.html"'),
+    "Budget tax hikes answer should link to the UK landlord tax calculator"
+  );
   assert.ok(html.includes('class="guide-hero guide-hero--with-tool"'));
   assert.ok(
     html.indexOf('id="guide-tool-teaser-title"') < html.indexOf('id="glance-title"'),
@@ -616,13 +647,83 @@ test("every live page has a Guides dropdown listing all guides with working link
   }
 });
 
-test("landlord tax estimator page exists and is linked from the guides hub", () => {
+test("landlord tax calculator page exists with the updated SEO metadata and schema", () => {
   const estimator = path.join(LANDING, "landlord-tax-estimator.html");
-  assert.ok(fs.existsSync(estimator), "missing landlord tax estimator page");
+  assert.ok(fs.existsSync(estimator), "missing landlord tax calculator page");
   const html = read(estimator);
-  assert.ok(html.includes("2027 Landlord Tax"));
+  assert.equal(
+    extractTitle(html),
+    "UK Landlord Tax Calculator (2026/27 & April 2027 Rental Tax) | SimplifyLet"
+  );
+  assert.equal(
+    extractMeta(html, "description"),
+    "Free UK landlord tax calculator for England, Wales and Northern Ireland. Compare 2026/27 vs April 2027 rental income tax rates (24% & 44%), Section 24 relief and net profit."
+  );
+  assert.equal(
+    extractH1s(html)[0],
+    "UK Landlord Tax Calculator (2026/27 & April 2027 Rates)"
+  );
+  assert.ok(html.includes("rental income tax calculator"));
+  assert.ok(html.includes("buy to let tax calculator"));
   assert.ok(html.includes("Making Tax Digital"));
   assert.ok(html.includes("Section 24"));
+  const app = findGraphNode(html, "WebApplication");
+  assert.ok(app, "missing WebApplication schema");
+  assert.equal(app.name, "UK Landlord Tax Calculator (2026/27 & April 2027 Rates)");
+});
+
+test("homepage FAQPage JSON-LD matches the four visible registration FAQs", () => {
+  const home = read(path.join(LANDING, "index.html"));
+  const faq = findGraphNode(home, "FAQPage");
+  assert.ok(faq, "homepage FAQPage JSON-LD missing");
+  assert.equal(faq.mainEntity.length, 4, "homepage FAQPage should list 4 questions");
+
+  const visibleFaqs = [
+    ...home.matchAll(
+      /<details class="ldb-faq">\s*<summary>([\s\S]*?)<\/summary>\s*<div class="ldb-faq__answer">\s*<p>([\s\S]*?)<\/p>/g
+    )
+  ].map((m) => ({
+    q: decodeEntities(m[1].trim()),
+    a: decodeEntities(m[2].trim())
+  }));
+  assert.equal(visibleFaqs.length, 4, "homepage should show 4 visible FAQs");
+  for (let i = 0; i < 4; i++) {
+    assert.equal(faq.mainEntity[i].name, visibleFaqs[i].q, `FAQ ${i + 1} question mismatch`);
+    assert.equal(
+      faq.mainEntity[i].acceptedAnswer.text,
+      visibleFaqs[i].a,
+      `FAQ ${i + 1} answer mismatch`
+    );
+  }
+});
+
+test("EPC guide adds the expired EPC and MEES exemption registration question sections with direct answers", () => {
+  const html = read(guidePagePath("epc-rules-exemptions-landlord-database"));
+  assert.equal(
+    extractTitle(html),
+    "EPC Changes for Landlords & Expired EPC Rules (England) | SimplifyLet"
+  );
+  const checks = [
+    ["expired-epc-title", "Can I keep letting a property if the EPC has expired?"],
+    [
+      "mees-exemption-registration-title",
+      "How do I complete a MEES exemption registration on the EPC Exemption Register?"
+    ]
+  ];
+  for (const [id, heading] of checks) {
+    const re = new RegExp(
+      `<h2 id="${id}">${heading.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}</h2>\\s*<p>([\\s\\S]*?)</p>`
+    );
+    const match = html.match(re);
+    assert.ok(match, `missing question section followed immediately by a paragraph: ${heading}`);
+    const words = decodeEntities(match[1].replace(/<[^>]+>/g, "")).trim().split(/\s+/);
+    assert.ok(
+      words.length >= 40 && words.length <= 60,
+      `direct answer for "${heading}" should be 40-60 words but was ${words.length}`
+    );
+  }
+  assert.ok(html.includes("PRS Exemptions Register"));
+  assert.ok(html.includes("five years"));
 });
 
 test("every site page has the April 2027 tax changes header and footer menu item", () => {

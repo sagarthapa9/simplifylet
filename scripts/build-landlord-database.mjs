@@ -555,9 +555,9 @@ ${renderSourceNote()}
 function renderHubPage() {
   const base = "../";
   const canonical = hubUrl();
-  const title = "Landlord database registration by region: dates, fees and councils | SimplifyLet";
+  const title = "Private Rented Sector (PRS) Landlord Database: England Dates & Fees | SimplifyLet";
   const description =
-    "Register your rental property in England: rollout dates for all 9 regions, £65 per property fee, 28-day update rule, councils and a free pre-registration checklist.";
+    "Private Rented Sector (PRS) landlord database registration in England: rollout dates for all 9 regions, £65 per property fee, 28-day update rule, councils and a free checklist.";
 
   const rolloutCards = REGIONS.map((region) => {
     return `            <li>
@@ -597,8 +597,13 @@ ${renderBreadcrumb([
   ])}
         <section class="ldb-hero" aria-labelledby="ldb-title">
           <p class="hero__badge">Register your rental property · England</p>
-          <h1 class="ldb-hero__title" id="ldb-title">Landlord database registration by region in England</h1>
+          <h1 class="ldb-hero__title" id="ldb-title">Private Rented Sector (PRS) Landlord Database in England</h1>
           <p class="ldb-hero__lead">Private landlords in England must register themselves and each occupied rental property on the government’s Register your rental property service. Registration rolls out across nine regions from 15 December 2026 to 14 November 2027, starting in the West Midlands. Pick your region below for exact dates, councils, local licensing and a free checklist.</p>
+        </section>
+
+        <section class="ldb-section" id="what-is-prs-database" aria-labelledby="prs-database-title">
+          <h2 id="prs-database-title">What is the new Private Rented Sector (PRS) landlord database?</h2>
+          <p class="ldb-section__intro">The Private Rented Sector (PRS) landlord database is the government’s new mandatory register of landlords and rental properties in England. Registration costs £65 per property each year, rolls out region by region from 15 December 2026, and requires CP12, EICR and EPC certificates to be uploaded.</p>
         </section>
 
 ${renderFacts()}

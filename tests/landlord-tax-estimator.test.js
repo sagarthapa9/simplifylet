@@ -158,6 +158,33 @@ test("Making Tax Digital thresholds are strict: over £30,000 and over £50,000"
   assert.equal(api.getMtdStatus(50001).code, "already");
 });
 
+test("page uses the UK landlord tax calculator title, description, H1 and WebApplication name", () => {
+  assert.ok(
+    html.includes(
+      "<title>UK Landlord Tax Calculator (2026/27 &amp; April 2027 Rental Tax) | SimplifyLet</title>"
+    )
+  );
+  assert.ok(
+    html.includes(
+      'meta name="description" content="Free UK landlord tax calculator for England, Wales and Northern Ireland. Compare 2026/27 vs April 2027 rental income tax rates (24% &amp; 44%), Section 24 relief and net profit."'
+    )
+  );
+  assert.ok(
+    html.includes(
+      'id="page-title">UK Landlord Tax Calculator <span>(2026/27 &amp; April 2027 Rates)</span>'
+    )
+  );
+  assert.ok(html.includes("rental income tax calculator"));
+  assert.ok(html.includes("buy to let tax calculator"));
+  const ld = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+  assert.ok(ld, "missing JSON-LD");
+  const app = JSON.parse(ld[1])["@graph"].find(
+    (node) => node["@type"] === "WebApplication"
+  );
+  assert.ok(app, "missing WebApplication JSON-LD");
+  assert.equal(app.name, "UK Landlord Tax Calculator (2026/27 & April 2027 Rates)");
+});
+
 test("page includes the required disclaimer, defaults, live regions and palette", () => {
   assert.ok(
     html.includes(

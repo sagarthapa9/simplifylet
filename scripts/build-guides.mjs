@@ -570,9 +570,11 @@ function renderGuidesHubPage() {
   const base = "../";
   const canonical = guidesHubUrl();
   const title =
-    "Landlord Guides for England: Renters' Rights Act, April 2027 Tax Changes, Gas, EICR, EPC & Deposits | SimplifyLet";
+    "Landlord Obligations & Requirements in England: Plain-English Guides | SimplifyLet";
   const description =
-    "Plain-English landlord guides for England: the Renters' Rights Act 2026 catch-up guide, the April 2027 tax changes and tax estimator, gas safety certificates, EICR electrical checks, EPC rules and exemptions, and tenancy deposit protection deadlines.";
+    "Plain-English landlord obligations and legal requirements in England: Renters' Rights Act 2026, gas, EICR, EPC, deposits, April 2027 tax changes, and a free landlord responsibilities checklist.";
+  const hubLead =
+    "Plain-English guides to landlord obligations UK and landlord requirements UK — the Renters’ Rights Act 2026, safety certificates, deposits, the April 2027 tax changes and the dates to record on the government’s landlord database — plus free tools including the UK landlord tax calculator. Get your [landlord responsibilities checklist](/index.html#signup) to prepare for the registration rollout. Free to read, no signup required.";
 
   const cards = GUIDES.map(
     (guide) => `            <li>
@@ -590,7 +592,7 @@ function renderGuidesHubPage() {
     "@graph": [
       {
         "@type": "CollectionPage",
-        name: "Landlord Guides for England",
+        name: "Landlord Obligations & Legal Requirements in England",
         description,
         url: canonical,
         inLanguage: "en-GB",
@@ -627,8 +629,8 @@ function renderGuidesHubPage() {
 
         <section class="ldb-hero" aria-labelledby="guides-title">
           <p class="hero__badge">Landlord guides · England</p>
-          <h1 class="ldb-hero__title" id="guides-title">Landlord Guides for England</h1>
-          <p class="ldb-hero__lead">Plain-English guides to the Renters’ Rights Act 2026, safety certificates, deposits, the April 2027 tax changes and the dates to record on the government’s landlord database — plus free tools including the 2027 landlord tax estimator. Free to read, no signup required.</p>
+          <h1 class="ldb-hero__title" id="guides-title">Landlord Obligations &amp; Legal Requirements in England</h1>
+          <p class="ldb-hero__lead">${renderInline(hubLead, base)}</p>
           <p class="guide-hero__meta"><span>${esc(GUIDES_LAST_CHECKED_LABEL)}</span></p>
           <p class="guide-disclaimer">${esc(GUIDES_DISCLAIMER)}</p>
         </section>
@@ -668,7 +670,7 @@ ${cards}
             <li>
               <a class="guide-tool-card" href="../landlord-tax-estimator.html">
                 <span class="guide-tool-card__label">Free tool</span>
-                <span class="guide-tool-card__name">2027 landlord tax estimator</span>
+                <span class="guide-tool-card__name">UK landlord tax calculator (2027 rates)</span>
                 <span class="guide-tool-card__text">Compare your 2026/27 and 2027/28 property tax, Section 24 credit and real cash profit.</span>
               </a>
             </li>

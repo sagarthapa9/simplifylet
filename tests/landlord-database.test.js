@@ -162,6 +162,33 @@ test("titles, descriptions, H1s and canonicals are unique and expected", () => {
   assert.equal(canonicals.size, ALL_SLUGS.length, "canonicals must be unique");
 });
 
+test("landlord database hub targets the PRS database keywords with a direct-answer question section", () => {
+  const html = read(pagePath("hub"));
+  assert.equal(
+    extractTitle(html),
+    "Private Rented Sector (PRS) Landlord Database: England Dates & Fees | SimplifyLet"
+  );
+  assert.equal(
+    extractH1s(html)[0],
+    "Private Rented Sector (PRS) Landlord Database in England"
+  );
+  const match = html.match(
+    /<h2 id="prs-database-title">What is the new Private Rented Sector \(PRS\) landlord database\?<\/h2>\s*<p[^>]*>([\s\S]*?)<\/p>/
+  );
+  assert.ok(match, "missing PRS database question heading followed immediately by an answer");
+  const answer = decodeEntities(match[1].replace(/<[^>]+>/g, "")).trim();
+  const words = answer.split(/\s+/);
+  assert.ok(
+    words.length >= 40 && words.length <= 60,
+    `PRS database direct answer should be 40-60 words but was ${words.length}`
+  );
+  assert.ok(answer.includes("£65 per property"), "answer should mention the £65 fee");
+  assert.ok(answer.includes("15 December 2026"), "answer should mention the rollout start");
+  for (const cert of ["CP12", "EICR", "EPC"]) {
+    assert.ok(answer.includes(cert), `answer should mention ${cert}`);
+  }
+});
+
 test("each region page has exact dates, fees, rules and required sections", () => {
   for (const [slug, name, openDate, deadlineDate] of EXPECTED_REGIONS) {
     const html = read(pagePath(slug));

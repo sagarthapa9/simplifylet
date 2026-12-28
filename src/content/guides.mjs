@@ -758,11 +758,11 @@ export const GUIDES = [
     slug: "epc-rules-exemptions-landlord-database",
     menuLabel: "EPC rules and exemptions",
     title:
-      "EPC Rules for Rental Properties in England: Minimum Ratings, Exemptions & Registration",
+      "EPC Rules & Upcoming EPC Changes for Landlords in England",
     seoTitle:
-      "EPC Rules for Rental Properties in England: Minimum Ratings, Exemptions & Registration | SimplifyLet",
+      "EPC Changes for Landlords & Expired EPC Rules (England) | SimplifyLet",
     description:
-      "Minimum EPC Band E for rentals in England, 10-year validity, exempting a property on the PRS Exemptions Register, higher standards direction, and landlord database details.",
+      "EPC changes for landlords in England: minimum energy efficiency standards (MEES), expired EPC rules, the EPC Exemption Register and what the landlord database needs.",
     category: "Energy efficiency",
     readingTime: "9 min read",
     summary:
@@ -806,6 +806,20 @@ export const GUIDES = [
           {
             type: "p",
             text: "EPCs for domestic rentals are valid for **10 years** from the date they are produced."
+          }
+        ]
+      },
+      {
+        id: "expired-epc",
+        title: "Can I keep letting a property if the EPC has expired?",
+        blocks: [
+          {
+            type: "p",
+            text: "Yes. An expired EPC does not have to be renewed in the middle of an existing tenancy. You need a new one before you re-let to a new tenant or market the property, and when you must supply valid EPC evidence for the new landlord database."
+          },
+          {
+            type: "p",
+            text: "For an existing tenancy, keep the expired certificate on file and diary the renewal before any new let or marketing. When you register or update your landlord database record, check whether the service accepts the expired certificate or asks for a current assessment; if you are unsure, get a new EPC before the deadline."
           }
         ]
       },
@@ -872,6 +886,20 @@ export const GUIDES = [
         ]
       },
       {
+        id: "mees-exemption-registration",
+        title: "How do I complete a MEES exemption registration on the EPC Exemption Register?",
+        blocks: [
+          {
+            type: "p",
+            text: "Register free on the official GOV.UK PRS Exemptions Register. Choose the exemption that applies, enter the property details, give the reason and upload your evidence, such as improvement quotes, installer advice or a third-party refusal. The exemption lasts five years, then you must review or renew it."
+          },
+          {
+            type: "p",
+            text: "Keep copies of the register entry and supporting evidence with the property file, because local authorities can ask for them during enforcement."
+          }
+        ]
+      },
+      {
         id: "landlord-database",
         title: "What the landlord database requires for EPCs",
         blocks: [
@@ -934,7 +962,7 @@ export const GUIDES = [
       },
       {
         q: "How long does an EPC last?",
-        a: "A domestic EPC is valid for 10 years. If it has expired, you need a new assessment by an accredited energy assessor before letting or marketing the property."
+        a: "A domestic EPC is valid for 10 years. If it has expired, you need a new assessment by an accredited energy assessor before re-letting to a new tenant or marketing the property; an existing tenancy can continue until then."
       },
       {
         q: "What if I own a listed building?",
@@ -1148,7 +1176,7 @@ export const GUIDES = [
     menuLabel: "April 2027 tax changes",
     title: "How the April 2027 Property Tax Changes Affect Landlords",
     seoTitle:
-      "April 2027 Landlord Tax Changes Explained (24%, 44% & 49% Rates) | SimplifyLet",
+      "April 2027 Government Landlord Tax Hikes Explained (24% & 44%) | SimplifyLet",
     description:
       "From 6 April 2027, rental profit tax rates rise to 24%, 44% and 49% in England, Wales and Northern Ireland. See how the new rules, Section 24 relief and £30,000 MTD threshold affect self-managing landlords.",
     category: "Tax & Accounting",
@@ -1156,7 +1184,7 @@ export const GUIDES = [
     summary:
       "From 6 April 2027, rental profit is taxed at 24%, 44% and 49%. See how the new rates, the Section 24 mortgage interest credit and the £30,000 Making Tax Digital threshold affect your take-home profit.",
     intro:
-      "From 6 April 2027, income from letting residential property in England, Wales, and Northern Ireland gets its own set of Income Tax rates — 4 percentage points higher than standard salary or pension rates. This plain-English guide for self-managing landlords explains what the new 24%, 44%, and 49% rates mean for your take-home profit, how mortgage interest relief adjusts, and why April 2027 also brings a £30,000 Making Tax Digital deadline. An independent guide, not part of GOV.UK.",
+      "From 6 April 2027, income from letting residential property in England, Wales, and Northern Ireland gets its own set of Income Tax rates — 4 percentage points higher than standard salary or pension rates. This plain-English guide for self-managing landlords explains the government landlord tax hikes and changes in tax for landlords under the Budget: what the new 24%, 44%, and 49% rates mean for your take-home profit, how mortgage interest relief adjusts, and why April 2027 also brings a £30,000 Making Tax Digital deadline. An independent guide, not part of GOV.UK.",
     glanceTitle: "At a glance: what changes in April 2027",
     atAGlance: [
       {
@@ -1181,6 +1209,16 @@ export const GUIDES = [
       }
     ],
     sections: [
+      {
+        id: "budget-tax-hikes",
+        title: "How the Budget landlord tax hikes change rental profit from April 2027",
+        blocks: [
+          {
+            type: "p",
+            text: "From 6 April 2027, Budget landlord tax hikes raise rental profit rates to 24% basic, 44% higher and 49% additional. Self-managing landlords should check allowable expenses, the Section 24 credit and Making Tax Digital. Use our [UK landlord tax calculator](/landlord-tax-estimator.html) to compare 2026/27 and 2027/28 tax bills."
+          }
+        ]
+      },
       {
         id: "new-property-tax-rates",
         title: "What are the new property tax rates from April 2027?",
@@ -1312,7 +1350,7 @@ export const GUIDES = [
           },
           {
             type: "p",
-            text: "Try your own figures with the [2027 landlord tax impact estimator](/landlord-tax-estimator.html) to see your 2026/27 and 2027/28 tax bills, Section 24 credit and Making Tax Digital status side by side."
+            text: "Try your own figures with the [UK landlord tax calculator](/landlord-tax-estimator.html) to see your 2026/27 and 2027/28 tax bills, Section 24 credit and Making Tax Digital status side by side."
           }
         ]
       },
@@ -1373,11 +1411,11 @@ export const GUIDES = [
       }
     ],
     toolTeaser: {
-      eyebrow: "Free landlord tax estimator",
+      eyebrow: "Free UK landlord tax calculator",
       title: "Estimate your 2027 tax bill",
       text: "Put in your salary, rent, expenses and mortgage interest to compare 2026/27 and 2027/28 side by side, including the Section 24 credit and your Making Tax Digital status.",
       href: "/landlord-tax-estimator.html",
-      button: "Open the tax estimator"
+      button: "Open the tax calculator"
     }
   }
 ];
