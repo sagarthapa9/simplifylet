@@ -64,11 +64,22 @@ const COSTS_GUIDE = {
     "A plain-English breakdown of the real annual costs of being a landlord in England in 2026 and 2027—from safety certificates and the £65 database fee to the April 2027 24% & 44% tax rates."
 };
 
+const CERTIFICATES_GUIDE = {
+  slug: "landlord-certificates-checklist-england",
+  title:
+    "Landlord Certificates Checklist: Every Certificate You Need in England (2026)",
+  seoTitle:
+    "Landlord Certificates Checklist: Every Certificate You Need in England (2026) | SimplifyLet",
+  description:
+    "A plain-English landlord certificates checklist for England: Gas Safety (CP12), 5-year EICR, EPC, smoke & CO alarms, and which certificates you must upload to the new Landlord Database."
+};
+
 const ALL_GUIDES = [
   RENTERS_RIGHTS_GUIDE,
   ...EXPECTED_GUIDES,
   TAX_GUIDE,
-  COSTS_GUIDE
+  COSTS_GUIDE,
+  CERTIFICATES_GUIDE
 ];
 
 const LAST_CHECKED = "Last checked against GOV.UK: December 2026";
@@ -174,7 +185,7 @@ function esc(text) {
 test("generated guides output on disk is up to date with the content module", async () => {
   const { buildGuideOutputs } = await import("../scripts/build-guides.mjs");
   const outputs = await buildGuideOutputs();
-  assert.equal(outputs.size, 8);
+  assert.equal(outputs.size, 9);
   for (const [file, expected] of outputs) {
     assert.equal(
       read(file),
@@ -585,6 +596,56 @@ test("Costs of being a landlord guide has the required metadata, tables, figures
     'href="https://www.gov.uk/renting-out-a-property/working-out-your-rental-income"'
   ]) {
     assert.ok(html.includes(href), `costs guide missing link: ${href}`);
+  }
+});
+
+test("Landlord certificates checklist guide has the required metadata, table, FAQs and links", () => {
+  const html = read(guidePagePath(CERTIFICATES_GUIDE.slug));
+  assert.equal(extractTitle(html), CERTIFICATES_GUIDE.seoTitle);
+  assert.equal(extractMeta(html, "description"), CERTIFICATES_GUIDE.description);
+  assert.equal(extractH1s(html)[0], CERTIFICATES_GUIDE.title);
+  assert.ok(html.includes("Safety &amp; Compliance"), "missing category");
+  assert.ok(html.includes("8 min read"), "missing reading time");
+  assert.ok(html.includes("Last checked against GOV.UK: December 2026"));
+  assert.ok(
+    html.includes("Which landlord certificates are legally required in England?"),
+    "missing certificates question section"
+  );
+  for (const text of [
+    "Gas Safety Certificate (CP12)",
+    "Electrical Installation Condition Report (EICR)",
+    "Energy Performance Certificate (EPC)",
+    "Smoke &amp; Carbon Monoxide Alarms",
+    "Legionella Risk Assessment",
+    "within 28 days",
+    "30 calendar days",
+    "£30,000",
+    "Official GOV.UK sources &amp; helpful tools"
+  ]) {
+    assert.ok(html.includes(text), `certificates guide missing content: ${text}`);
+  }
+  assert.equal(
+    (html.match(/<table class="guide-table">/g) || []).length,
+    1,
+    "certificates guide should include the certificates comparison table"
+  );
+
+  const faq = findGraphNode(html, "FAQPage");
+  assert.ok(faq, "certificates guide missing FAQPage schema");
+  assert.equal(faq.mainEntity.length, 4, "certificates guide should have 4 FAQs");
+
+  for (const href of [
+    'href="../../index.html#signup"',
+    'href="../../guides/renters-rights-act-2026-landlord-guide/"',
+    'href="../../guides/gas-safety-certificate-landlord-database/"',
+    'href="../../guides/eicr-electrical-safety-rules-landlords-england/"',
+    'href="../../guides/epc-rules-exemptions-landlord-database/"',
+    'href="../../guides/deposit-protection-prescribed-information-checklist/"',
+    'href="https://www.gov.uk/renting-out-a-property"',
+    'href="https://www.gov.uk/government/publications/electrical-safety-standards-in-the-private-rented-sector-guidance-for-landlords-tenants-and-local-authorities"',
+    'href="https://www.gov.uk/government/publications/smoke-and-carbon-monoxide-alarms-explanatory-booklet-for-landlords"'
+  ]) {
+    assert.ok(html.includes(href), `certificates guide missing link: ${href}`);
   }
 });
 

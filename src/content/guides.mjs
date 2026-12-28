@@ -1654,6 +1654,236 @@ export const GUIDES = [
         a: "Full-management letting agents in England typically charge 8% to 15% + VAT (9.6% to 18% inclusive) of monthly rent, plus extra fees for tenancy setup, renewals, and inventories. On a £1,350/month property, self-managing typically saves £1,800 to £2,800 every year."
       }
     ]
+  },
+  {
+    slug: "landlord-certificates-checklist-england",
+    menuLabel: "Landlord certificates checklist",
+    title:
+      "Landlord Certificates Checklist: Every Certificate You Need in England (2026)",
+    seoTitle:
+      "Landlord Certificates Checklist: Every Certificate You Need in England (2026) | SimplifyLet",
+    description:
+      "A plain-English landlord certificates checklist for England: Gas Safety (CP12), 5-year EICR, EPC, smoke & CO alarms, and which certificates you must upload to the new Landlord Database.",
+    category: "Safety & Compliance",
+    readingTime: "8 min read",
+    summary:
+      "Which landlord certificates are mandatory in England, how often each expires, when to give copies to tenants, and what to upload to the new Landlord Database.",
+    intro:
+      "If you let a residential property in England, you are legally required to hold specific landlord certificates and safety records before a tenant moves in—and keep them renewed throughout the tenancy. Under the Renters' Rights Act 2026, you must also upload valid certificate details when registering on the government's “Register your rental property” database. A plain-English summary for self-managing landlords in England: which certificates are mandatory, how often each one expires, and when you must give copies to your tenant. An independent guide, not part of GOV.UK.",
+    glanceTitle: "At a glance: landlord certificates checklist for England",
+    atAGlance: [
+      {
+        label: "The 3 core landlord certificates",
+        value:
+          "Gas Safety Certificate (CP12 — every 12 months), Electrical Installation Condition Report (EICR — every 5 years), and Energy Performance Certificate (EPC — every 10 years, minimum rating E)."
+      },
+      {
+        label: "Additional mandatory safety & deposit records",
+        value:
+          "Working smoke and carbon monoxide alarm checks on day one, Legionella risk assessment, and Tenancy Deposit Protection Prescribed Information within 30 days."
+      },
+      {
+        label: "Required for the Landlord Database",
+        value:
+          "You will need valid CP12, EICR, and EPC evidence ready before registering each property during your region's rollout window."
+      }
+    ],
+    sections: [
+      {
+        id: "which-certificates-required",
+        title: "Which landlord certificates are legally required in England?",
+        blocks: [
+          {
+            type: "p",
+            text: "Every private landlord in England must hold a valid Energy Performance Certificate (EPC) and a 5-year Electrical Installation Condition Report (EICR), plus an annual Gas Safety Certificate (CP12) if the property has any gas appliances. You must also test smoke and carbon monoxide alarms on the first day of every new tenancy and protect the tenant's deposit within 30 calendar days."
+          },
+          {
+            type: "table",
+            caption: "Landlord certificates and safety records in England compared",
+            headers: [
+              "Certificate / Record",
+              "Is it mandatory?",
+              "Renewal interval",
+              "Deadline to give to tenant",
+              "Required for Landlord Database?"
+            ],
+            rows: [
+              [
+                "Gas Safety Certificate (CP12)",
+                "Yes (if property has gas)",
+                "Every 12 months",
+                "Before move-in; within 28 days of annual check",
+                "Yes"
+              ],
+              [
+                "Electrical Safety Report (EICR)",
+                "Yes (all private tenancies)",
+                "Every 5 years",
+                "Before move-in; within 28 days of renewal",
+                "Yes"
+              ],
+              [
+                "Energy Performance Certificate (EPC)",
+                "Yes (unless legally exempt)",
+                "Every 10 years (before re-letting)",
+                "At viewing / before tenancy agreement",
+                "Yes"
+              ],
+              [
+                "Smoke & Carbon Monoxide Alarm Check",
+                "Yes (all private tenancies)",
+                "Tested on Day 1 of each new tenancy",
+                "Recorded at move-in handover",
+                "Recommended"
+              ],
+              [
+                "Deposit Protection & Prescribed Info",
+                "Yes (if taking a deposit)",
+                "Once per tenancy (within 30 days of receipt)",
+                "Within 30 calendar days of receiving deposit",
+                "Tenancy details"
+              ],
+              [
+                "Legionella Risk Assessment",
+                "Yes (duty of care)",
+                "Reviewed every 2 years or at tenant change",
+                "Keep written record for inspection",
+                "Recommended"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        id: "gas-safety-certificate",
+        title: "1. Gas Safety Certificate (CP12) — Annual",
+        blocks: [
+          {
+            type: "p",
+            text: "If your property has a gas boiler, gas hob, or gas fire, a Gas Safe registered engineer must inspect all gas appliances and flues every 12 months and issue a Landlord Gas Safety Record (CP12)."
+          },
+          {
+            type: "ul",
+            items: [
+              "**Keep your anniversary date:** You can arrange your annual check up to 2 months before the current CP12 expires and retain the original expiry date (giving you up to 14 months on the new certificate).",
+              "**Tenant copy rule:** Give a copy to new tenants before they move in, and give renewal certificates to existing tenants within 28 days of the check.",
+              "Read our full [Gas Safety Certificate (CP12) guide and free calendar reminder](/guides/gas-safety-certificate-landlord-database/) →"
+            ]
+          }
+        ]
+      },
+      {
+        id: "eicr",
+        title: "2. Electrical Installation Condition Report (EICR) — Every 5 Years",
+        blocks: [
+          {
+            type: "p",
+            text: "All fixed electrical wiring, consumer units (fuse boxes), sockets, and light fittings must be inspected and tested by a qualified electrician at least once every 5 years."
+          },
+          {
+            type: "ul",
+            items: [
+              "**Fixing faults:** If the EICR comes back Unsatisfactory with C1, C2, or FI codes, you must complete remedial work within 28 days (or sooner if specified) and send written confirmation of the repair to both your tenant and the local council.",
+              "**PAT testing:** Portable appliance testing on landlord-supplied plug-in items (like fridges or washing machines) is not strictly mandated by the 5-year EICR law, though annual visual checks and periodic PAT tests are best practice.",
+              "Read our full [Landlord 5-Year Electrical Test (EICR) guide](/guides/eicr-electrical-safety-rules-landlords-england/) →"
+            ]
+          }
+        ]
+      },
+      {
+        id: "epc",
+        title: "3. Energy Performance Certificate (EPC) — Every 10 Years (Minimum Rating E)",
+        blocks: [
+          {
+            type: "p",
+            text: "Under Minimum Energy Efficiency Standards (MEES), your rental property must have a valid EPC rating of E or above before you market or let it to a new tenant."
+          },
+          {
+            type: "ul",
+            items: [
+              "**When an EPC expires mid-tenancy:** If your 10-year EPC expires while an existing tenant stays on in a rolling periodic tenancy, you do not have to renew it immediately—unless you re-let to a new tenant or need valid evidence to upload to the Landlord Database.",
+              "**Exemptions:** Properties rated F or G cannot be legally let unless you register a valid exemption on the official GOV.UK PRS Exemptions Register.",
+              "Read our full [EPC Rules & MEES Exemption Register guide](/guides/epc-rules-exemptions-landlord-database/) →"
+            ]
+          }
+        ]
+      },
+      {
+        id: "alarms",
+        title: "4. Smoke & Carbon Monoxide Alarms (Day-1 Move-In Check)",
+        blocks: [
+          {
+            type: "p",
+            text: "Under the Smoke and Carbon Monoxide Alarm (Amendment) Regulations 2022, you must ensure:"
+          },
+          {
+            type: "ul",
+            items: [
+              "At least one working smoke alarm is installed on every storey used as living accommodation.",
+              "A working carbon monoxide (CO) alarm is installed in any room used as living accommodation that contains a fixed combustion appliance (such as a gas boiler, gas fire, or wood burner—gas cookers are excluded).",
+              "**Written proof matters:** Test every alarm on the first day of the tenancy and have your tenant sign a move-in checklist confirming they heard the alarms sound. During the tenancy, tenants are responsible for replacing batteries, while landlords must repair or replace faulty alarms as soon as reported."
+            ]
+          }
+        ]
+      },
+      {
+        id: "other-checks",
+        title: "5. Additional Compliance Checks Before Move-In",
+        blocks: [
+          {
+            type: "p",
+            text: "Alongside safety certificates, make sure these four legal checks are completed before handing over the keys:"
+          },
+          {
+            type: "ul",
+            items: [
+              "**Tenancy Deposit Protection (30-day rule):** Protect the deposit in an approved scheme (DPS, MyDeposits, or TDS) and serve the full Prescribed Information within 30 calendar days of receiving the money. See our [Deposit Protection Checklist](/guides/deposit-protection-prescribed-information-checklist/).",
+              "**Right to Rent check:** Check original passport/ID documents or an online Home Office share code for all adult occupiers (aged 18+) before the tenancy starts.",
+              "**Written tenancy terms & GOV.UK guidance:** Provide your written periodic tenancy statement and the latest How to Rent guide (plus the Renters' Rights Act Information Sheet 2026 for pre-May 2026 tenancies).",
+              "**Local council licensing:** Check whether your property falls inside a council Selective Licensing or Additional HMO Licensing area—unlicensed properties face fines up to £30,000."
+            ]
+          }
+        ]
+      },
+      {
+        id: "sources",
+        title: "Official GOV.UK sources & helpful tools",
+        blocks: [
+          {
+            type: "ul",
+            items: [
+              "[GOV.UK: Renting out your property — safety responsibilities](https://www.gov.uk/renting-out-a-property)",
+              "[GOV.UK: Electrical safety standards in the private rented sector](https://www.gov.uk/government/publications/electrical-safety-standards-in-the-private-rented-sector-guidance-for-landlords-tenants-and-local-authorities)",
+              "[GOV.UK: Smoke and carbon monoxide alarms — explanatory booklet for landlords](https://www.gov.uk/government/publications/smoke-and-carbon-monoxide-alarms-explanatory-booklet-for-landlords)",
+              "[SimplifyLet Free Landlord Database Registration Checklist](/index.html#signup)",
+              "[SimplifyLet Renters' Rights Act 2026 Landlord Guide](/guides/renters-rights-act-2026-landlord-guide/)"
+            ]
+          },
+          {
+            type: "p",
+            text: "General information for landlords in England, not legal or tax advice. Rules and dates change, so check GOV.UK for the latest position."
+          }
+        ]
+      }
+    ],
+    faqs: [
+      {
+        q: "What certificates do I need to rent out a house in England?",
+        a: "At minimum, you need a valid EPC (rating E or above), a 5-year EICR electrical safety report, and—if the property has gas—an annual Gas Safety Certificate (CP12). You must also record smoke and carbon monoxide alarm tests on day one and protect any tenancy deposit within 30 days."
+      },
+      {
+        q: "Which landlord certificates have to be uploaded to the new Landlord Database?",
+        a: "When registering on the government's “Register your rental property” service in England, you must provide details and valid evidence for your Gas Safety Certificate (CP12) (if applicable), EICR electrical report, and EPC, alongside any local HMO or selective licence details."
+      },
+      {
+        q: "What happens if a landlord certificate expires during a tenancy?",
+        a: "Gas Safety (CP12) and 5-year EICR certificates must never lapse during a tenancy—you must book renewals before the expiry date and send copies to your tenant within 28 days. An EPC only needs renewing if it expires before you market the property to a new tenant or when required for database registration."
+      },
+      {
+        q: "Are landlords legally required to do a Legionella risk assessment?",
+        a: "Yes. Under health and safety law, landlords have a legal duty to assess and control the risk of exposure to Legionella bacteria in hot and cold water systems. For most standard domestic properties with combi boilers and regular water usage, a straightforward written risk assessment completed by the landlord at tenant changeover is sufficient."
+      }
+    ]
   }
 ];
 
