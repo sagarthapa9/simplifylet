@@ -795,11 +795,11 @@ test("landlord tax calculator page exists with the updated SEO metadata and sche
   assert.equal(app.name, "UK Landlord Tax Calculator (2026/27 & April 2027 Rates)");
 });
 
-test("homepage FAQPage JSON-LD matches the four visible registration FAQs", () => {
+test("homepage FAQPage JSON-LD matches the five visible registration FAQs", () => {
   const home = read(path.join(LANDING, "index.html"));
   const faq = findGraphNode(home, "FAQPage");
   assert.ok(faq, "homepage FAQPage JSON-LD missing");
-  assert.equal(faq.mainEntity.length, 4, "homepage FAQPage should list 4 questions");
+  assert.equal(faq.mainEntity.length, 5, "homepage FAQPage should list 5 questions");
 
   const visibleFaqs = [
     ...home.matchAll(
@@ -809,8 +809,8 @@ test("homepage FAQPage JSON-LD matches the four visible registration FAQs", () =
     q: decodeEntities(m[1].trim()),
     a: decodeEntities(m[2].trim())
   }));
-  assert.equal(visibleFaqs.length, 4, "homepage should show 4 visible FAQs");
-  for (let i = 0; i < 4; i++) {
+  assert.equal(visibleFaqs.length, 5, "homepage should show 5 visible FAQs");
+  for (let i = 0; i < 5; i++) {
     assert.equal(faq.mainEntity[i].name, visibleFaqs[i].q, `FAQ ${i + 1} question mismatch`);
     assert.equal(
       faq.mainEntity[i].acceptedAnswer.text,
