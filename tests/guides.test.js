@@ -74,15 +74,26 @@ const CERTIFICATES_GUIDE = {
     "A plain-English landlord certificates checklist for England: Gas Safety (CP12), 5-year EICR, EPC, smoke & CO alarms, and which certificates you must upload to the new Landlord Database."
 };
 
+const LETTING_AGENT_GUIDE = {
+  slug: "how-to-choose-a-letting-agent-checklist",
+  title:
+    "How to Choose a Letting Agent in England: A Landlord’s Vetting Checklist",
+  seoTitle:
+    "How to Choose a Letting Agent in England: Landlord Vetting Checklist (2027) | SimplifyLet",
+  description:
+    "A plain-English checklist for landlords in England comparing letting agents: mandatory redress & CMP checks, hidden fee traps, Renters' Rights Act compliance, and questions to ask before signing."
+};
+
 const ALL_GUIDES = [
   RENTERS_RIGHTS_GUIDE,
   ...EXPECTED_GUIDES,
   TAX_GUIDE,
   COSTS_GUIDE,
-  CERTIFICATES_GUIDE
+  CERTIFICATES_GUIDE,
+  LETTING_AGENT_GUIDE
 ];
 
-const LAST_CHECKED = "Last checked against GOV.UK: December 2026";
+const LAST_CHECKED = "Last checked against GOV.UK: January 2027";
 const DISCLAIMER =
   "Independent guide for landlords in England, not part of GOV.UK. General information only, not legal or tax advice.";
 
@@ -185,7 +196,7 @@ function esc(text) {
 test("generated guides output on disk is up to date with the content module", async () => {
   const { buildGuideOutputs } = await import("../scripts/build-guides.mjs");
   const outputs = await buildGuideOutputs();
-  assert.equal(outputs.size, 9);
+  assert.equal(outputs.size, 10);
   for (const [file, expected] of outputs) {
     assert.equal(
       read(file),
@@ -423,7 +434,7 @@ test("sitemap has only loc/lastmod and every indexable page declares a non-www c
     assert.match(url, /<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/);
   }
   assert.ok(
-    urls.some((url) => url.includes("<lastmod>2026-12-28</lastmod>")),
+    urls.some((url) => url.includes("<lastmod>2027-01-02</lastmod>")),
     "static pages should carry an updated lastmod"
   );
 
@@ -495,7 +506,7 @@ test("April 2027 landlord tax guide has the required metadata, tables, figures a
   assert.equal(extractH1s(html)[0], TAX_GUIDE.title);
   assert.ok(html.includes("Tax &amp; Accounting"), "missing category");
   assert.ok(html.includes("8 min read"), "missing reading time");
-  assert.ok(html.includes("Last checked against GOV.UK: December 2026"));
+  assert.ok(html.includes("Last checked against GOV.UK: January 2027"));
 
   // Rate table and worked example content.
   for (const text of [
@@ -554,7 +565,7 @@ test("Costs of being a landlord guide has the required metadata, tables, figures
   assert.equal(extractH1s(html)[0], COSTS_GUIDE.title);
   assert.ok(html.includes("Property Management &amp; Tax"), "missing category");
   assert.ok(html.includes("9 min read"), "missing reading time");
-  assert.ok(html.includes("Last checked against GOV.UK: December 2026"));
+  assert.ok(html.includes("Last checked against GOV.UK: January 2027"));
   assert.ok(
     html.includes("Is being a landlord worth it in England in 2026 and 2027?"),
     "missing worth-it question section"
@@ -606,7 +617,7 @@ test("Landlord certificates checklist guide has the required metadata, table, FA
   assert.equal(extractH1s(html)[0], CERTIFICATES_GUIDE.title);
   assert.ok(html.includes("Safety &amp; Compliance"), "missing category");
   assert.ok(html.includes("8 min read"), "missing reading time");
-  assert.ok(html.includes("Last checked against GOV.UK: December 2026"));
+  assert.ok(html.includes("Last checked against GOV.UK: January 2027"));
   assert.ok(
     html.includes("Which landlord certificates are legally required in England?"),
     "missing certificates question section"
@@ -649,6 +660,48 @@ test("Landlord certificates checklist guide has the required metadata, table, FA
   }
 });
 
+test("How to choose a letting agent guide has the required metadata, tables, checklist, FAQs and links", () => {
+  const html = read(guidePagePath(LETTING_AGENT_GUIDE.slug));
+  assert.equal(extractTitle(html), LETTING_AGENT_GUIDE.seoTitle);
+  assert.equal(extractMeta(html, "description"), LETTING_AGENT_GUIDE.description);
+  assert.equal(extractH1s(html)[0], LETTING_AGENT_GUIDE.title);
+  assert.ok(html.includes("Property Management"), "missing category");
+  assert.ok(html.includes("9 min read"), "missing reading time");
+  assert.ok(html.includes("Last checked against GOV.UK: January 2027"));
+  for (const text of [
+    "Service levels: What are you actually paying for?",
+    "10-point letting agent vetting checklist (before you sign)",
+    "Property Redress Scheme membership",
+    "Client Money Protection (CMP)",
+    "30 calendar days",
+    "5 red flags to walk away from",
+    "£150–£250",
+    "£1,500 to £2,500+",
+    "Official GOV.UK sources &amp; useful tools"
+  ]) {
+    assert.ok(html.includes(text), `letting agent guide missing content: ${text}`);
+  }
+  assert.equal(
+    (html.match(/<table class="guide-table">/g) || []).length,
+    1,
+    "letting agent guide should include the service levels table"
+  );
+
+  const faq = findGraphNode(html, "FAQPage");
+  assert.ok(faq, "letting agent guide missing FAQPage schema");
+  assert.equal(faq.mainEntity.length, 3, "letting agent guide should have 3 FAQs");
+
+  for (const href of [
+    'href="../../index.html#signup"',
+    'href="../../guides/costs-of-being-a-landlord-england/"',
+    'href="https://www.gov.uk/renting-out-a-property/using-a-letting-agent"',
+    'href="https://www.gov.uk/government/publications/lettings-agents-and-property-managers-redress-schemes"',
+    'href="https://www.gov.uk/client-money-protection-scheme-property-agents"'
+  ]) {
+    assert.ok(html.includes(href), `letting agent guide missing link: ${href}`);
+  }
+});
+
 test("Renters' Rights Act guide has the required metadata, timeline, rules, checklist and links", () => {
   const html = read(guidePagePath(RENTERS_RIGHTS_GUIDE.slug));
   const text = decodeEntities(html);
@@ -657,7 +710,7 @@ test("Renters' Rights Act guide has the required metadata, timeline, rules, chec
   assert.equal(extractH1s(html)[0], RENTERS_RIGHTS_GUIDE.title);
   assert.ok(html.includes("Tenancy Law &amp; Compliance"), "missing category");
   assert.ok(html.includes("10 min read"), "missing reading time");
-  assert.ok(html.includes("Last checked against GOV.UK: December 2026"));
+  assert.ok(html.includes("Last checked against GOV.UK: January 2027"));
 
   for (const text_ of [
     "1 May 2026", "31 May 2026", "15 December 2026", "27 December 2025",

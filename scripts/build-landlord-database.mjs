@@ -655,10 +655,10 @@ ${renderSourceNote()}
    -------------------------------------------------------------------------- */
 
 /** Date the static pages and shared site navigation last changed. */
-const STATIC_PAGES_LAST_MODIFIED_ISO = "2026-12-28";
+const STATIC_PAGES_LAST_MODIFIED_ISO = "2027-01-02";
 
 /** Date the landlord database hub and regional pages last changed. */
-const LANDLORD_DATABASE_LAST_MODIFIED_ISO = "2026-12-28";
+const LANDLORD_DATABASE_LAST_MODIFIED_ISO = "2027-01-02";
 
 function renderSitemap() {
   const staticLastmod = STATIC_PAGES_LAST_MODIFIED_ISO;

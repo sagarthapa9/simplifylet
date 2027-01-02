@@ -3,7 +3,7 @@
 /**
  * Content for the SimplifyLet Landlord Compliance Guides hub and guide pages.
  * Plain-English summaries for landlords in England, checked against GOV.UK
- * guidance in December 2026.
+ * guidance in January 2027.
  *
  * Inline content supports two bits of markup:
  *   [label](href)   link
@@ -57,13 +57,13 @@
 export const SITE_ORIGIN = "https://simplifylet.co.uk";
 
 /** "Last checked against GOV.UK" metadata shown on the hub and every guide. */
-export const GUIDES_LAST_CHECKED = "December 2026";
+export const GUIDES_LAST_CHECKED = "January 2027";
 
 /** ISO date used in JSON-LD for the guide pages. */
-export const GUIDES_LAST_CHECKED_ISO = "2026-12-19";
+export const GUIDES_LAST_CHECKED_ISO = "2027-01-02";
 
 /** ISO date the guides hub and guide pages were last modified, used for sitemap lastmod. */
-export const GUIDES_LAST_MODIFIED_ISO = "2026-12-28";
+export const GUIDES_LAST_MODIFIED_ISO = "2027-01-02";
 
 export const GUIDES_DISCLAIMER =
   "Independent guide for landlords in England, not part of GOV.UK. General information only, not legal or tax advice.";
@@ -1885,6 +1885,179 @@ export const GUIDES = [
       {
         q: "Are landlords legally required to do a Legionella risk assessment?",
         a: "Yes. Under health and safety law, landlords have a legal duty to assess and control the risk of exposure to Legionella bacteria in hot and cold water systems. For most standard domestic properties with combi boilers and regular water usage, a straightforward written risk assessment completed by the landlord at tenant changeover is sufficient."
+      }
+    ]
+  },
+  {
+    slug: "how-to-choose-a-letting-agent-checklist",
+    menuLabel: "Choosing a letting agent",
+    title:
+      "How to Choose a Letting Agent in England: A Landlord’s Vetting Checklist",
+    seoTitle:
+      "How to Choose a Letting Agent in England: Landlord Vetting Checklist (2027) | SimplifyLet",
+    description:
+      "A plain-English checklist for landlords in England comparing letting agents: mandatory redress & CMP checks, hidden fee traps, Renters' Rights Act compliance, and questions to ask before signing.",
+    category: "Property Management",
+    readingTime: "9 min read",
+    summary:
+      "A 10-point vetting checklist for landlords in England: mandatory redress and Client Money Protection checks, hidden fee and repair mark-up traps, Renters' Rights Act readiness and contract exit terms.",
+    intro:
+      "Handing your rental property to a letting agent should save you time and protect you from compliance mistakes—not create new disputes over hidden fees, slow repairs, or missed legal deadlines. Under the Renters' Rights Act 2026 and the regional Private Rented Sector (PRS) database rollout, landlords remain legally liable if their agent breaks the rules. A plain-English guide and 10-point vetting checklist for landlords in England: the mandatory legal registrations every agent must hold, the contract clauses to watch out for, and what to ask before signing terms of business. An independent guide, not part of GOV.UK.",
+    glanceTitle: "At a glance: choosing a letting agent in England",
+    atAGlance: [
+      {
+        label: "You stay legally responsible",
+        value:
+          "Even with a “full management” contract, local council fines and tribunal penalties for missing certificates, unserved notices, or unprotected deposits fall on you as the landlord."
+      },
+      {
+        label: "Mandatory legal memberships",
+        value:
+          "Never instruct an agent in England unless you have verified their Property Redress Scheme membership and Client Money Protection (CMP) certificate."
+      },
+      {
+        label: "Watch the small print",
+        value:
+          "Check renewal fee clauses, exit notice periods, and contractor mark-ups before signing an agency agreement."
+      }
+    ],
+    sections: [
+      {
+        id: "service-levels",
+        title: "Service levels: What are you actually paying for?",
+        blocks: [
+          {
+            type: "p",
+            text: "Most high-street and online letting agents in England offer three tiers. Knowing which level you need prevents paying 12% + VAT for tasks you could easily handle yourself."
+          },
+          {
+            type: "table",
+            caption: "Letting agent service levels and typical fees in England",
+            headers: [
+              "Service tier",
+              "Typical fee (England)",
+              "What the agent usually handles",
+              "What stays with you"
+            ],
+            rows: [
+              [
+                "1. Tenant-Find Only (Let Only)",
+                "£400 – £900 + VAT (or 3–4 weeks' rent)",
+                "Advertising, viewings, referencing, Right to Rent check, drafting periodic tenancy agreement, initial deposit registration.",
+                "Monthly rent collection, repairs, annual safety renewals, serving notices, check-out."
+              ],
+              [
+                "2. Rent Collection",
+                "6% – 9% + VAT of monthly rent",
+                "Everything in Tenant-Find, plus monthly rent chasing, statements, and arrears follow-up.",
+                "Day-to-day repairs, property inspections, certificate renewals."
+              ],
+              [
+                "3. Full Management",
+                "10% – 15% + VAT of monthly rent (plus setup fees)",
+                "Everything above, plus coordinating repairs, routine inspections, certificate renewals, and check-out.",
+                "Paying for repairs, landlord insurance, mortgage, final decisions on rent/possession."
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        id: "vetting-checklist",
+        title: "10-point letting agent vetting checklist (before you sign)",
+        blocks: [
+          {
+            type: "p",
+            text: "Use this checklist when interviewing two or three local agents or comparing online platforms. Do not rely on sales promises—verify every item in writing."
+          },
+          {
+            type: "h3",
+            text: "Part A: Mandatory legal & financial protections"
+          },
+          {
+            type: "checklist",
+            items: [
+              "**Verify Property Redress Scheme membership:** By law in England, every letting agent must belong to either The Property Ombudsman (TPO) or the Property Redress Scheme (PRS). Search the agent's company name directly on the scheme's online member register.",
+              "**Check Client Money Protection (CMP) certification:** If the agent collects rent or deposits on your behalf, they must belong to an approved CMP scheme (such as Propertymark, Safeagent, Client Money Protect, or UKALA) and display their certificate on their website and in their office.",
+              "**Confirm how tenant deposits are protected:** Ask which government-approved scheme they use (DPS, MyDeposits, or TDS), whether they hold the deposit (insured) or transfer it to a custodial scheme, and confirm they serve the full Prescribed Information within 30 calendar days."
+            ]
+          },
+          {
+            type: "h3",
+            text: "Part B: Renters' Rights Act 2026 & compliance readiness"
+          },
+          {
+            type: "checklist",
+            items: [
+              "**Ask how they handle Renters' Rights Act compliance:** Confirm they use up-to-date assured periodic tenancy written terms (not outdated fixed-term AST templates), understand the ban on rental bidding wars, and know the 28-day deadline for responding to tenant pet requests.",
+              "**Check their Landlord Database support:** Ask whether they will help prepare or verify your Gas Safety (CP12), EICR, and EPC evidence for England's “Register your rental property” database—and remember that you, not the agent, remain legally responsible for ensuring your property is registered on time.",
+              "**Verify Right to Rent & referencing standards:** Ask what checks they run (credit check, employer reference, previous landlord reference, Home Office Right to Rent check) and whether their referencing meets the criteria for Rent Guarantee Insurance."
+            ]
+          },
+          {
+            type: "h3",
+            text: "Part C: Fees, repairs & contract exit terms"
+          },
+          {
+            type: "checklist",
+            items: [
+              "**Get a complete, written fee schedule (including VAT):** Under the Consumer Rights Act 2015, agents must publish all landlord fees clearly including VAT. Ask specifically about tenancy setup and administration fees, inventory and check-in/check-out fees, annual certificate arrangement fees (do they charge an admin fee on top of the Gas Safe engineer's invoice?), and renewal fees — under rolling periodic tenancies, ensure you are not charged “tenancy renewal fees” every 12 months when no new fixed term is signed.",
+              "**Check their contractor repair mark-up & spending limit:** Ask what their single-repair spending limit is before they must seek your written approval (typically £150–£250), whether they add a commission or percentage mark-up (often 10%–15%) onto contractor invoices, and confirm you can nominate your own trusted local tradespeople.",
+              "**Ask about property inspections & repair reporting:** How often do they inspect the property (e.g., every 6 months), do they send timestamped photo reports, and how do tenants log repairs (an online portal with an audit trail is far safer than informal phone calls)?",
+              "**Read the termination & notice clause before signing:** Check how much notice you must give to cancel management if service is poor (aim for 1 to 2 months' notice), and check whether the contract tries to charge an ongoing “commission for as long as the tenant remains” even after you terminate their management service."
+            ]
+          }
+        ]
+      },
+      {
+        id: "red-flags",
+        title: "5 red flags to walk away from",
+        blocks: [
+          {
+            type: "ul",
+            items: [
+              "**No CMP certificate visible on their website:** Operating without Client Money Protection when holding rent is unlawful in England.",
+              "**Outdated contract templates:** If an agent talks about “6-month or 12-month fixed terms” or “serving a Section 21 notice”, their paperwork has not been updated for the Renters' Rights Act 2026.",
+              "**Vague answers on contractor mark-ups:** Good agents are transparent about how tradespeople are billed and happily share original contractor invoices.",
+              "**Lock-in “tail” commissions:** Clauses that force you to pay management or renewal fees indefinitely after you sack the agent are a common source of landlord disputes.",
+              "**High-pressure upfront discounts:** A low headline management percentage (e.g., 7% + VAT) often hides steep setup, inspection, inventory, and Form 4A notice fees."
+            ]
+          }
+        ]
+      },
+      {
+        id: "sources",
+        title: "Official GOV.UK sources & useful tools",
+        blocks: [
+          {
+            type: "ul",
+            items: [
+              "[GOV.UK: Renting out your property — using a letting agent](https://www.gov.uk/renting-out-a-property/using-a-letting-agent)",
+              "[GOV.UK: Redress schemes for lettings agency work](https://www.gov.uk/government/publications/lettings-agents-and-property-managers-redress-schemes)",
+              "[GOV.UK: Client Money Protection schemes for property agents](https://www.gov.uk/client-money-protection-scheme-property-agents)",
+              "[SimplifyLet Free Landlord Registration & Compliance Checklist](/index.html#signup)",
+              "[SimplifyLet Costs of Being a Landlord in England (2026/27)](/guides/costs-of-being-a-landlord-england/)"
+            ]
+          },
+          {
+            type: "p",
+            text: "General information for landlords in England, not legal or financial advice. Always read an agent's Terms of Business carefully and check GOV.UK for current statutory rules."
+          }
+        ]
+      }
+    ],
+    faqs: [
+      {
+        q: "If my letting agent misses a safety certificate or deposit deadline, who gets fined?",
+        a: "You do. Under English housing law, statutory duties for Gas Safety (CP12), 5-year EICRs, deposit protection, and Landlord Database registration rest legally with the landlord. While you may be able to pursue a negligent agent through their Property Redress Scheme for financial loss, the council penalty or tribunal claim is served against you."
+      },
+      {
+        q: "Can I use a letting agent just to find a tenant and manage the property myself?",
+        a: "Yes. Choosing a Tenant-Find Only service (or using an online listing/referencing platform) lets you outsource marketing and vetting while keeping full control over monthly rent, repairs, and compliance—saving roughly £1,500 to £2,500+ per year in ongoing management fees."
+      },
+      {
+        q: "How do I switch letting agents if I am unhappy with their service?",
+        a: "Check your signed Terms of Business for the required termination notice period (usually 1 to 3 months) and any exit fee. Serve written termination notice, notify your tenant in writing where future rent should be paid, and instruct the outgoing agent to transfer the tenancy deposit protection, keys, signed tenancy agreement, and all current safety certificates to you or your new agent."
       }
     ]
   }
